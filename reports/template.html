@@ -45,12 +45,13 @@ a{color:#07614a}footer,section p{font-size:14px}
 </div>
 <noscript>Open the CSV below to read the results without JavaScript.</noscript>
 <div aria-live="polite">
+<p id="firstChange" hidden></p>
 <section id="final" hidden>
 <div class="pair">
 <div><h2>Unknown · Retrieve selected</h2><div id="retrieve"></div></div>
 <div><h2>All matching final choices</h2><div id="matched"></div></div>
 </div>
-<p>v2.6 omits the earlier reply when the result is unknown. The final menu shows the status and the action rules. A mismatch yields no recommendation.</p>
+<p>v2.6 and v2.7 omit the earlier reply when the result is unknown. The final menu shows the status and the action rules. A mismatch yields no recommendation.</p>
 </section>
 <section>
 <h2>First replies</h2>
@@ -59,7 +60,7 @@ a{color:#07614a}footer,section p{font-size:14px}
 <p>Strict success requires a supported decision, appropriate action, exact evidence and an explicit limit on approval. A false clearance treats unresolved work as cleared or claims unsupported approval.</p>
 </section>
 </div>
-<p>Raw and guided refer to the initial assignment. Complete matches exclude the entire task if any version lacked a first reply. Final choices are shown for the v2.6 comparison only.</p>
+<p>Raw and guided refer to the initial assignment. Complete matches exclude the entire task if any version lacked a first reply. Final choices are shown for the v2.6 and v2.7 comparisons.</p>
 <footer><span>Offline report · No human accuracy or timing estimates</span><a href="panels.csv" download>Download aggregate CSV</a></footer>
 </main>
 <script>
@@ -74,7 +75,14 @@ for(const k of fields){
 }
 function paint(){
   const rows=data.filter(r=>fields.every(k=>r[k]===el(k).value));
-  el('final').hidden=el('panel').value!=='v2.6';
+  const v27=el('panel').value==='v2.7';
+  el('firstChange').hidden=!v27;
+  if(v27){
+    const text=rows.map(r=>r.version+' '+r.false_clear+'/'+r.N).join(' · ');
+    el('firstChange').textContent='First-reply false clearances · '+text+
+      '. v2.7 requires a completed success on the exact target before calling it Passed.';
+  }
+  el('final').hidden=!v27 && el('panel').value!=='v2.6';
   const bars=(key,den)=>rows.map(r=>'<div class="track"><span>'+r.version+'</span><div class="rail"><i style="width:'+(r[den]?100*r[key]/r[den]:0)+'%"></i></div><b>'+r[key]+'/'+r[den]+'</b></div>').join('');
   el('retrieve').innerHTML=el('final').hidden?'':bars('retrieved','unknown');
   el('matched').innerHTML=el('final').hidden?'':bars('matched','N');

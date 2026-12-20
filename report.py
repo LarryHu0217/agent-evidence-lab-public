@@ -22,7 +22,7 @@ def render():
                 or row["format"] not in ("Both formats", "Raw", "Guided")):
             raise ValueError("invalid selection")
         for k in FIELDS[4:]:
-            if k in FIELDS[-3:] and row["panel"] != "v2.6":
+            if k in FIELDS[-3:] and row["panel"] not in ("v2.6", "v2.7"):
                 if row[k] != "":
                     raise ValueError("unexpected final selection")
                 row[k] = None
@@ -30,7 +30,7 @@ def render():
             row[k] = int(row[k])
             if not 0 <= row[k] <= row["N"] <= 36:
                 raise ValueError("count out of range")
-        if row["panel"] == "v2.6" and row["retrieved"] > min(row["unknown"], row["matched"]):
+        if row["panel"] in ("v2.6", "v2.7") and row["retrieved"] > min(row["unknown"], row["matched"]):
             raise ValueError("inconsistent retrieval count")
     template = (ROOT / "template.html").read_text(encoding="utf-8")
     return template.replace("@@DATA@@", json.dumps(rows, separators=(",", ":")))

@@ -55,9 +55,15 @@ In a matched simulation, 12 synthetic roles using one local model each reviewed 
 
 **The initial decisions still need work.** All three versions had 13/36 strictly correct first replies and nine false clearances. The final choice includes explicit guidance, so 35/36 measures action selection with that guidance. No human accuracy, speedup or advantage over other tools has been established.
 
-Open [the offline dashboard](reports/dashboard.html) in a browser from your local checkout to compare 20 panels. [Method notes](reports/README.md) explain the counts and limitations.
+Open [the offline dashboard](reports/dashboard.html) in a browser from your local checkout to compare 21 panels, including the v2.7 first-decision experiment. [Method notes](reports/README.md) explain the counts and limitations.
 
 ![Offline dashboard with the matched v2.6 comparison and separate first-reply scores](reports/preview.png)
+
+## v2.7 first-decision experiment
+
+A separate panel reran v2.4, v2.6 and v2.7 on 36 fresh matched assignments. v2.7 asks reviewers to require a completed success for the exact target before passing it. Initial false clearances fell from 7/36 in each reference to 2/36. Strict successes rose from 12/36 to 16/36. Six earlier clearances disappeared, one persisted and one was new. Only one of the six replacements met every strict criterion. The two references share their first prompts and seeds.
+
+The screenshot above shows the earlier v2.6 panel. The offline dashboard opens on the newer comparison. The workflow demo still illustrates the shared final action screen.
 
 ## How the replay works
 
