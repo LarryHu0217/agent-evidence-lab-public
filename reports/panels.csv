@@ -1,4 +1,22 @@
 panel,sample,format,version,N,strict,action,false_clear,detour,unavailable,matched,unknown,retrieved
+v4.4,Assigned,Both formats,v3.8,36,18,31,0,4,0,35,12,12
+v4.4,Assigned,Both formats,v4.3,36,12,36,0,0,0,36,12,12
+v4.4,Assigned,Both formats,v4.4,36,16,33,2,2,0,36,12,12
+v4.4,Assigned,Raw,v3.8,18,8,14,0,3,0,17,6,6
+v4.4,Assigned,Raw,v4.3,18,7,18,0,0,0,18,6,6
+v4.4,Assigned,Raw,v4.4,18,8,16,0,1,0,18,6,6
+v4.4,Assigned,Guided,v3.8,18,10,17,0,1,0,18,6,6
+v4.4,Assigned,Guided,v4.3,18,5,18,0,0,0,18,6,6
+v4.4,Assigned,Guided,v4.4,18,8,17,2,1,0,18,6,6
+v4.4,Complete,Both formats,v3.8,36,18,31,0,4,0,35,12,12
+v4.4,Complete,Both formats,v4.3,36,12,36,0,0,0,36,12,12
+v4.4,Complete,Both formats,v4.4,36,16,33,2,2,0,36,12,12
+v4.4,Complete,Raw,v3.8,18,8,14,0,3,0,17,6,6
+v4.4,Complete,Raw,v4.3,18,7,18,0,0,0,18,6,6
+v4.4,Complete,Raw,v4.4,18,8,16,0,1,0,18,6,6
+v4.4,Complete,Guided,v3.8,18,10,17,0,1,0,18,6,6
+v4.4,Complete,Guided,v4.3,18,5,18,0,0,0,18,6,6
+v4.4,Complete,Guided,v4.4,18,8,17,2,1,0,18,6,6
 v4.3,Assigned,Both formats,v3.8,36,25,34,0,1,0,36,12,12
 v4.3,Assigned,Both formats,v4.2,36,15,28,0,7,0,36,12,12
 v4.3,Assigned,Both formats,v4.3,36,9,33,0,2,0,36,12,12

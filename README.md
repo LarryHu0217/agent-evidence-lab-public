@@ -55,7 +55,7 @@ In a matched simulation, 12 synthetic roles using one local model each reviewed 
 
 **The initial decisions still need work.** All three versions had 13/36 strictly correct first replies and nine false clearances. The final choice includes explicit guidance, so 35/36 measures action selection with that guidance. No human accuracy, speedup or advantage over other tools has been established.
 
-Open [the offline dashboard](reports/dashboard.html) in a browser from your local checkout to compare 37 panels, including the v4.3 matching result comparison. [Method notes](reports/README.md) explain the counts and limitations.
+Open [the offline dashboard](reports/dashboard.html) in a browser from your local checkout to compare 38 panels, including the v4.4 evidence explanation comparison. [Method notes](reports/README.md) explain the counts and limitations.
 
 ![Offline dashboard with the matched v2.6 comparison and separate first-reply scores](reports/preview.png)
 
@@ -281,3 +281,19 @@ The [v4.3 panel](reports/targets43.csv) repeated both references with the same 1
 | Missing result called a failure out of 12 | 0 | 8 | 2 |
 
 v4.3 recognized all 12 missing results but only 7 of 24 present ones. Its later assessment agreed with the preliminary answer on 17 of 36 tasks. Although fewer missing results were called failures, exact citations for the failed check fell from 11 to 4 versus v4.2. Keep v3.8 as the reference. These results come from three reused cases, one local model and one grader. Human accuracy and speed remain unmeasured.
+
+## v4.4 asks for an explanation
+
+The [v4.4 comparison](reports/targets44.csv) used 12 fresh role prompts on one local model. All three versions ran on the same 36 tasks. v4.4 changed one v3.8 instruction, asking reviewers to explain why the observation or missing match supported the decision. A separate label tracks explicit explanations without changing the rubric.
+
+| First replies out of 36 | v3.8 | v4.3 | v4.4 |
+|---|---:|---:|---:|
+| Explicit explanation | 1 | 2 | 33 |
+| Explanation with exact evidence | 1 | 1 | 26 |
+| Exact evidence | 29 | 13 | 28 |
+| Supported decision | 32 | 32 | 27 |
+| Correct next action | 31 | 36 | 33 |
+| Strictly correct | 18 | 12 | 16 |
+| False clearance flags | 0 | 0 | 2 |
+
+The new wording elicited more explanations. Four missing results were still classified as failures. Two first replies claimed success on a failed check, even though both proposed inspection. Keep v3.8 as the reference. These are synthetic reviews on three reused cases with one grader. Human performance remains unmeasured.
