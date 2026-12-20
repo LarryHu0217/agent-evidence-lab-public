@@ -82,13 +82,18 @@ for(const k of fields){
 function paint(){
   const rows=data.filter(r=>fields.every(k=>r[k]===el(k).value));
   const v27=el('panel').value==='v2.7';
+  const latest=rows.at(-1), v30=latest.version==='v3.0';
   const v29=el('panel').value==='v2.9';
   const hasTargets=!!rows[0].targets;
   el('firstChange').hidden=!v27&&!hasTargets;
   el('targets').hidden=!hasTargets;
   if(hasTargets){
-    el('targetFile').href=v29?'targets29.csv':'targets.csv';
-    el('firstChange').textContent=v29
+    el('targetFile').href=v30?'targets30.csv':v29?'targets29.csv':'targets.csv';
+    el('firstChange').textContent=v30
+      ? 'v3.0 asks for the exact row or None before showing outcomes. Identity choices · '+
+        latest.identity_correct+'/'+latest.N+' correct overall. On missing results, '+
+        latest.identity_none+'/'+latest.targets.missing+' correctly chose None. Compare with v2.9 on this panel.'
+      : v29
       ? 'v2.9 asks whether evidence exists for the exact check and target before interpreting the outcome. Compare with v2.8 on this panel.'
       : 'v2.8 asks for the controlling check and target, then separates missing evidence from an observed failure.';
     el('details').innerHTML=rows.map(r=>{

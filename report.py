@@ -22,7 +22,7 @@ def render():
                 or row["format"] not in ("Both formats", "Raw", "Guided")):
             raise ValueError("invalid selection")
         for k in FIELDS[4:]:
-            if k in FIELDS[-3:] and row["panel"] not in ("v2.6", "v2.7", "v2.8", "v2.9"):
+            if k in FIELDS[-3:] and row["panel"] not in ("v2.6", "v2.7", "v2.8", "v2.9", "v3.0"):
                 if row[k] != "":
                     raise ValueError("unexpected final selection")
                 row[k] = None
@@ -30,15 +30,17 @@ def render():
             row[k] = int(row[k])
             if not 0 <= row[k] <= row["N"] <= 36:
                 raise ValueError("count out of range")
-        if row["panel"] in ("v2.6", "v2.7", "v2.8", "v2.9") and row["retrieved"] > min(row["unknown"], row["matched"]):
+        if row["panel"] in ("v2.6", "v2.7", "v2.8", "v2.9", "v3.0") and row["retrieved"] > min(row["unknown"], row["matched"]):
             raise ValueError("inconsistent retrieval count")
     # Match each rerun against the counts collected on that same panel.
-    for panel, filename in (("v2.8", "targets.csv"), ("v2.9", "targets29.csv")):
+    for panel, filename in (("v2.8", "targets.csv"), ("v2.9", "targets29.csv"),
+                            ("v3.0", "targets30.csv")):
         expected = {(r["sample"], r["format"], r["version"]): r for r in rows if r["panel"] == panel}
         metrics = "gate evidence decision both missing failed passed unknown unclear supported retrieved".split()
         with (ROOT / filename).open(encoding="utf-8", newline="") as handle:
             reader = csv.DictReader(handle)
-            if reader.fieldnames != ["sample", "format", "version"] + metrics:
+            identity = ["identity_correct", "identity_none"] if panel == "v3.0" else []
+            if reader.fieldnames != ["sample", "format", "version"] + metrics + identity:
                 raise ValueError("unexpected target columns")
             for r in reader:
                 row = expected.pop((r["sample"], r["format"], r["version"]))
@@ -49,6 +51,13 @@ def render():
                         or t["both"] > min(t["evidence"], t["decision"])
                         or max(t["evidence"], t["decision"]) > t["gate"]):
                     raise ValueError("inconsistent target counts")
+                if r["version"] == "v3.0":
+                    correct, none = (int(r[k]) for k in identity)
+                    if not (0 <= none <= t["missing"] and 0 <= correct-none <= row["N"]-t["missing"]):
+                        raise ValueError("inconsistent match counts")
+                    row.update(identity_correct=correct, identity_none=none)
+                elif any(r[k] for k in identity):
+                    raise ValueError("unexpected match counts")
                 row["targets"] = t
         if expected:
             raise ValueError("missing target counts")

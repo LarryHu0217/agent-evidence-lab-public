@@ -55,7 +55,7 @@ In a matched simulation, 12 synthetic roles using one local model each reviewed 
 
 **The initial decisions still need work.** All three versions had 13/36 strictly correct first replies and nine false clearances. The final choice includes explicit guidance, so 35/36 measures action selection with that guidance. No human accuracy, speedup or advantage over other tools has been established.
 
-Open [the offline dashboard](reports/dashboard.html) in a browser from your local checkout to compare 23 panels, including the v2.9 evidence availability experiment. [Method notes](reports/README.md) explain the counts and limitations.
+Open [the offline dashboard](reports/dashboard.html) in a browser from your local checkout to compare 24 panels, including the v3.0 identity matching experiment. [Method notes](reports/README.md) explain the counts and limitations.
 
 ![Offline dashboard with the matched v2.6 comparison and separate first-reply scores](reports/preview.png)
 
@@ -72,6 +72,12 @@ The v2.8 panel compares v2.6, v2.7 and v2.8 on a new matched panel. v2.8 asks fo
 ## v2.9 evidence availability experiment
 
 On 36 new matched assignments, v2.9 asked whether evidence existed for the exact target before interpreting the result. Compared with v2.8, missing outcomes labeled Failed fell from 10/12 to 9/12. Neither version correctly explained why the result was Unknown. Both gave the right initial retrieval action once in 12 attempts. Strict successes fell from 16/36 to 11/36 and false clearances stayed at two. The v2.7 reference had four supported Unknown decisions, 14 strict successes and three false clearances. See the [v2.9 first-reply counts](reports/targets29.csv). These are synthetic results from a single model.
+
+## v3.0 identity matching experiment
+
+On a fresh matched panel, the reviewer chose a row or None from identities alone. A separate matcher verified the target before showing a result. Reviewers chose the right identity 13/36 times. No reviewer selected “None” on the 12 missing results. After verification, nine replies supported Unknown and eight requested retrieval, up from one and zero with v2.9. Exact evidence with a supported decision on the failed check fell from seven to four of 12. One reply recognized a missing result and still closed the check.
+
+The [v3.0 first-reply counts](reports/targets30.csv) and dashboard compare v2.7, v2.9 and v3.0 on these same tasks. The simulation changes both visibility and feedback. Its results do not establish human performance.
 
 ## How the replay works
 
