@@ -22,7 +22,7 @@ def render():
                 or row["format"] not in ("Both formats", "Raw", "Guided")):
             raise ValueError("invalid selection")
         for k in FIELDS[4:]:
-            if k in FIELDS[-3:] and row["panel"] not in ("v2.6", "v2.7", "v2.8", "v2.9", "v3.0", "v3.1", "v3.2", "v3.3", "v3.4", "v3.5"):
+            if k in FIELDS[-3:] and row["panel"] not in ("v2.6", "v2.7", "v2.8", "v2.9", "v3.0", "v3.1", "v3.2", "v3.3", "v3.4", "v3.5", "v3.6"):
                 if row[k] != "":
                     raise ValueError("unexpected final selection")
                 row[k] = None
@@ -30,23 +30,24 @@ def render():
             row[k] = int(row[k])
             if not 0 <= row[k] <= row["N"] <= 36:
                 raise ValueError("count out of range")
-        if row["panel"] in ("v2.6", "v2.7", "v2.8", "v2.9", "v3.0", "v3.1", "v3.2", "v3.3", "v3.4", "v3.5") and row["retrieved"] > min(row["unknown"], row["matched"]):
+        if row["panel"] in ("v2.6", "v2.7", "v2.8", "v2.9", "v3.0", "v3.1", "v3.2", "v3.3", "v3.4", "v3.5", "v3.6") and row["retrieved"] > min(row["unknown"], row["matched"]):
             raise ValueError("inconsistent retrieval count")
     # Match each rerun against the counts collected on that same panel.
     for panel, filename in (("v2.8", "targets.csv"), ("v2.9", "targets29.csv"),
                             ("v3.0", "targets30.csv"), ("v3.1", "targets31.csv"),
                             ("v3.2", "targets32.csv"), ("v3.3", "targets33.csv"),
-                            ("v3.4", "targets34.csv"), ("v3.5", "targets35.csv")):
+                            ("v3.4", "targets34.csv"), ("v3.5", "targets35.csv"), ("v3.6", "targets36.csv")):
         expected = {(r["sample"], r["format"], r["version"]): r for r in rows if r["panel"] == panel}
         metrics = "gate evidence decision both missing failed passed unknown unclear supported retrieved".split()
         with (ROOT / filename).open(encoding="utf-8", newline="") as handle:
             reader = csv.DictReader(handle)
-            identity = ["identity_correct", "identity_none"] if panel in ("v3.0", "v3.1", "v3.2", "v3.3", "v3.4", "v3.5") else []
-            guard = ["proposal_match", "issued"] if panel in ("v3.1", "v3.2", "v3.3", "v3.4", "v3.5") else []
-            overlap = ["issued_with_clearance"] if panel in ("v3.3", "v3.4", "v3.5") else []
-            if panel in ("v3.4","v3.5"):
+            identity = ["identity_correct", "identity_none"] if panel in ("v3.0", "v3.1", "v3.2", "v3.3", "v3.4", "v3.5", "v3.6") else []
+            guard = ["proposal_match", "issued"] if panel in ("v3.1", "v3.2", "v3.3", "v3.4", "v3.5", "v3.6") else []
+            overlap = ["issued_with_clearance"] if panel in ("v3.3", "v3.4", "v3.5", "v3.6") else []
+            if panel in ("v3.4","v3.5", "v3.6"):
                 overlap += ["retrieval_match", "retrieval_issued"]
-            if reader.fieldnames != ["sample", "format", "version"] + metrics + identity + guard + overlap:
+            totals = ["all_evidence", "all_decisions"] if panel == "v3.6" else []
+            if reader.fieldnames != ["sample", "format", "version"] + metrics + identity + guard + overlap + totals:
                 raise ValueError("unexpected target columns")
             for r in reader:
                 row = expected.pop((r["sample"], r["format"], r["version"]))
@@ -57,6 +58,13 @@ def render():
                         or t["both"] > min(t["evidence"], t["decision"])
                         or max(t["evidence"], t["decision"]) > t["gate"]):
                     raise ValueError("inconsistent target counts")
+                if totals:
+                    for key in totals:
+                        row[key] = int(r[key])
+                        if not row["strict"] <= row[key] <= row["N"]:
+                            raise ValueError("invalid first-review total")
+                    if row["all_evidence"] < t["evidence"] or row["all_decisions"] < t["decision"] + t["supported"]:
+                        raise ValueError("target count exceeds total")
                 if identity and r["version"] == panel:
                     correct, none = (int(r[k]) for k in identity)
                     if not (0 <= none <= t["missing"] and 0 <= correct-none <= row["N"]-t["missing"]):
@@ -64,7 +72,7 @@ def render():
                     row.update(identity_correct=correct, identity_none=none)
                 elif any(r[k] for k in identity):
                     raise ValueError("unexpected match counts")
-                if guard and r["version"] in ("v3.1", "v3.2", "v3.3", "v3.4", "v3.5"):
+                if guard and r["version"] in ("v3.1", "v3.2", "v3.3", "v3.4", "v3.5", "v3.6"):
                     count, issued = (int(r[k]) for k in guard)
                     if not 0 <= issued <= min(row["matched"], count) <= row["N"] or count > row["N"]:
                         raise ValueError("invalid recommendation counts")
@@ -74,7 +82,7 @@ def render():
                         if not max(0, issued+row["false_clear"]-row["N"]) <= paired <= min(issued, row["false_clear"]):
                             raise ValueError("invalid overlap")
                         row.update(issued_with_clearance=paired)
-                        if panel in ("v3.4","v3.5"):
+                        if panel in ("v3.4","v3.5", "v3.6"):
                             recognized, allowed = int(r["retrieval_match"]), int(r["retrieval_issued"])
                             if not (0 <= allowed <= min(issued, recognized, row["retrieved"]) and
                                     recognized <= min(t["missing"],count)):

@@ -55,7 +55,7 @@ In a matched simulation, 12 synthetic roles using one local model each reviewed 
 
 **The initial decisions still need work.** All three versions had 13/36 strictly correct first replies and nine false clearances. The final choice includes explicit guidance, so 35/36 measures action selection with that guidance. No human accuracy, speedup or advantage over other tools has been established.
 
-Open [the offline dashboard](reports/dashboard.html) in a browser from your local checkout to compare 29 panels, including the v3.5 parser experiment. [Method notes](reports/README.md) explain the counts and limitations.
+Open [the offline dashboard](reports/dashboard.html) in a browser from your local checkout to compare 30 panels, including the v3.6 evidence comparison. [Method notes](reports/README.md) explain the counts and limitations.
 
 ![Offline dashboard with the matched v2.6 comparison and separate first-reply scores](reports/preview.png)
 
@@ -155,3 +155,17 @@ python3 report.py --check
 Run `python3 report.py` to regenerate the dashboard from the CSV. You can also use `make demo`, `make check` and `make report`.
 
 [MIT License](LICENSE) · [Contribution guide](CONTRIBUTING.md)
+
+## v3.6 evidence comparison
+
+In the [v3.6 panel](reports/targets36.csv), 12 new simulated profiles reviewed three cases each per version. v3.6 asks for a comparison between the selected row and the target before recording the outcome and decision. It uses the v3.5 parser. The references were rerun with the same assignments.
+
+| First replies | v3.4 | v3.5 | v3.6 |
+|---|---:|---:|---:|
+| Strict success | 20/36 | 20/36 | 8/36 |
+| Exact evidence | 29/36 | 29/36 | 17/36 |
+| Supported decisions | 34/36 | 34/36 | 27/36 |
+| Appropriate actions | 31/36 | 31/36 | 25/36 |
+| False clearances | 0/36 | 0/36 | 3/36 |
+
+Keep v3.5 as the comparison baseline. All three new false clearances concerned a failed check. The subsequent proof step retained the failure each time. All twelve v3.6 reviews of a missing result requested retrieval, yet none explained the attempt mismatch sufficiently for evidence credit. One local model and one grader produced these simulation results. Human performance remains unmeasured.
