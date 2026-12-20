@@ -55,7 +55,7 @@ In a matched simulation, 12 synthetic roles using one local model each reviewed 
 
 **The initial decisions still need work.** All three versions had 13/36 strictly correct first replies and nine false clearances. The final choice includes explicit guidance, so 35/36 measures action selection with that guidance. No human accuracy, speedup or advantage over other tools has been established.
 
-Open [the offline dashboard](reports/dashboard.html) in a browser from your local checkout to compare 25 panels, including the v3.1 proposal experiment. [Method notes](reports/README.md) explain the counts and limitations.
+Open [the offline dashboard](reports/dashboard.html) in a browser from your local checkout to compare 26 panels, including the v3.2 descriptive action experiment. [Method notes](reports/README.md) explain the counts and limitations.
 
 ![Offline dashboard with the matched v2.6 comparison and separate first-reply scores](reports/preview.png)
 
@@ -82,6 +82,19 @@ The [v3.0 first-reply counts](reports/targets30.csv) and dashboard compare v2.7,
 ## v3.1 proposal experiment
 
 The [v3.1 panel](reports/targets31.csv) pairs the check with its job ID and requires a compatible action before issuing a recommendation. On the same 36 assignments, strict successes were 9 for v2.9, 19 for v3.0 and 12 for v3.1. The new version improved evidence use on the failed check but reduced appropriate first actions from 30 to 16 compared with v3.0. Both initial false clearances were withheld. Only 16 recommendations passed, and none of the 12 missing results received a retrieval recommendation. All three versions scored 36/36 on the separate guided menu. These are simulations on one local model.
+
+## v3.2 descriptive action experiment
+
+The [v3.2 panel](reports/targets32.csv) reran v3.0, v3.1 and v3.2 on 36 matched tasks each. v3.2 keeps v3.1’s verified job display and safeguards while restoring v3.0’s request to describe the next action. The simulation used 12 new roles on one local model.
+
+| First reply | v3.0 | v3.1 | v3.2 |
+|---|---:|---:|---:|
+| Strict success | 14/36 | 15/36 | 21/36 |
+| False clearance | 3/36 | 1/36 | 0/36 |
+| Appropriate action | 28/36 | 19/36 | 27/36 |
+| Retrieve missing result | 5/12 | 0/12 | 5/12 |
+
+All five v3.2 retrievals came from the six guided tasks. None came from the six raw tasks. The v3.2 parser recognized 23 of the 27 appropriate actions. After checking the final menu as well, v3.2 allowed 23/36 recommendations and v3.1 allowed 15/36. v3.0 checks only the final menu. These counts describe synthetic reviews with a verified status already visible.
 
 ## How the replay works
 

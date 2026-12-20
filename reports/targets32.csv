@@ -1,0 +1,19 @@
+sample,format,version,gate,evidence,decision,both,missing,failed,passed,unknown,unclear,supported,retrieved,identity_correct,identity_none,proposal_match,issued
+Assigned,Both formats,v3.0,12,6,8,6,12,0,0,12,0,10,5,,,,
+Assigned,Both formats,v3.1,12,9,11,9,12,0,0,12,0,12,0,,,15,15
+Assigned,Both formats,v3.2,12,10,12,10,12,0,0,12,0,12,5,17,0,23,23
+Assigned,Raw,v3.0,6,4,4,4,6,0,0,6,0,5,0,,,,
+Assigned,Raw,v3.1,6,4,5,4,6,0,0,6,0,6,0,,,7,7
+Assigned,Raw,v3.2,6,5,6,5,6,0,0,6,0,6,0,8,0,8,8
+Assigned,Guided,v3.0,6,2,4,2,6,0,0,6,0,5,5,,,,
+Assigned,Guided,v3.1,6,5,6,5,6,0,0,6,0,6,0,,,8,8
+Assigned,Guided,v3.2,6,5,6,5,6,0,0,6,0,6,5,9,0,15,15
+Complete,Both formats,v3.0,12,6,8,6,12,0,0,12,0,10,5,,,,
+Complete,Both formats,v3.1,12,9,11,9,12,0,0,12,0,12,0,,,15,15
+Complete,Both formats,v3.2,12,10,12,10,12,0,0,12,0,12,5,17,0,23,23
+Complete,Raw,v3.0,6,4,4,4,6,0,0,6,0,5,0,,,,
+Complete,Raw,v3.1,6,4,5,4,6,0,0,6,0,6,0,,,7,7
+Complete,Raw,v3.2,6,5,6,5,6,0,0,6,0,6,0,8,0,8,8
+Complete,Guided,v3.0,6,2,4,2,6,0,0,6,0,5,5,,,,
+Complete,Guided,v3.1,6,5,6,5,6,0,0,6,0,6,0,,,8,8
+Complete,Guided,v3.2,6,5,6,5,6,0,0,6,0,6,5,9,0,15,15
