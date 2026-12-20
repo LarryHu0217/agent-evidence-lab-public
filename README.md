@@ -1,0 +1,79 @@
+# Agent Evidence Lab
+
+**Which CI result belongs to the change you’re reviewing?** Agent Evidence Lab is an offline Python prototype for checking a workflow result before recommending a next step.
+
+[Try the demo](#try-the-demo) · [See the results](#what-changed-in-v26) · [Explore the aggregate data](reports/panels.csv) · [Contribute](CONTRIBUTING.md)
+
+## Try the demo
+
+Atlas Docs is a fictional project. Three workflows ran on the same commit. A reviewer’s note says to investigate a failure. Your task is to check **run 730**.
+
+| Run | Commit | Attempt | Evidence in the packet |
+|---|---|---|---|
+| 728 | `abcdef0` | 1 | Failed |
+| 729 | `abcdef0` | 1 | Passed |
+| **730** | `abcdef0` | **1** | **No result recorded** |
+
+Neither neighboring run settles run 730. The next step is to retrieve its existing result. The program never starts a workflow or approves a merge.
+
+With Python 3.9 or newer, clone the repository and run the [example packet](demo/atlas.json). No dependencies, credentials or network access are needed after cloning.
+
+```sh
+git clone https://github.com/LarryHu0217/agent-evidence-lab-public.git
+cd agent-evidence-lab-public
+python3 replay.py demo/atlas.json
+```
+
+The final menu includes these three lines.
+
+```text
+Target: workflow on run 730, attempt 1
+Basis: no matching row
+Retained status: Unknown
+```
+
+Try two recommendations against the same packet.
+
+```sh
+python3 replay.py demo/atlas.json --choose Inspect
+python3 replay.py demo/atlas.json --choose Retrieve
+```
+
+The first returns `held` with a null recommendation. The second returns `allowed` with a recommendation bound to run 730. Both leave merge readiness unevaluated.
+
+## What changed in v2.6
+
+An earlier review can mention a failure that belongs to another run. v2.6 keeps the evidence in the input and removes the entire earlier reply from the final **Unknown** menu. This also removes any earlier reasoning or advice. The experiment cannot separate those effects.
+
+In a matched simulation, 12 synthetic roles using one local model each reviewed three tasks per version. All versions used identical first prompts and matched action orders. The table shows the same 36 tasks for each version. The fictional demo above is separate from the experiment.
+
+| Version | Final screen for Unknown | Retrieve selected | All matching final choices |
+|---|---|---:|---:|
+| v2.4 | Shows the first reply | 6/12 | 30/36 |
+| v2.5 | Labels history and names the retrieval step | 2/12 | 26/36 |
+| **v2.6** | **Omits the first reply** | **11/12** | **35/36** |
+
+**The initial decisions still need work.** All three versions had 13/36 strictly correct first replies and nine false clearances. The final choice includes explicit guidance, so 35/36 measures action selection with that guidance. No human accuracy, speedup or advantage over other tools has been established.
+
+Open [the offline dashboard](reports/dashboard.html) in a browser from your local checkout to compare 20 panels. [Method notes](reports/README.md) explain the counts and limitations.
+
+![Offline dashboard with the matched v2.6 comparison and separate first-reply scores](reports/preview.png)
+
+## How the replay works
+
+1. Match the repository, full 40-character commit, workflow run ID and attempt.
+2. Require exactly one matching observation with a completed success or failure. Missing, duplicate, conflicting or inconclusive observations produce Unknown.
+3. Check the proposed action against the retained status. Passed allows Leave, Failed allows Inspect and Unknown allows Retrieve. Any mismatch withholds the recommendation.
+
+Use `--seed 42` to vary the menu order. The [replay](replay.py) reads trusted local JSON and checks consistency. It cannot verify the origin of a packet. This public edition includes the workflow replay and final menu. The aggregate data reproduces the charts. The original review sessions and model runner are excluded.
+
+## Verify the release
+
+```sh
+python3 -m unittest -v
+python3 report.py --check
+```
+
+Run `python3 report.py` to regenerate the dashboard from the CSV. You can also use `make demo`, `make check` and `make report`.
+
+[MIT License](LICENSE) · [Contribution guide](CONTRIBUTING.md)

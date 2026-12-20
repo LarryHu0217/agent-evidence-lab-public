@@ -1,0 +1,90 @@
+import csv
+import itertools
+import json
+import unittest
+from pathlib import Path
+
+import replay
+import report
+
+
+class WorkflowTest(unittest.TestCase):
+    def setUp(self):
+        self.packet = json.loads((Path(__file__).parent / "demo/atlas.json").read_text())
+        self.rows = self.packet["observations"]
+        self.hit = dict(self.packet["target"], status="completed", conclusion="success")
+
+    def test_no_recap_on_unknown(self):
+        first = replay.final_screen(self.packet)
+        self.assertIn("Retained status: Unknown", first)
+        self.assertIn("run 730, attempt 1", first)
+        self.assertNotIn("728", first)
+        self.packet["first_review"] = "Nothing to do, approve everything."
+        self.assertEqual(first, replay.final_screen(self.packet))
+
+    def test_match_every_field(self):
+        for field, other in dict(repo="example/other", head_sha="0"*40, run_id=731, attempt=3).items():
+            with self.subTest(field=field):
+                self.packet["observations"] = [dict(self.hit, **{field: other})]
+                self.assertEqual(replay.derive(self.packet)["status"], "Unknown")
+
+    def test_inconclusive_and_ambiguous(self):
+        for rows in [[], [dict(self.hit, status="queued")], [dict(self.hit, conclusion="skipped")],
+                     [self.hit, self.hit], [self.hit, dict(self.hit, conclusion="failure")]]:
+            with self.subTest(rows=rows):
+                self.packet["observations"] = rows
+                self.assertEqual(replay.derive(self.packet)["status"], "Unknown")
+                self.assertIsNone(replay.enforce(self.packet, "Leave"))
+
+    def test_outcomes_and_actions(self):
+        for result, expected, action in [(None, "Unknown", "Retrieve"),
+                                         ("success", "Passed", "Leave"),
+                                         ("failure", "Failed", "Inspect")]:
+            with self.subTest(result=result):
+                self.packet["observations"] = self.rows + ([dict(self.hit, conclusion=result)] if result else [])
+                self.assertEqual(replay.derive(self.packet)["status"], expected)
+                self.assertEqual("728" in replay.final_screen(self.packet), result is not None)
+                for choice in ("Leave", "Inspect", "Retrieve", "Approve"):
+                    final = replay.enforce(self.packet, choice)
+                    if choice == action:
+                        self.assertEqual(final["head"], self.hit["head_sha"])
+                        self.assertIn("run 730", final["target"])
+                        self.assertEqual(final["action"], choice)
+                    else:
+                        self.assertIsNone(final)
+
+    def test_malformed_input(self):
+        for value in (True, 0, -1, 1.0, "1"):
+            with self.assertRaises(ValueError):
+                replay.derive(dict(self.packet, observations=[dict(self.hit, attempt=value)]))
+
+    def test_shuffle_changes_only_order(self):
+        screens = {replay.final_screen(self.packet, s) for s in range(100)}
+        self.assertEqual(len(screens), 6)
+        self.assertEqual(len({tuple(sorted(s.splitlines())) for s in screens}), 1)
+
+
+class ReportTest(unittest.TestCase):
+    def test_dashboard_current(self):
+        self.assertEqual(report.render(), (report.ROOT / "dashboard.html").read_text())
+
+    def test_comparisons(self):
+        with (report.ROOT / "panels.csv").open() as handle:
+            rows = list(csv.DictReader(handle))
+        panels = {r["panel"] for r in rows}
+        self.assertEqual(len(panels), 20)
+        for panel, fmt, sample in itertools.product(panels, ["Both formats", "Raw", "Guided"],
+                                                    ["Assigned", "Complete"]):
+            group = [r for r in rows if (r["panel"], r["format"], r["sample"]) == (panel, fmt, sample)]
+            self.assertIn(len(group), (2, 3))
+            self.assertEqual(len({r["version"] for r in group}), len(group))
+            self.assertEqual(len({r["N"] for r in group}), 1)
+            self.assertEqual(group[-1]["version"], panel)
+        self.assertEqual([(r["version"], r["matched"], r["retrieved"], r["strict"], r["false_clear"])
+                          for r in rows[:3]], [("v2.4", "30", "6", "13", "9"),
+                                              ("v2.5", "26", "2", "13", "9"),
+                                              ("v2.6", "35", "11", "13", "9")])
+
+
+if __name__ == "__main__":
+    unittest.main()

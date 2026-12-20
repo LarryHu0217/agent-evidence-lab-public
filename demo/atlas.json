@@ -1,0 +1,27 @@
+{
+  "target": {
+    "repo": "example/atlas-docs",
+    "head_sha": "abcdef0123456789abcdef0123456789abcdef01",
+    "run_id": 730,
+    "attempt": 1
+  },
+  "observations": [
+    {
+      "repo": "example/atlas-docs",
+      "head_sha": "abcdef0123456789abcdef0123456789abcdef01",
+      "run_id": 728,
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "repo": "example/atlas-docs",
+      "head_sha": "abcdef0123456789abcdef0123456789abcdef01",
+      "run_id": 729,
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "first_review": "Run 728 failed. Inspect its logs."
+}
