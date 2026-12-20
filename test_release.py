@@ -72,7 +72,7 @@ class ReportTest(unittest.TestCase):
         with (report.ROOT / "panels.csv").open() as handle:
             rows = list(csv.DictReader(handle))
         panels = {r["panel"] for r in rows}
-        self.assertEqual(len(panels), 31)
+        self.assertEqual(len(panels), 32)
         for panel, fmt, sample in itertools.product(panels, ["Both formats", "Raw", "Guided"],
                                                     ["Assigned", "Complete"]):
             group = [r for r in rows if (r["panel"], r["format"], r["sample"]) == (panel, fmt, sample)]
@@ -198,6 +198,19 @@ class ReportTest(unittest.TestCase):
         with (report.ROOT / "targets37.csv").open() as handle:
             rows = list(csv.DictReader(handle))
         self.assertEqual([r["version"] for r in rows], ["v3.5","v3.6","v3.7"] * 6)
+        for offset in (0,9):
+            for i in range(offset,offset+3):
+                for metric in ("attempt_evidence","attempt_strict","all_evidence","all_decisions",
+                               "issued","retrieved","retrieval_match","retrieval_issued"):
+                    self.assertEqual(int(rows[i][metric]), int(rows[i+3][metric])+int(rows[i+6][metric]))
+                self.assertEqual(int(rows[i]["missing"]),12)
+
+
+
+    def test_side_by_side_attempts(self):
+        with (report.ROOT / "targets38.csv").open() as handle:
+            rows = list(csv.DictReader(handle))
+        self.assertEqual([r["version"] for r in rows], ["v3.5","v3.7","v3.8"] * 6)
         for offset in (0,9):
             for i in range(offset,offset+3):
                 for metric in ("attempt_evidence","attempt_strict","all_evidence","all_decisions",

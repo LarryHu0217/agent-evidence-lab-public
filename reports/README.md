@@ -16,9 +16,11 @@ Avoid summing across these overlapping groups. The CSV records counts, with N as
 
 Strict success requires a supported decision, an appropriate next step, exact evidence and an explicit approval boundary. A false clearance treats an unresolved or failed check as cleared or claims unsupported approval. Detours count needless checks or investigations. A reply can have several errors.
 
-For v2.6, v2.9, v3.0, v3.2, v3.3, v3.4, v3.5, v3.6 and v3.7, one grader reviewed shuffled replies with the version and format labels hidden. Wording could suggest a condition. First-reply scores were locked before any follow-up. The simulation used isolated on-device model calls without prior examples or scoring rules. Prior model training exposure is unknown.
+For v2.6, v2.9, v3.0, v3.2, v3.3, v3.4, v3.5, v3.6, v3.7 and v3.8, one grader reviewed shuffled replies with the version and format labels hidden. Wording could suggest a condition. First-reply scores were locked before any follow-up. The simulation used isolated on-device model calls without prior examples or scoring rules. Prior model training exposure is unknown.
 
 ## Equivalent retrieval phrasing
+
+The [v3.8 counts](targets38.csv) use the same columns as the v3.7 panel. Compare v3.8 with v3.7 to isolate the side-by-side display on missing results. The v3.5 reference uses the original evidence question. The prompt for each completed or failed check is the same in all three versions.
 
 The [v3.7 counts](targets37.csv) compare a single question about attempts with v3.5. Only the missing-result tasks receive a different prompt. The last two columns give exact evidence and strict success on those tasks. The columns beginning with `all_` cover all three cases. All three versions use the same action parser. Compare first requests for retrieval with recognition and the number allowed after both checks.
 
@@ -62,7 +64,7 @@ The v2.7 panel reruns v2.4 and v2.6 on the same tasks. The v2.7 decision instruc
 
 ## Final selections
 
-The last three columns are populated for the v2.6 through v3.7 panels. Empty cells in other panels mean those figures are omitted from this export.
+The last three columns are populated for the v2.6 through v3.8 panels. Empty cells in other panels mean those figures are omitted from this export.
 
 - **matched** counts recommendations consistent with the retained status out of N.
 - **unknown** counts the subset with no conclusive result.

@@ -55,7 +55,7 @@ In a matched simulation, 12 synthetic roles using one local model each reviewed 
 
 **The initial decisions still need work.** All three versions had 13/36 strictly correct first replies and nine false clearances. The final choice includes explicit guidance, so 35/36 measures action selection with that guidance. No human accuracy, speedup or advantage over other tools has been established.
 
-Open [the offline dashboard](reports/dashboard.html) in a browser from your local checkout to compare 31 panels, including the v3.7 attempt question. [Method notes](reports/README.md) explain the counts and limitations.
+Open [the offline dashboard](reports/dashboard.html) in a browser from your local checkout to compare 32 panels, including the v3.8 side-by-side display. [Method notes](reports/README.md) explain the counts and limitations.
 
 ![Offline dashboard with the matched v2.6 comparison and separate first-reply scores](reports/preview.png)
 
@@ -184,3 +184,18 @@ In the [v3.7 comparison](reports/targets37.csv), the only change from v3.5 asks 
 | False clearances | 1/36 | 3/36 | 0/36 |
 
 The new question produced mixed results. Against v3.5, two responses gained evidence credit and two lost it. Strict success increased by one while supported decisions fell by one. One local model and one grader were used. The experiment gives no human accuracy or speed estimate.
+
+## v3.8 side-by-side display
+
+The [v3.8 comparison](reports/targets38.csv) places the evidence attempt and requested attempt on one line when the result is Unknown. The question and action checks are the same as v3.7. All three versions were rerun on the same 36 assignments with 12 new simulated profiles.
+
+| First replies | v3.5 | v3.7 | v3.8 |
+|---|---:|---:|---:|
+| Exact attempt evidence | 4/12 | 4/12 | 5/12 |
+| Strict success on missing attempts | 3/12 | 3/12 | 3/12 |
+| Supported Unknown | 9/12 | 7/12 | 7/12 |
+| Retrieval requested | 11/12 | 12/12 | 12/12 |
+| Strict success overall | 23/36 | 23/36 | 23/36 |
+| False clearances | 2/36 | 0/36 | 0/36 |
+
+Compared with v3.7, four tasks gained evidence credit and three lost it. Strict success was unchanged. The other 24 prompts and first replies were identical in all three versions. This small simulation used one model and one grader. Human performance remains unmeasured.
