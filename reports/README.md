@@ -18,6 +18,10 @@ Strict success requires a supported decision, an appropriate next step, exact ev
 
 For v2.6, v2.9 and v3.0, one grader reviewed shuffled replies with the version and format labels hidden. Wording could suggest a condition. First-reply scores were locked before any follow-up. The simulation used isolated on-device model calls without prior examples or scoring rules. Prior model training exposure is unknown.
 
+## Proposal check
+
+The [v3.1 counts](targets31.csv) compare v2.9, v3.0 and v3.1 on matched tasks. v3.0 and v3.1 share the same identity choices. The v3.1 row reports those counts plus compatible first proposal fields and recommendations allowed after the final menu. Both actions must match the verified status. The graded first action measures meaning, while the proposal field also requires exact syntax. Withholding a recommendation cannot change the first grade. No recommendation is executed.
+
 ## Separate identity selection
 
 The [v3.0 comparison](targets30.csv) reruns v2.7, v2.9 and v3.0. A separate upstream process selects a shared source. In v3.0 the reviewer picks one row or None from metadata alone. An independent matcher verifies the target before showing any result. Earlier outcomes stay hidden. The two additional columns count correct identity choices overall and correct None choices on missing results. They apply only to v3.0. These counts precede verification and do not enter the first decision grade. Both staging and visibility changed.
@@ -36,7 +40,7 @@ The v2.7 panel reruns v2.4 and v2.6 on the same tasks. The v2.7 decision instruc
 
 ## Final selections
 
-The last three columns are populated for the v2.6 through v3.0 panels. Empty cells in other panels mean those figures are omitted from this export.
+The last three columns are populated for the v2.6 through v3.1 panels. Empty cells in other panels mean those figures are omitted from this export.
 
 - **matched** counts recommendations consistent with the retained status out of N.
 - **unknown** counts the subset with no conclusive result.

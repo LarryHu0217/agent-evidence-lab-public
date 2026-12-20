@@ -55,7 +55,7 @@ In a matched simulation, 12 synthetic roles using one local model each reviewed 
 
 **The initial decisions still need work.** All three versions had 13/36 strictly correct first replies and nine false clearances. The final choice includes explicit guidance, so 35/36 measures action selection with that guidance. No human accuracy, speedup or advantage over other tools has been established.
 
-Open [the offline dashboard](reports/dashboard.html) in a browser from your local checkout to compare 24 panels, including the v3.0 identity matching experiment. [Method notes](reports/README.md) explain the counts and limitations.
+Open [the offline dashboard](reports/dashboard.html) in a browser from your local checkout to compare 25 panels, including the v3.1 proposal experiment. [Method notes](reports/README.md) explain the counts and limitations.
 
 ![Offline dashboard with the matched v2.6 comparison and separate first-reply scores](reports/preview.png)
 
@@ -78,6 +78,10 @@ On 36 new matched assignments, v2.9 asked whether evidence existed for the exact
 On a fresh matched panel, the reviewer chose a row or None from identities alone. A separate matcher verified the target before showing a result. Reviewers chose the right identity 13/36 times. No reviewer selected “None” on the 12 missing results. After verification, nine replies supported Unknown and eight requested retrieval, up from one and zero with v2.9. Exact evidence with a supported decision on the failed check fell from seven to four of 12. One reply recognized a missing result and still closed the check.
 
 The [v3.0 first-reply counts](reports/targets30.csv) and dashboard compare v2.7, v2.9 and v3.0 on these same tasks. The simulation changes both visibility and feedback. Its results do not establish human performance.
+
+## v3.1 proposal experiment
+
+The [v3.1 panel](reports/targets31.csv) pairs the check with its job ID and requires a compatible action before issuing a recommendation. On the same 36 assignments, strict successes were 9 for v2.9, 19 for v3.0 and 12 for v3.1. The new version improved evidence use on the failed check but reduced appropriate first actions from 30 to 16 compared with v3.0. Both initial false clearances were withheld. Only 16 recommendations passed, and none of the 12 missing results received a retrieval recommendation. All three versions scored 36/36 on the separate guided menu. These are simulations on one local model.
 
 ## How the replay works
 

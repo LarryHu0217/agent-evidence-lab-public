@@ -72,7 +72,7 @@ class ReportTest(unittest.TestCase):
         with (report.ROOT / "panels.csv").open() as handle:
             rows = list(csv.DictReader(handle))
         panels = {r["panel"] for r in rows}
-        self.assertEqual(len(panels), 24)
+        self.assertEqual(len(panels), 25)
         for panel, fmt, sample in itertools.product(panels, ["Both formats", "Raw", "Guided"],
                                                     ["Assigned", "Complete"]):
             group = [r for r in rows if (r["panel"], r["format"], r["sample"]) == (panel, fmt, sample)]
@@ -81,14 +81,14 @@ class ReportTest(unittest.TestCase):
             self.assertEqual(len({r["N"] for r in group}), 1)
             self.assertEqual(group[-1]["version"], panel)
         self.assertEqual([(r["version"], r["matched"], r["retrieved"], r["strict"], r["false_clear"])
-                          for r in rows[72:75]], [("v2.4", "30", "6", "13", "9"),
+                          for r in rows[90:93]], [("v2.4", "30", "6", "13", "9"),
                                               ("v2.5", "26", "2", "13", "9"),
                                               ("v2.6", "35", "11", "13", "9")])
 
 
     def test_initial_decision_panel(self):
         with (report.ROOT / "panels.csv").open() as handle:
-            rows = list(csv.DictReader(handle))[54:57]
+            rows = list(csv.DictReader(handle))[72:75]
         self.assertEqual([(r["panel"], r["version"], r["false_clear"], r["strict"])
                           for r in rows], [("v2.7", "v2.4", "7", "12"),
                                           ("v2.7", "v2.6", "7", "12"),
@@ -124,6 +124,16 @@ class ReportTest(unittest.TestCase):
             self.assertEqual(bool(r["identity_correct"]), r["version"] == "v3.0")
             self.assertEqual(bool(r["identity_none"]), r["version"] == "v3.0")
         for metric in ("identity_correct", "identity_none"):
+            self.assertEqual(int(rows[2][metric]), int(rows[5][metric]) + int(rows[8][metric]))
+
+
+    def test_proposal_panel(self):
+        with (report.ROOT / "targets31.csv").open() as handle:
+            rows = list(csv.DictReader(handle))
+        self.assertEqual([r["version"] for r in rows], ["v2.9", "v3.0", "v3.1"] * 6)
+        for r in rows:
+            self.assertEqual(bool(r["issued"]), r["version"] == "v3.1")
+        for metric in ("proposal_match", "issued"):
             self.assertEqual(int(rows[2][metric]), int(rows[5][metric]) + int(rows[8][metric]))
 
 

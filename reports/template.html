@@ -82,14 +82,18 @@ for(const k of fields){
 function paint(){
   const rows=data.filter(r=>fields.every(k=>r[k]===el(k).value));
   const v27=el('panel').value==='v2.7';
-  const latest=rows.at(-1), v30=latest.version==='v3.0';
+  const latest=rows.at(-1), v31=latest.version==='v3.1', v30=latest.version==='v3.0';
   const v29=el('panel').value==='v2.9';
   const hasTargets=!!rows[0].targets;
   el('firstChange').hidden=!v27&&!hasTargets;
   el('targets').hidden=!hasTargets;
   if(hasTargets){
-    el('targetFile').href=v30?'targets30.csv':v29?'targets29.csv':'targets.csv';
-    el('firstChange').textContent=v30
+    el('targetFile').href=v31?'targets31.csv':v30?'targets30.csv':v29?'targets29.csv':'targets.csv';
+    el('firstChange').textContent=v31
+      ? 'v3.1 pairs the check and job ID. Both actions must match the verified status. '+
+        latest.proposal_match+'/'+latest.N+' first proposals matched. '+latest.issued+'/'+latest.N+
+        ' recommendations allowed. The final menu below is evaluated separately.'
+      : v30
       ? 'v3.0 asks for the exact row or None before showing outcomes. Identity choices · '+
         latest.identity_correct+'/'+latest.N+' correct overall. On missing results, '+
         latest.identity_none+'/'+latest.targets.missing+' correctly chose None. Compare with v2.9 on this panel.'
