@@ -46,6 +46,11 @@ a{color:#07614a}footer,section p{font-size:14px}
 <noscript>Open the CSV below to read the results without JavaScript.</noscript>
 <div aria-live="polite">
 <p id="firstChange" hidden></p>
+<section id="fieldChecks" hidden>
+<h2>Which recommendations did the field checks withhold?</h2>
+<p>Extra holds are recommendations withheld despite both action choices matching the verified status. Strict held counts those with a strictly correct first reply. Conflicts and citation issues can overlap.</p>
+<div class="scroll"><table><thead><tr><th>Version</th><th>Conflicts</th><th>Citation issues</th><th>Extra holds</th><th>Strict held</th><th>Allowed</th><th>Allowed with false clear</th></tr></thead><tbody id="fieldRows"></tbody></table></div>
+</section>
 <section id="attempts" hidden>
 <h2>Missing result · Which attempt was shown?</h2>
 <p>Evidence credit requires distinguishing the available attempt from the requested one. Retrieval can be appropriate even when that explanation is missing.</p>
@@ -87,26 +92,30 @@ for(const k of fields){
 function paint(){
   const rows=data.filter(r=>fields.every(k=>r[k]===el(k).value));
   const v27=el('panel').value==='v2.7';
-  const latest=rows.at(-1), v40=latest.version==='v4.0', v39=latest.version==='v3.9', v38=latest.version==='v3.8', v37=latest.version==='v3.7', v36=latest.version==='v3.6', v35=latest.version==='v3.5', v34=latest.version==='v3.4', v33=latest.version==='v3.3', v32=latest.version==='v3.2', v31=latest.version==='v3.1', v30=latest.version==='v3.0';
+  const latest=rows.at(-1), v41=latest.version==='v4.1', v40=latest.version==='v4.0', v39=latest.version==='v3.9', v38=latest.version==='v3.8', v37=latest.version==='v3.7', v36=latest.version==='v3.6', v35=latest.version==='v3.5', v34=latest.version==='v3.4', v33=latest.version==='v3.3', v32=latest.version==='v3.2', v31=latest.version==='v3.1', v30=latest.version==='v3.0';
   const v29=el('panel').value==='v2.9';
   const hasTargets=!!rows[0].targets;
   el('firstChange').hidden=!v27&&!hasTargets;
   el('targets').hidden=!hasTargets;
-  el('attempts').hidden=!(v37||v38||v39||v40);
-  el('attemptRows').innerHTML=v40||v39||v38||v37?rows.map(r=>'<tr><th scope="row">'+r.version+'</th>'+
+  el('fieldChecks').hidden=!v41;
+  el('fieldRows').innerHTML=v41?rows.slice(1).map(r=>'<tr><th scope="row">'+r.version+'</th>'+
+    ['conflict','citation','additional','strict_held','issued','issued_with_clearance'].map(k=>'<td>'+r[k]+'</td>').join('')+'</tr>').join(''):'';
+  el('attempts').hidden=!(v37||v38||v39||v40||v41);
+  el('attemptRows').innerHTML=v41||v40||v39||v38||v37?rows.map(r=>'<tr><th scope="row">'+r.version+'</th>'+
     [r.attempt_evidence,r.attempt_strict,r.targets.retrieved,r.retrieval_match,r.retrieval_issued]
     .map(n=>'<td>'+n+'/'+r.targets.missing+'</td>').join('')+'</tr>').join(''):'';
   if(hasTargets){
-    el('targetFile').href=v40?'targets40.csv':v39?'targets39.csv':v38?'targets38.csv':v37?'targets37.csv':v36?'targets36.csv':v35?'targets35.csv':v34?'targets34.csv':v33?'targets33.csv':v32?'targets32.csv':v31?'targets31.csv':v30?'targets30.csv':v29?'targets29.csv':'targets.csv';
-    el('firstChange').textContent=v40||v39||v38||v37
-      ? (v40?'v4.0 uses the v3.8 display and six required fields. Its field checks flagged '+latest.flagged+'/'+latest.N+
+    el('targetFile').href=v41?'targets41.csv':v40?'targets40.csv':v39?'targets39.csv':v38?'targets38.csv':v37?'targets37.csv':v36?'targets36.csv':v35?'targets35.csv':v34?'targets34.csv':v33?'targets33.csv':v32?'targets32.csv':v31?'targets31.csv':v30?'targets30.csv':v29?'targets29.csv':'targets.csv';
+    el('firstChange').textContent=v41||v40||v39||v38||v37
+      ? (v41?'v4.1 uses the v3.8 display and v4.0 status checks. It separates the selected row, job, shown attempt and requested attempt. ':
+         v40?'v4.0 uses the v3.8 display and six required fields. Its field checks flagged '+latest.flagged+'/'+latest.N+
          ' first replies, including '+latest.flagged_clear+' false clearances. Conflicts · '+latest.conflict+
          ' · Citation issues · '+latest.citation+' (can overlap). Extra holds after both action checks · '+latest.additional+
          ' · Of those, '+latest.strict_held+' were strictly correct. ':
          v39?'v3.9 explicitly shows the mismatch and missing result. Compare with v3.8 to see how reviewers use the supplied interpretation. ':
          v38?'v3.8 shows the available and requested attempts side by side on Unknown. Compare with v3.7 to isolate the display change. ':
              'v3.7 changes only the Unknown evidence question from v3.5. ')+
-        (v40?'Both references use the v3.5 parser. v4.0 checks a selected action. ':'All three versions use the v3.5 parser. ')+
+        (v41?'Both structured responses use field checks. ':v40?'Both references use the v3.5 parser. v4.0 checks a selected action. ':'All three versions use the v3.5 parser. ')+
         'Exact evidence / supported decisions across all tasks · '+
         rows.map(r=>r.version+' '+r.all_evidence+' / '+r.all_decisions+' of '+r.N).join(' · ')+
         '. Recommendations allowed after all checks · '+rows.map(r=>r.version+' '+r.issued+'/'+r.N).join(' · ')+'.'

@@ -55,7 +55,7 @@ In a matched simulation, 12 synthetic roles using one local model each reviewed 
 
 **The initial decisions still need work.** All three versions had 13/36 strictly correct first replies and nine false clearances. The final choice includes explicit guidance, so 35/36 measures action selection with that guidance. No human accuracy, speedup or advantage over other tools has been established.
 
-Open [the offline dashboard](reports/dashboard.html) in a browser from your local checkout to compare 34 panels, including the v4.0 required fields comparison. [Method notes](reports/README.md) explain the counts and limitations.
+Open [the offline dashboard](reports/dashboard.html) in a browser from your local checkout to compare 35 panels, including the v4.1 citation comparison. [Method notes](reports/README.md) explain the counts and limitations.
 
 ![Offline dashboard with the matched v2.6 comparison and separate first-reply scores](reports/preview.png)
 
@@ -232,3 +232,19 @@ The [v4.0 panel](reports/targets40.csv) reran both references and the new versio
 v4.0 gained eight strict successes and lost nine against v3.8. All five incorrect failure claims paired a consistent result and decision with the wrong action for the verified status. The independent status check flagged them. No v4.0 reply falsely cleared a target, so detection of false clearances remains unmeasured in this panel.
 
 The citation checks withheld 24 of 31 recommendations that passed both action checks, including 15 with strictly correct first replies. Literal source identifiers and a fixed order for attempt numbers were stricter than the grading rubric. Only seven recommendations remained, all for passed checks. The two reference versions allowed 26 and 27 respectively. Keep v3.8 as the reference. This is a small simulation on reused cases with one grader. Human accuracy and timing remain unmeasured.
+
+## v4.1 separate citation fields
+
+The [v4.1 panel](reports/targets41.csv) compared 12 fresh simulated maintainer roles on the same three cases per version. Both references were rerun. v4.1 keeps the v3.8 evidence display and v4.0 status checks. The reviewer enters the selected row, job ID, evidence attempt and requested attempt separately.
+
+| First replies | v3.8 | v4.0 | v4.1 |
+|---|---:|---:|---:|
+| Strictly correct | 19/36 | 21/36 | 18/36 |
+| Supported decision | 31/36 | 27/36 | 24/36 |
+| Exact evidence | 27/36 | 21/36 | 21/36 |
+| Appropriate action | 32/36 | 28/36 | 31/36 |
+| False clearances | 0 | 0 | 4 |
+
+Ten of twelve v4.1 replies on the missing result entered the requested number in both attempt fields. Three falsely reported success. One other reply falsely cleared a failed check despite accurate identifiers. The model also copied a run identifier into the requested attempt field three times.
+
+All four false clearances triggered the field checks and also failed the first action check. None produced a recommendation. The checks also withheld all 12 strictly correct replies on the passed check because they copied the displayed absence wording instead of entering the required absence marker. Across all tasks v3.8 allowed 28 recommendations, v4.0 allowed nine and v4.1 allowed seven. The first scores remain unchanged after these checks. Keep v3.8 as the reference for the next experiment. The counts describe one local model and one grader. Human performance remains unmeasured.
