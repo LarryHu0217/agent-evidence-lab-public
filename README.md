@@ -55,7 +55,7 @@ In a matched simulation, 12 synthetic roles using one local model each reviewed 
 
 **The initial decisions still need work.** All three versions had 13/36 strictly correct first replies and nine false clearances. The final choice includes explicit guidance, so 35/36 measures action selection with that guidance. No human accuracy, speedup or advantage over other tools has been established.
 
-Open [the offline dashboard](reports/dashboard.html) in a browser from your local checkout to compare 21 panels, including the v2.7 first-decision experiment. [Method notes](reports/README.md) explain the counts and limitations.
+Open [the offline dashboard](reports/dashboard.html) in a browser from your local checkout to compare 22 panels, including the v2.8 exact-check experiment. [Method notes](reports/README.md) explain the counts and limitations.
 
 ![Offline dashboard with the matched v2.6 comparison and separate first-reply scores](reports/preview.png)
 
@@ -64,6 +64,10 @@ Open [the offline dashboard](reports/dashboard.html) in a browser from your loca
 A separate panel reran v2.4, v2.6 and v2.7 on 36 fresh matched assignments. v2.7 asks reviewers to require a completed success for the exact target before passing it. Initial false clearances fell from 7/36 in each reference to 2/36. Strict successes rose from 12/36 to 16/36. Six earlier clearances disappeared, one persisted and one was new. Only one of the six replacements met every strict criterion. The two references share their first prompts and seeds.
 
 The screenshot above shows the earlier v2.6 panel. The offline dashboard opens on the newer comparison. The workflow demo still illustrates the shared final action screen.
+
+## v2.8 exact-check experiment
+
+The latest dashboard compares v2.6, v2.7 and v2.8 on a new matched panel. v2.8 asks for the exact check and target before distinguishing a missing observation from an observed failure. In this simulation, correct evidence and a supported decision on the failed check rose from 7/12 in v2.7 to 10/12 in v2.8. Reviewers also called a missing outcome Failed more often, rising from 2/12 to 9/12. See the [first-reply counts](reports/targets.csv) and [methods](reports/README.md).
 
 ## How the replay works
 

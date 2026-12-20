@@ -18,13 +18,17 @@ Strict success requires a supported decision, an appropriate next step, exact ev
 
 For v2.6, one grader reviewed shuffled replies with the version and format labels hidden. Wording could suggest a condition. First-reply scores were locked before any follow-up. The simulation used isolated on-device model calls without prior examples or scoring rules. Prior model training exposure is unknown.
 
+## Exact check and missing outcome
+
+The v2.8 panel compares the original v2.6 and v2.7 formats with a request to name the exact check and target before deciding whether evidence is present. The [target counts](targets.csv) use aggregate first replies only. The gate columns count correct evidence, a supported decision and their intersection. For a missing result, the four proposed statuses (Failed, Passed, Unknown, unclear) are mutually exclusive. Supported Unknown and appropriate retrieval are separate counts. Final selections are recorded separately in the main table.
+
 ## Initial decision comparison
 
 The v2.7 panel reruns v2.4 and v2.6 on the same tasks. The v2.7 decision instruction requires an exact completed success to pass. A reviewer can challenge the status. Compare false clearances first against v2.6 and check whether decision quality or unnecessary detours got worse. A disappearing false clearance does not guarantee a correct decision. Both references use the same first prompt.
 
 ## Final selections
 
-The last three columns are populated for the v2.6 and v2.7 panels. Empty cells in other panels mean those figures are omitted from this export.
+The last three columns are populated for the v2.6, v2.7 and v2.8 panels. Empty cells in other panels mean those figures are omitted from this export.
 
 - **matched** counts recommendations consistent with the retained status out of N.
 - **unknown** counts the subset with no conclusive result.

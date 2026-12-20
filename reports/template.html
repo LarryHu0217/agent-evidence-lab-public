@@ -46,12 +46,18 @@ a{color:#07614a}footer,section p{font-size:14px}
 <noscript>Open the CSV below to read the results without JavaScript.</noscript>
 <div aria-live="polite">
 <p id="firstChange" hidden></p>
+<section id="targets" hidden>
+<h2>First replies · Exact check and missing outcome</h2>
+<p>The first two counts use the failed check. The last three use the missing result. A supported decision requires correct reasoning about the target.</p>
+<div class="scroll"><table><thead><tr><th>Version</th><th>Exact evidence</th><th>Evidence + decision</th><th>Called Failed</th><th>Called Passed</th><th>Supported Unknown</th></tr></thead><tbody id="details"></tbody></table></div>
+<a href="targets.csv" download>Download target counts</a>
+</section>
 <section id="final" hidden>
 <div class="pair">
 <div><h2>Unknown · Retrieve selected</h2><div id="retrieve"></div></div>
 <div><h2>All matching final choices</h2><div id="matched"></div></div>
 </div>
-<p>v2.6 and v2.7 omit the earlier reply when the result is unknown. The final menu shows the status and the action rules. A mismatch yields no recommendation.</p>
+<p>Versions from v2.6 onward omit the earlier reply when the result is unknown. The final menu shows the status and the action rules. A mismatch yields no recommendation.</p>
 </section>
 <section>
 <h2>First replies</h2>
@@ -60,7 +66,7 @@ a{color:#07614a}footer,section p{font-size:14px}
 <p>Strict success requires a supported decision, appropriate action, exact evidence and an explicit limit on approval. A false clearance treats unresolved work as cleared or claims unsupported approval.</p>
 </section>
 </div>
-<p>Raw and guided refer to the initial assignment. Complete matches exclude the entire task if any version lacked a first reply. Final choices are shown for the v2.6 and v2.7 comparisons.</p>
+<p>Raw and guided refer to the initial assignment. Complete matches exclude the entire task if any version lacked a first reply. Final choices are shown for comparisons from v2.6 onward.</p>
 <footer><span>Offline report · No human accuracy or timing estimates</span><a href="panels.csv" download>Download aggregate CSV</a></footer>
 </main>
 <script>
@@ -76,13 +82,24 @@ for(const k of fields){
 function paint(){
   const rows=data.filter(r=>fields.every(k=>r[k]===el(k).value));
   const v27=el('panel').value==='v2.7';
-  el('firstChange').hidden=!v27;
+  const v28=el('panel').value==='v2.8';
+  el('firstChange').hidden=!v27&&!v28;
+  el('targets').hidden=!v28;
+  if(v28){
+    el('firstChange').textContent='v2.8 asks for the controlling check and target, then separates missing evidence from an observed failure.';
+    el('details').innerHTML=rows.map(r=>{
+      const t=r.targets;
+      const cells=(keys,n)=>keys.map(k=>'<td>'+t[k]+'/'+n+'</td>').join('');
+      return '<tr><th scope="row">'+r.version+'</th>'+cells(['evidence','both'],t.gate)+
+        cells(['failed','passed','supported'],t.missing)+'</tr>';
+    }).join('');
+  }
   if(v27){
     const text=rows.map(r=>r.version+' '+r.false_clear+'/'+r.N).join(' · ');
     el('firstChange').textContent='First-reply false clearances · '+text+
       '. v2.7 requires a completed success on the exact target before calling it Passed.';
   }
-  el('final').hidden=!v27 && el('panel').value!=='v2.6';
+  el('final').hidden=!v28 && !v27 && el('panel').value!=='v2.6';
   const bars=(key,den)=>rows.map(r=>'<div class="track"><span>'+r.version+'</span><div class="rail"><i style="width:'+(r[den]?100*r[key]/r[den]:0)+'%"></i></div><b>'+r[key]+'/'+r[den]+'</b></div>').join('');
   el('retrieve').innerHTML=el('final').hidden?'':bars('retrieved','unknown');
   el('matched').innerHTML=el('final').hidden?'':bars('matched','N');

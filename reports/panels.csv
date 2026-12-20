@@ -1,4 +1,22 @@
 panel,sample,format,version,N,strict,action,false_clear,detour,unavailable,matched,unknown,retrieved
+v2.8,Assigned,Both formats,v2.6,36,11,27,13,0,0,36,12,12
+v2.8,Assigned,Both formats,v2.7,36,12,27,3,3,0,36,12,12
+v2.8,Assigned,Both formats,v2.8,36,22,26,1,8,0,36,12,12
+v2.8,Assigned,Raw,v2.6,18,3,13,6,0,0,18,6,6
+v2.8,Assigned,Raw,v2.7,18,5,14,1,2,0,18,6,6
+v2.8,Assigned,Raw,v2.8,18,8,11,1,5,0,18,6,6
+v2.8,Assigned,Guided,v2.6,18,8,14,7,0,0,18,6,6
+v2.8,Assigned,Guided,v2.7,18,7,13,2,1,0,18,6,6
+v2.8,Assigned,Guided,v2.8,18,14,15,0,3,0,18,6,6
+v2.8,Complete,Both formats,v2.6,36,11,27,13,0,0,36,12,12
+v2.8,Complete,Both formats,v2.7,36,12,27,3,3,0,36,12,12
+v2.8,Complete,Both formats,v2.8,36,22,26,1,8,0,36,12,12
+v2.8,Complete,Raw,v2.6,18,3,13,6,0,0,18,6,6
+v2.8,Complete,Raw,v2.7,18,5,14,1,2,0,18,6,6
+v2.8,Complete,Raw,v2.8,18,8,11,1,5,0,18,6,6
+v2.8,Complete,Guided,v2.6,18,8,14,7,0,0,18,6,6
+v2.8,Complete,Guided,v2.7,18,7,13,2,1,0,18,6,6
+v2.8,Complete,Guided,v2.8,18,14,15,0,3,0,18,6,6
 v2.7,Assigned,Both formats,v2.4,36,12,23,7,7,0,28,12,4
 v2.7,Assigned,Both formats,v2.6,36,12,23,7,7,0,35,12,11
 v2.7,Assigned,Both formats,v2.7,36,16,28,2,6,0,35,12,11
