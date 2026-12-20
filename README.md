@@ -55,7 +55,7 @@ In a matched simulation, 12 synthetic roles using one local model each reviewed 
 
 **The initial decisions still need work.** All three versions had 13/36 strictly correct first replies and nine false clearances. The final choice includes explicit guidance, so 35/36 measures action selection with that guidance. No human accuracy, speedup or advantage over other tools has been established.
 
-Open [the offline dashboard](reports/dashboard.html) in a browser from your local checkout to compare 22 panels, including the v2.8 exact-check experiment. [Method notes](reports/README.md) explain the counts and limitations.
+Open [the offline dashboard](reports/dashboard.html) in a browser from your local checkout to compare 23 panels, including the v2.9 evidence availability experiment. [Method notes](reports/README.md) explain the counts and limitations.
 
 ![Offline dashboard with the matched v2.6 comparison and separate first-reply scores](reports/preview.png)
 
@@ -67,7 +67,11 @@ The screenshot above shows the earlier v2.6 panel. The offline dashboard opens o
 
 ## v2.8 exact-check experiment
 
-The latest dashboard compares v2.6, v2.7 and v2.8 on a new matched panel. v2.8 asks for the exact check and target before distinguishing a missing observation from an observed failure. In this simulation, correct evidence and a supported decision on the failed check rose from 7/12 in v2.7 to 10/12 in v2.8. Reviewers also called a missing outcome Failed more often, rising from 2/12 to 9/12. See the [first-reply counts](reports/targets.csv) and [methods](reports/README.md).
+The v2.8 panel compares v2.6, v2.7 and v2.8 on a new matched panel. v2.8 asks for the exact check and target before distinguishing a missing observation from an observed failure. In this simulation, correct evidence and a supported decision on the failed check rose from 7/12 in v2.7 to 10/12 in v2.8. Reviewers also called a missing outcome Failed more often, rising from 2/12 to 9/12. See the [first-reply counts](reports/targets.csv) and [methods](reports/README.md).
+
+## v2.9 evidence availability experiment
+
+On 36 new matched assignments, v2.9 asked whether evidence existed for the exact target before interpreting the result. Compared with v2.8, missing outcomes labeled Failed fell from 10/12 to 9/12. Neither version correctly explained why the result was Unknown. Both gave the right initial retrieval action once in 12 attempts. Strict successes fell from 16/36 to 11/36 and false clearances stayed at two. The v2.7 reference had four supported Unknown decisions, 14 strict successes and three false clearances. See the [v2.9 first-reply counts](reports/targets29.csv). These are synthetic results from a single model.
 
 ## How the replay works
 

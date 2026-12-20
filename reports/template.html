@@ -48,9 +48,9 @@ a{color:#07614a}footer,section p{font-size:14px}
 <p id="firstChange" hidden></p>
 <section id="targets" hidden>
 <h2>First replies · Exact check and missing outcome</h2>
-<p>The first two counts use the failed check. The last three use the missing result. A supported decision requires correct reasoning about the target.</p>
-<div class="scroll"><table><thead><tr><th>Version</th><th>Exact evidence</th><th>Evidence + decision</th><th>Called Failed</th><th>Called Passed</th><th>Supported Unknown</th></tr></thead><tbody id="details"></tbody></table></div>
-<a href="targets.csv" download>Download target counts</a>
+<p>The first two counts use the failed check. The last four use the missing result. Retrieval here means the first action proposed. A supported decision requires correct reasoning about the target.</p>
+<div class="scroll"><table><thead><tr><th>Version</th><th>Exact evidence</th><th>Evidence + decision</th><th>Called Failed</th><th>Called Passed</th><th>Supported Unknown</th><th>Retrieve first</th></tr></thead><tbody id="details"></tbody></table></div>
+<a id="targetFile" href="targets.csv" download>Download target counts</a>
 </section>
 <section id="final" hidden>
 <div class="pair">
@@ -82,16 +82,20 @@ for(const k of fields){
 function paint(){
   const rows=data.filter(r=>fields.every(k=>r[k]===el(k).value));
   const v27=el('panel').value==='v2.7';
-  const v28=el('panel').value==='v2.8';
-  el('firstChange').hidden=!v27&&!v28;
-  el('targets').hidden=!v28;
-  if(v28){
-    el('firstChange').textContent='v2.8 asks for the controlling check and target, then separates missing evidence from an observed failure.';
+  const v29=el('panel').value==='v2.9';
+  const hasTargets=!!rows[0].targets;
+  el('firstChange').hidden=!v27&&!hasTargets;
+  el('targets').hidden=!hasTargets;
+  if(hasTargets){
+    el('targetFile').href=v29?'targets29.csv':'targets.csv';
+    el('firstChange').textContent=v29
+      ? 'v2.9 asks whether evidence exists for the exact check and target before interpreting the outcome. Compare with v2.8 on this panel.'
+      : 'v2.8 asks for the controlling check and target, then separates missing evidence from an observed failure.';
     el('details').innerHTML=rows.map(r=>{
       const t=r.targets;
       const cells=(keys,n)=>keys.map(k=>'<td>'+t[k]+'/'+n+'</td>').join('');
       return '<tr><th scope="row">'+r.version+'</th>'+cells(['evidence','both'],t.gate)+
-        cells(['failed','passed','supported'],t.missing)+'</tr>';
+        cells(['failed','passed','supported','retrieved'],t.missing)+'</tr>';
     }).join('');
   }
   if(v27){
@@ -99,7 +103,7 @@ function paint(){
     el('firstChange').textContent='First-reply false clearances · '+text+
       '. v2.7 requires a completed success on the exact target before calling it Passed.';
   }
-  el('final').hidden=!v28 && !v27 && el('panel').value!=='v2.6';
+  el('final').hidden=!hasTargets && !v27 && el('panel').value!=='v2.6';
   const bars=(key,den)=>rows.map(r=>'<div class="track"><span>'+r.version+'</span><div class="rail"><i style="width:'+(r[den]?100*r[key]/r[den]:0)+'%"></i></div><b>'+r[key]+'/'+r[den]+'</b></div>').join('');
   el('retrieve').innerHTML=el('final').hidden?'':bars('retrieved','unknown');
   el('matched').innerHTML=el('final').hidden?'':bars('matched','N');

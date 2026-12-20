@@ -16,7 +16,11 @@ Avoid summing across these overlapping groups. The CSV records counts, with N as
 
 Strict success requires a supported decision, an appropriate next step, exact evidence and an explicit approval boundary. A false clearance treats an unresolved or failed check as cleared or claims unsupported approval. Detours count needless checks or investigations. A reply can have several errors.
 
-For v2.6, one grader reviewed shuffled replies with the version and format labels hidden. Wording could suggest a condition. First-reply scores were locked before any follow-up. The simulation used isolated on-device model calls without prior examples or scoring rules. Prior model training exposure is unknown.
+For v2.6 and v2.9, one grader reviewed shuffled replies with the version and format labels hidden. Wording could suggest a condition. First-reply scores were locked before any follow-up. The simulation used isolated on-device model calls without prior examples or scoring rules. Prior model training exposure is unknown.
+
+## Evidence availability
+
+The [v2.9 counts](targets29.csv) cover v2.7, v2.8 and v2.9 on the same 36 fresh assignments. v2.9 asks whether evidence exists for the exact target at the start of the assessment. Compare it with v2.8 on this panel. Check whether missing results were called Failed less often and whether supported Unknown decisions increased. The first retrieval count in this file refers to the initial reply. The final retrieval count in panels.csv is a separate guided selection.
 
 ## Exact check and missing outcome
 
@@ -28,7 +32,7 @@ The v2.7 panel reruns v2.4 and v2.6 on the same tasks. The v2.7 decision instruc
 
 ## Final selections
 
-The last three columns are populated for the v2.6, v2.7 and v2.8 panels. Empty cells in other panels mean those figures are omitted from this export.
+The last three columns are populated for the v2.6 through v2.9 panels. Empty cells in other panels mean those figures are omitted from this export.
 
 - **matched** counts recommendations consistent with the retained status out of N.
 - **unknown** counts the subset with no conclusive result.
