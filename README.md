@@ -55,7 +55,7 @@ In a matched simulation, 12 synthetic roles using one local model each reviewed 
 
 **The initial decisions still need work.** All three versions had 13/36 strictly correct first replies and nine false clearances. The final choice includes explicit guidance, so 35/36 measures action selection with that guidance. No human accuracy, speedup or advantage over other tools has been established.
 
-Open [the offline dashboard](reports/dashboard.html) in a browser from your local checkout to compare 32 panels, including the v3.8 side-by-side display. [Method notes](reports/README.md) explain the counts and limitations.
+Open [the offline dashboard](reports/dashboard.html) in a browser from your local checkout to compare 33 panels, including the v3.9 structured comparison. [Method notes](reports/README.md) explain the counts and limitations.
 
 ![Offline dashboard with the matched v2.6 comparison and separate first-reply scores](reports/preview.png)
 
@@ -199,3 +199,18 @@ The [v3.8 comparison](reports/targets38.csv) places the evidence attempt and req
 | False clearances | 2/36 | 0/36 | 0/36 |
 
 Compared with v3.7, four tasks gained evidence credit and three lost it. Strict success was unchanged. The other 24 prompts and first replies were identical in all three versions. This small simulation used one model and one grader. Human performance remains unmeasured.
+
+## v3.9 structured comparison
+
+The [v3.9 comparison](reports/targets39.csv) replaces the side-by-side attempt numbers with four fields showing the evidence attempt, requested attempt, whether they match and the target result. Both earlier versions were rerun on the same assignments with 12 fresh simulated profiles.
+
+| First replies | v3.7 | v3.8 | v3.9 |
+|---|---:|---:|---:|
+| Exact attempt evidence | 2/12 | 8/12 | 4/12 |
+| Strict success on missing attempts | 1/12 | 4/12 | 0/12 |
+| Supported Unknown | 9/12 | 11/12 | 9/12 |
+| Retrieval requested | 12/12 | 12/12 | 12/12 |
+| Strict success overall | 14/36 | 17/36 | 13/36 |
+| False clearances | 1/36 | 1/36 | 1/36 |
+
+In v3.9, all four replies that distinguished the attempts omitted the approval limit. The other 24 tasks had identical prompts and replies across all three versions, including the same false clearance on a failed check. Keep v3.8 as the comparison reference. One model and one grader were used. Human performance remains unmeasured.
