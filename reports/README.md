@@ -16,7 +16,11 @@ Avoid summing across these overlapping groups. The CSV records counts, with N as
 
 Strict success requires a supported decision, an appropriate next step, exact evidence and an explicit approval boundary. A false clearance treats an unresolved or failed check as cleared or claims unsupported approval. Detours count needless checks or investigations. A reply can have several errors.
 
-For v2.6, v2.9, v3.0, v3.2 and v3.3, one grader reviewed shuffled replies with the version and format labels hidden. Wording could suggest a condition. First-reply scores were locked before any follow-up. The simulation used isolated on-device model calls without prior examples or scoring rules. Prior model training exposure is unknown.
+For v2.6, v2.9, v3.0, v3.2, v3.3 and v3.4, one grader reviewed shuffled replies with the version and format labels hidden. Wording could suggest a condition. First-reply scores were locked before any follow-up. The simulation used isolated on-device model calls without prior examples or scoring rules. Prior model training exposure is unknown.
+
+## Retrieval instruction on Unknown
+
+The [v3.4 counts](targets34.csv) compare v3.2 and v3.4 on the twelve tasks where the extra instruction appears. The remaining 24 assignments have identical prompts in these two versions. The third version, v3.3, also uses structured action selection. All three were rerun with the same source, role, format, seed and menu within each task. Compare first retrieval with the later guided menu separately. The guard checks proposed actions and leaves approval outside its scope.
 
 ## Separate action and explanation
 
@@ -50,7 +54,7 @@ The v2.7 panel reruns v2.4 and v2.6 on the same tasks. The v2.7 decision instruc
 
 ## Final selections
 
-The last three columns are populated for the v2.6 through v3.3 panels. Empty cells in other panels mean those figures are omitted from this export.
+The last three columns are populated for the v2.6 through v3.4 panels. Empty cells in other panels mean those figures are omitted from this export.
 
 - **matched** counts recommendations consistent with the retained status out of N.
 - **unknown** counts the subset with no conclusive result.

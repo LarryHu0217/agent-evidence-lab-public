@@ -55,7 +55,7 @@ In a matched simulation, 12 synthetic roles using one local model each reviewed 
 
 **The initial decisions still need work.** All three versions had 13/36 strictly correct first replies and nine false clearances. The final choice includes explicit guidance, so 35/36 measures action selection with that guidance. No human accuracy, speedup or advantage over other tools has been established.
 
-Open [the offline dashboard](reports/dashboard.html) in a browser from your local checkout to compare 27 panels, including the v3.3 structured action experiment. [Method notes](reports/README.md) explain the counts and limitations.
+Open [the offline dashboard](reports/dashboard.html) in a browser from your local checkout to compare 28 panels, including the v3.4 retrieval experiment. [Method notes](reports/README.md) explain the counts and limitations.
 
 ![Offline dashboard with the matched v2.6 comparison and separate first-reply scores](reports/preview.png)
 
@@ -108,6 +108,20 @@ The [v3.3 panel](reports/targets33.csv) compares 12 fresh role prompts on one lo
 | Retrieve missing result | 0/12 | 4/12 | 9/12 |
 
 The action improvement came with a loss of accuracy. Five replies claimed approval on a passing check and one called an unobserved result complete. Of the 30/36 v3.3 actions that passed both checks, 5 accompanied a false clearance in the original reply. The action check verifies only the recommendation and its target. It cannot validate the reviewer's approval claim. v3.2 remains the preferred simulation baseline.
+
+## v3.4 retrieval experiment
+
+The [v3.4 panel](reports/targets34.csv) reran all three versions with 12 fresh role prompts on one local model. Only the twelve missing-result tasks received an extra instruction in v3.4 compared with v3.2. The other 24 requests and replies were identical between those versions.
+
+| Measure | v3.2 | v3.3 | v3.4 |
+|---|---:|---:|---:|
+| Strict first reply | 20/36 | 17/36 | 23/36 |
+| Initial false clearance | 0/36 | 3/36 | 0/36 |
+| Appropriate first action | 27/36 | 33/36 | 34/36 |
+| Retrieval requested | 5/12 | 9/12 | 12/12 |
+| Retrieval recommendation allowed | 5/12 | 9/12 | 0/12 |
+
+The extra instruction improved retrieval requests on raw cards from 0/6 to 6/6. The unchanged action parser rejected the wording used in every v3.4 retrieval request. Correct choices on the later menu could not bypass that check. The experiment preserved this behavior. Keep v3.2 as the reference for testing any future parser change.
 
 ## How the replay works
 
