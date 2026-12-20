@@ -55,7 +55,7 @@ In a matched simulation, 12 synthetic roles using one local model each reviewed 
 
 **The initial decisions still need work.** All three versions had 13/36 strictly correct first replies and nine false clearances. The final choice includes explicit guidance, so 35/36 measures action selection with that guidance. No human accuracy, speedup or advantage over other tools has been established.
 
-Open [the offline dashboard](reports/dashboard.html) in a browser from your local checkout to compare 26 panels, including the v3.2 descriptive action experiment. [Method notes](reports/README.md) explain the counts and limitations.
+Open [the offline dashboard](reports/dashboard.html) in a browser from your local checkout to compare 27 panels, including the v3.3 structured action experiment. [Method notes](reports/README.md) explain the counts and limitations.
 
 ![Offline dashboard with the matched v2.6 comparison and separate first-reply scores](reports/preview.png)
 
@@ -95,6 +95,19 @@ The [v3.2 panel](reports/targets32.csv) reran v3.0, v3.1 and v3.2 on 36 matched 
 | Retrieve missing result | 5/12 | 0/12 | 5/12 |
 
 All five v3.2 retrievals came from the six guided tasks. None came from the six raw tasks. The v3.2 parser recognized 23 of the 27 appropriate actions. After checking the final menu as well, v3.2 allowed 23/36 recommendations and v3.1 allowed 15/36. v3.0 checks only the final menu. These counts describe synthetic reviews with a verified status already visible.
+
+## v3.3 structured action experiment
+
+The [v3.3 panel](reports/targets33.csv) compares 12 fresh role prompts on one local model. Each version received the same 36 assignments. v3.3 separates the action selection from the explanation and explicitly asks for retrieval when a result is missing. These changes were tested together.
+
+| First reply | v3.1 | v3.2 | v3.3 |
+|---|---:|---:|---:|
+| Strict success | 13/36 | 20/36 | 15/36 |
+| False clearance | 1/36 | 0/36 | 6/36 |
+| Appropriate action | 18/36 | 24/36 | 31/36 |
+| Retrieve missing result | 0/12 | 4/12 | 9/12 |
+
+The action improvement came with a loss of accuracy. Five replies claimed approval on a passing check and one called an unobserved result complete. Of the 30/36 v3.3 actions that passed both checks, 5 accompanied a false clearance in the original reply. The action check verifies only the recommendation and its target. It cannot validate the reviewer's approval claim. v3.2 remains the preferred simulation baseline.
 
 ## How the replay works
 
