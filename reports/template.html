@@ -51,6 +51,12 @@ a{color:#07614a}footer,section p{font-size:14px}
 <p>v3.8 is the saved original for each v4.5 review. Keep carries that reply forward unchanged. Revise requests one correction. Gains and losses compare the same tasks before and after the check.</p>
 <div class="scroll"><table><thead><tr><th>Kept</th><th>Revise chosen</th><th>Text changed</th><th>Strict gains</th><th>Strict losses</th><th>False clears fixed</th><th>New false clears</th></tr></thead><tbody id="checkRows"></tbody></table></div>
 <p id="option45"></p>
+<h2>What happens when the answer order changes?</h2>
+<p><strong id="orderFinding"></strong></p>
+<div style="overflow-x:auto"><table>
+<thead><tr><th>Order reversed</th><th>Keep → Revise</th><th>Revise → Keep</th><th>Changed vs saved</th><th>Changed vs repeat</th><th>First in text</th><th>First in allowed list</th></tr></thead>
+<tbody id="orderRows"></tbody></table></div>
+<p class="muted">Each row reuses the same saved reviews. Text means the final answer instruction. The allowed list sets the model’s permitted answer order. The option definitions, review and seed stayed fixed. Only the Keep or Revise choice was replayed. The original grades are unchanged.</p><a href="order45.csv" download>Download order comparison (CSV)</a>
 </section>
 <section id="explain44" hidden>
 <h2>Did the reviewer explain the decision?</h2>
@@ -105,6 +111,26 @@ for(const k of fields){
   }
   el(k).addEventListener('change',paint);
 }
+function paintOrder(replay){
+  if(!replay){
+    el('orderFinding').textContent='';
+    el('orderRows').innerHTML='';
+    return;
+  }
+  const [repeat,both,text,list]=replay;
+  const n=repeat.n;
+  const followsText=n>0 && replay.every(r=>r.text_first===n);
+  el('orderFinding').textContent=(followsText?'The model always picked the first option in the final instruction. ':'')+
+    'Reversing both orders changed '+both.flips+'/'+n+
+    ' saved choices. Repeating the original order changed '+repeat.flips+'/'+n+
+    '. Compared with the repeat, changing only the text flipped '+text.vs_repeat+
+    ' choices and changing only the allowed list flipped '+list.vs_repeat+'.';
+  const labels=['Neither (repeat)','Both','Text only','Allowed list only'];
+  el('orderRows').innerHTML=replay.map((r,i)=>'<tr><th scope="row">'+labels[i]+'</th>'+
+    '<td>'+r.to_revise+'</td><td>'+r.to_keep+'</td>'+
+    [r.flips,r.vs_repeat,r.text_first,r.schema_first].map(value=>'<td>'+value+'/'+n+'</td>').join('')+
+    '</tr>').join('');
+}
 function paint(){
   const rows=data.filter(r=>fields.every(k=>r[k]===el(k).value));
   const v27=el('panel').value==='v2.7';
@@ -114,8 +140,9 @@ function paint(){
   el('firstChange').hidden=!v27&&!hasTargets;
   el('targets').hidden=!hasTargets;
   el('checks45').hidden=!v45;
+  paintOrder(v45?latest.orderReplay:null);
   el('option45').textContent=v45?'First listed option selected · '+latest.first_listed+'/'+latest.N+
-    '. Each option appeared first on half the assigned tasks. Check for position bias before interpreting revision requests.':'';
+    '. Each option appeared first on half the assigned tasks. The replay below tests position bias.':'';
   el('checkRows').innerHTML=v45?'<tr>'+[latest.N-latest.revised,latest.revised,latest.changed,latest.gained,latest.lost,latest.fixed_clear,latest.new_clear]
      .map(n=>'<td>'+n+'</td>').join('')+'</tr>':'';
   el('explain44').hidden=!v44;

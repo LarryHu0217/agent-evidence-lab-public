@@ -2,6 +2,12 @@
 
 Open [dashboard.html](dashboard.html) locally, or inspect [panels.csv](panels.csv). Each row combines results across all tasks for one version, panel, inclusion rule and first-review format. The data contains only aggregate counts.
 
+## v4.5 order replay
+
+The [choice replay](order45.csv) uses 36 fixed originals. Four calls per original repeat the saved order, reverse both lists, reverse only the final answer line or reverse only the constrained list of permitted answers. The descriptive Keep and Revise definitions stayed fixed. No corrections were generated. The original scores and panel counts are unchanged.
+
+The condition column uses same, both, text and schema in that order. Flips and both direction counts compare with the saved choice. The vs_repeat count compares with the fresh same-order repeat. The last two columns count selections of the first option in the final instruction and in the allowed list. Raw and guided are subsets of the same reviews. Assigned and complete coincide here. Do not add overlapping rows together.
+
 ## What to compare
 
 Select a panel first. Within each panel the versions share assignments. Different panels use different role prompts and seeds, so a version can score differently across panels. A role is a prompt given to a model. The tasks are repeated observations from a simulation.

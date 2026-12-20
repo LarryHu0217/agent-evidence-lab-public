@@ -225,6 +225,17 @@ class ReportTest(unittest.TestCase):
     def test_verified_metadata(self):
         self.check_citations("targets42.csv", ["v3.8","v4.1","v4.2"])
 
+    def test_order_replay(self):
+        with (report.ROOT / "order45.csv").open() as f:
+            rows = list(csv.DictReader(f))
+        self.assertEqual(len(rows),24)
+        self.assertEqual([r["condition"] for r in rows],["same","both","text","schema"]*6)
+        for r in rows:
+            self.assertEqual(int(r["to_keep"])+int(r["to_revise"]),int(r["flips"]))
+            self.assertEqual(int(r["n"]),36 if r["format"]=="Both formats" else 18)
+            if r["condition"]=="same":
+                self.assertEqual(r["vs_repeat"],"0")
+
     def test_checked_reviews(self):
         with (report.ROOT / "targets45.csv").open() as handle:
             rows = list(csv.DictReader(handle))

@@ -311,3 +311,9 @@ The [v4.5 panel](reports/targets45.csv) used 12 new roles on one local model. Ea
 | False clearance flags | 0 | 4 | 0 |
 
 The model selected the first listed option on all 36 checks. Keep and Revise each appeared first 18 times. Thirteen replies changed, no strict errors were fixed and one correct review became incorrect. With zero initial false clearances in the v3.8 replies, the check had no opportunity to fix one. The four v4.4 flags were in separate reviews. Keep v3.8 as the reference. One grader assessed the masked responses. Human performance remains unmeasured.
+
+### Reversing the order on the same 36 reviews
+
+The [order replay](reports/order45.csv) found that this model always chose the first option in the final answer instruction. An exact repeat matched all 36 saved choices. Reversing only that instruction flipped 36/36 choices. Reversing only the allowed list flipped 0/36. Reversing both flipped 36/36. The 18 Keep and 18 Revise totals stayed unchanged as individual choices switched in opposite directions.
+
+This makes the v4.5 choice unreliable as a signal of contradiction on this setup. The replay did not generate new corrections or measure human behavior.

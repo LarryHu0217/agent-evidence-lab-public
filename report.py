@@ -9,6 +9,47 @@ ROOT = Path(__file__).resolve().parent / "reports"
 FIELDS = "panel sample format version N strict action false_clear detour unavailable matched unknown retrieved".split()
 
 
+def attach_order_replay(rows):
+    """Read only counts matched to the v4.5 sample and format."""
+    fields = "n keep revise to_revise to_keep flips vs_repeat text_first schema_first".split()
+    modes = ("same", "both", "text", "schema")
+    expected = {(r["sample"],r["format"]):r for r in rows if r["version"]==r["panel"]=="v4.5"}
+    with (ROOT / "order45.csv").open(encoding="utf-8", newline="") as source:
+        reader = csv.DictReader(source)
+        if reader.fieldnames != ["sample","format","condition"] + fields:
+            raise ValueError("Unexpected order replay fields")
+        indexed = {}
+        for item in reader:
+            key = item["sample"],item["format"],item["condition"]
+            if key in indexed or key[:2] not in expected or key[2] not in modes or None in item:
+                raise ValueError("Unexpected or duplicate order replay cell")
+            indexed[key] = {k:int(item[k]) for k in fields}
+    for key,row in expected.items():
+        group = [indexed.get((*key,m)) for m in modes]
+        for i,x in enumerate(group):
+            n = row["N"]
+            if not x or x["n"]!=n or not all(0<=v<=n for v in x.values()):
+                raise ValueError("Incomplete replay counts")
+            first = row["first_listed"]
+            # An original choice flip can either gain or lose a first-position choice.
+            same_position = x["schema_first"] if i in (0,2) else n-x["schema_first"]
+            lost = first + x["flips"] - same_position
+            if (x["keep"]+x["revise"]!=n
+                    or x["flips"]!=x["to_revise"]+x["to_keep"]
+                    or x["revise"]!=row["revised"]+x["to_revise"]-x["to_keep"]
+                    or x["to_keep"]>row["revised"] or x["to_revise"]>n-row["revised"]
+                    or x["text_first"]!=(x["schema_first"] if i<2 else n-x["schema_first"])
+                    or lost%2 or not 0<=lost//2<=first or not 0<=x["flips"]-lost//2<=n-first
+                    or (i==0 and x["vs_repeat"]!=0)
+                    or not abs(x["flips"]-group[0]["flips"])<=x["vs_repeat"]<=x["flips"]+group[0]["flips"]):
+                raise ValueError("Inconsistent order replay counts")
+        row["orderReplay"] = group
+    for (sample,fmt,mode),counts in indexed.items():
+        if fmt=="Both formats" and any(counts[k]!=sum(indexed[sample,f,mode][k] for f in ("Raw","Guided"))
+                                       for k in fields):
+            raise ValueError("Format totals differ in order replay")
+
+
 def render():
     with (ROOT / "panels.csv").open(encoding="utf-8", newline="") as handle:
         reader = csv.DictReader(handle)
@@ -151,6 +192,7 @@ def render():
                 row["targets"] = t
         if expected:
             raise ValueError("missing target counts")
+    attach_order_replay(rows)
     template = (ROOT / "template.html").read_text(encoding="utf-8")
     return template.replace("@@DATA@@", json.dumps(rows, separators=(",", ":")))
 

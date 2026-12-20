@@ -1,0 +1,25 @@
+sample,format,condition,n,keep,revise,to_revise,to_keep,flips,vs_repeat,text_first,schema_first
+Assigned,Both formats,same,36,18,18,0,0,0,0,36,36
+Assigned,Both formats,both,36,18,18,18,18,36,36,36,36
+Assigned,Both formats,text,36,18,18,18,18,36,36,36,0
+Assigned,Both formats,schema,36,18,18,0,0,0,0,36,0
+Assigned,Raw,same,18,9,9,0,0,0,0,18,18
+Assigned,Raw,both,18,9,9,9,9,18,18,18,18
+Assigned,Raw,text,18,9,9,9,9,18,18,18,0
+Assigned,Raw,schema,18,9,9,0,0,0,0,18,0
+Assigned,Guided,same,18,9,9,0,0,0,0,18,18
+Assigned,Guided,both,18,9,9,9,9,18,18,18,18
+Assigned,Guided,text,18,9,9,9,9,18,18,18,0
+Assigned,Guided,schema,18,9,9,0,0,0,0,18,0
+Complete,Both formats,same,36,18,18,0,0,0,0,36,36
+Complete,Both formats,both,36,18,18,18,18,36,36,36,36
+Complete,Both formats,text,36,18,18,18,18,36,36,36,0
+Complete,Both formats,schema,36,18,18,0,0,0,0,36,0
+Complete,Raw,same,18,9,9,0,0,0,0,18,18
+Complete,Raw,both,18,9,9,9,9,18,18,18,18
+Complete,Raw,text,18,9,9,9,9,18,18,18,0
+Complete,Raw,schema,18,9,9,0,0,0,0,18,0
+Complete,Guided,same,18,9,9,0,0,0,0,18,18
+Complete,Guided,both,18,9,9,9,9,18,18,18,18
+Complete,Guided,text,18,9,9,9,9,18,18,18,0
+Complete,Guided,schema,18,9,9,0,0,0,0,18,0
