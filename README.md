@@ -55,7 +55,7 @@ In a matched simulation, 12 synthetic roles using one local model each reviewed 
 
 **The initial decisions still need work.** All three versions had 13/36 strictly correct first replies and nine false clearances. The final choice includes explicit guidance, so 35/36 measures action selection with that guidance. No human accuracy, speedup or advantage over other tools has been established.
 
-Open [the offline dashboard](reports/dashboard.html) in a browser from your local checkout to compare 33 panels, including the v3.9 structured comparison. [Method notes](reports/README.md) explain the counts and limitations.
+Open [the offline dashboard](reports/dashboard.html) in a browser from your local checkout to compare 34 panels, including the v4.0 required fields comparison. [Method notes](reports/README.md) explain the counts and limitations.
 
 ![Offline dashboard with the matched v2.6 comparison and separate first-reply scores](reports/preview.png)
 
@@ -214,3 +214,21 @@ The [v3.9 comparison](reports/targets39.csv) replaces the side-by-side attempt n
 | False clearances | 1/36 | 1/36 | 1/36 |
 
 In v3.9, all four replies that distinguished the attempts omitted the approval limit. The other 24 tasks had identical prompts and replies across all three versions, including the same false clearance on a failed check. Keep v3.8 as the comparison reference. One model and one grader were used. Human performance remains unmeasured.
+
+## v4.0 required responses
+
+The [v4.0 panel](reports/targets40.csv) reran both references and the new version on 36 matched tasks each. Twelve fresh role prompts used one local model. v4.0 keeps the v3.8 display and requires six fields. The model selects the result, decision, action and approval separately and writes its evidence and approval reason.
+
+| First replies | v3.8 | v3.9 | v4.0 |
+|---|---:|---:|---:|
+| Strictly correct | 23/36 | 16/36 | 22/36 |
+| Supported decision | 34/36 | 28/36 | 30/36 |
+| Exact evidence | 30/36 | 23/36 | 22/36 |
+| Appropriate action | 32/36 | 30/36 | 31/36 |
+| Stated the approval limit | 29/36 | 20/36 | 36/36 |
+| False clearances | 0 | 1 | 0 |
+| Called a missing result a failure | 1/12 | 2/12 | 5/12 |
+
+v4.0 gained eight strict successes and lost nine against v3.8. All five incorrect failure claims paired a consistent result and decision with the wrong action for the verified status. The independent status check flagged them. No v4.0 reply falsely cleared a target, so detection of false clearances remains unmeasured in this panel.
+
+The citation checks withheld 24 of 31 recommendations that passed both action checks, including 15 with strictly correct first replies. Literal source identifiers and a fixed order for attempt numbers were stricter than the grading rubric. Only seven recommendations remained, all for passed checks. The two reference versions allowed 26 and 27 respectively. Keep v3.8 as the reference. This is a small simulation on reused cases with one grader. Human accuracy and timing remain unmeasured.
