@@ -55,7 +55,7 @@ In a matched simulation, 12 synthetic roles using one local model each reviewed 
 
 **The initial decisions still need work.** All three versions had 13/36 strictly correct first replies and nine false clearances. The final choice includes explicit guidance, so 35/36 measures action selection with that guidance. No human accuracy, speedup or advantage over other tools has been established.
 
-Open [the offline dashboard](reports/dashboard.html) in a browser from your local checkout to compare 36 panels, including the v4.2 auto-filled evidence comparison. [Method notes](reports/README.md) explain the counts and limitations.
+Open [the offline dashboard](reports/dashboard.html) in a browser from your local checkout to compare 37 panels, including the v4.3 matching result comparison. [Method notes](reports/README.md) explain the counts and limitations.
 
 ![Offline dashboard with the matched v2.6 comparison and separate first-reply scores](reports/preview.png)
 
@@ -266,3 +266,18 @@ The [v4.2 panel](reports/targets42.csv) reran v3.8 and v4.1 alongside v4.2 on 36
 All 36 auto-filled records matched the source data. Citation flags dropped from 25 in v4.1 to zero in v4.2. The checks allowed 29, 10 and 26 recommendations respectively. Eight of the 26 allowed v4.2 recommendations came from first replies without exact evidence credit. An appropriate action alone cannot establish reviewer understanding.
 
 Keep v3.8 as the reference. v4.2 gained six strict successes and lost twelve against v3.8. No v4.2 first reply was strictly correct on the missing result. These are simulations on three reused cases with one model and one grader. Human accuracy and timing remain unmeasured.
+
+## v4.3 checks for a matching result first
+
+The [v4.3 panel](reports/targets43.csv) repeated both references with the same 12 fresh synthetic roles per version. The reviewer saw verified identifiers, answered Yes or No, then saw the result and a reminder about missing evidence. The preliminary choice had no grading credit or veto.
+
+| First replies | v3.8 | v4.2 | v4.3 |
+|---|---:|---:|---:|
+| Strictly correct out of 36 | 25 | 15 | 9 |
+| Supported decisions | 33 | 23 | 32 |
+| Exact evidence | 30 | 19 | 11 |
+| Correct next actions | 34 | 28 | 33 |
+| False clearances | 0 | 0 | 0 |
+| Missing result called a failure out of 12 | 0 | 8 | 2 |
+
+v4.3 recognized all 12 missing results but only 7 of 24 present ones. Its later assessment agreed with the preliminary answer on 17 of 36 tasks. Although fewer missing results were called failures, exact citations for the failed check fell from 11 to 4 versus v4.2. Keep v3.8 as the reference. These results come from three reused cases, one local model and one grader. Human accuracy and speed remain unmeasured.

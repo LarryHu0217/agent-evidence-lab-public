@@ -72,7 +72,7 @@ class ReportTest(unittest.TestCase):
         with (report.ROOT / "panels.csv").open() as handle:
             rows = list(csv.DictReader(handle))
         panels = {r["panel"] for r in rows}
-        self.assertEqual(len(panels), 36)
+        self.assertEqual(len(panels), 37)
         for panel, fmt, sample in itertools.product(panels, ["Both formats", "Raw", "Guided"],
                                                     ["Assigned", "Complete"]):
             group = [r for r in rows if (r["panel"], r["format"], r["sample"]) == (panel, fmt, sample)]
@@ -224,6 +224,15 @@ class ReportTest(unittest.TestCase):
 
     def test_verified_metadata(self):
         self.check_citations("targets42.csv", ["v3.8","v4.1","v4.2"])
+
+    def test_matching_result(self):
+        self.check_citations("targets43.csv", ["v3.8","v4.2","v4.3"])
+        with (report.ROOT / "targets43.csv").open() as handle:
+            rows = list(csv.DictReader(handle))
+        for key in ("presence_yes","presence_correct","presence_consistent"):
+            self.assertTrue(all(r[key] == "" for r in rows if r["version"] != "v4.3"))
+            for i in (2,11):
+                self.assertEqual(int(rows[i][key]), int(rows[i+3][key])+int(rows[i+6][key]))
 
     def check_citations(self, filename, versions):
         with (report.ROOT / filename).open() as handle:
