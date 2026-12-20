@@ -55,7 +55,7 @@ In a matched simulation, 12 synthetic roles using one local model each reviewed 
 
 **The initial decisions still need work.** All three versions had 13/36 strictly correct first replies and nine false clearances. The final choice includes explicit guidance, so 35/36 measures action selection with that guidance. No human accuracy, speedup or advantage over other tools has been established.
 
-Open [the offline dashboard](reports/dashboard.html) in a browser from your local checkout to compare 38 panels, including the v4.4 evidence explanation comparison. [Method notes](reports/README.md) explain the counts and limitations.
+Open [the offline dashboard](reports/dashboard.html) in a browser from your local checkout to compare 39 panels, including the v4.5 contradiction check. [Method notes](reports/README.md) explain the counts and limitations.
 
 ![Offline dashboard with the matched v2.6 comparison and separate first-reply scores](reports/preview.png)
 
@@ -297,3 +297,17 @@ The [v4.4 comparison](reports/targets44.csv) used 12 fresh role prompts on one l
 | False clearance flags | 0 | 0 | 2 |
 
 The new wording elicited more explanations. Four missing results were still classified as failures. Two first replies claimed success on a failed check, even though both proposed inspection. Keep v3.8 as the reference. These are synthetic reviews on three reused cases with one grader. Human performance remains unmeasured.
+
+## v4.5 checks the original decision for contradictions
+
+The [v4.5 panel](reports/targets45.csv) used 12 new roles on one local model. Each v3.8 reply was saved before asking whether its decision or action contradicted the evidence or another part of the review. Keep preserved it. Revise allowed one correction. v4.4 was a separate explanation prompt on the same tasks.
+
+| Reviews out of 36 | v3.8 original | v4.4 explanation | v4.5 checked |
+|---|---:|---:|---:|
+| Strictly correct | 24 | 13 | 23 |
+| Supported decisions | 31 | 27 | 31 |
+| Exact evidence | 29 | 32 | 28 |
+| Correct next actions | 34 | 32 | 33 |
+| False clearance flags | 0 | 4 | 0 |
+
+The model selected the first listed option on all 36 checks. Keep and Revise each appeared first 18 times. Thirteen replies changed, no strict errors were fixed and one correct review became incorrect. With zero initial false clearances in the v3.8 replies, the check had no opportunity to fix one. The four v4.4 flags were in separate reviews. Keep v3.8 as the reference. One grader assessed the masked responses. Human performance remains unmeasured.

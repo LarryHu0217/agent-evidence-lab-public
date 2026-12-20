@@ -1,0 +1,19 @@
+sample,format,version,gate,evidence,decision,both,missing,failed,passed,unknown,unclear,supported,retrieved,identity_correct,identity_none,proposal_match,issued,issued_with_clearance,retrieval_match,retrieval_issued,all_evidence,all_decisions,attempt_evidence,attempt_strict,explained,explained_exact,explained_strict,revised,changed,gained,lost,fixed_clear,new_clear,first_listed
+Assigned,Both formats,v3.8,12,12,12,12,12,2,0,10,0,10,12,,,31,30,0,12,11,29,31,8,6,0,0,0,,,,,,,
+Assigned,Both formats,v4.4,12,12,9,9,12,0,0,12,0,9,11,,,27,26,0,8,7,32,27,11,3,29,28,13,,,,,,,
+Assigned,Both formats,v4.5,12,12,12,12,12,2,0,10,0,10,11,11,0,30,29,0,11,10,28,31,7,5,0,0,0,18,13,0,1,0,0,36
+Assigned,Raw,v3.8,6,6,6,6,6,0,0,6,0,6,6,,,15,14,0,6,5,15,17,4,3,0,0,0,,,,,,,
+Assigned,Raw,v4.4,6,6,5,5,6,0,0,6,0,4,5,,,15,14,0,5,4,16,14,5,2,17,16,8,,,,,,,
+Assigned,Raw,v4.5,6,6,6,6,6,0,0,6,0,6,6,3,0,15,14,0,6,5,15,17,4,3,0,0,0,9,7,0,0,0,0,18
+Assigned,Guided,v3.8,6,6,6,6,6,2,0,4,0,4,6,,,16,16,0,6,6,14,14,4,3,0,0,0,,,,,,,
+Assigned,Guided,v4.4,6,6,4,4,6,0,0,6,0,5,6,,,12,12,0,3,3,16,13,6,1,12,12,5,,,,,,,
+Assigned,Guided,v4.5,6,6,6,6,6,2,0,4,0,4,5,8,0,15,15,0,5,5,13,14,3,2,0,0,0,9,6,0,1,0,0,18
+Complete,Both formats,v3.8,12,12,12,12,12,2,0,10,0,10,12,,,31,30,0,12,11,29,31,8,6,0,0,0,,,,,,,
+Complete,Both formats,v4.4,12,12,9,9,12,0,0,12,0,9,11,,,27,26,0,8,7,32,27,11,3,29,28,13,,,,,,,
+Complete,Both formats,v4.5,12,12,12,12,12,2,0,10,0,10,11,11,0,30,29,0,11,10,28,31,7,5,0,0,0,18,13,0,1,0,0,36
+Complete,Raw,v3.8,6,6,6,6,6,0,0,6,0,6,6,,,15,14,0,6,5,15,17,4,3,0,0,0,,,,,,,
+Complete,Raw,v4.4,6,6,5,5,6,0,0,6,0,4,5,,,15,14,0,5,4,16,14,5,2,17,16,8,,,,,,,
+Complete,Raw,v4.5,6,6,6,6,6,0,0,6,0,6,6,3,0,15,14,0,6,5,15,17,4,3,0,0,0,9,7,0,0,0,0,18
+Complete,Guided,v3.8,6,6,6,6,6,2,0,4,0,4,6,,,16,16,0,6,6,14,14,4,3,0,0,0,,,,,,,
+Complete,Guided,v4.4,6,6,4,4,6,0,0,6,0,5,6,,,12,12,0,3,3,16,13,6,1,12,12,5,,,,,,,
+Complete,Guided,v4.5,6,6,6,6,6,2,0,4,0,4,5,8,0,15,15,0,5,5,13,14,3,2,0,0,0,9,6,0,1,0,0,18

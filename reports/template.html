@@ -46,6 +46,12 @@ a{color:#07614a}footer,section p{font-size:14px}
 <noscript>Open the CSV below to read the results without JavaScript.</noscript>
 <div aria-live="polite">
 <p id="firstChange" hidden></p>
+<section id="checks45" hidden>
+<h2>Did the contradiction check help?</h2>
+<p>v3.8 is the saved original for each v4.5 review. Keep carries that reply forward unchanged. Revise requests one correction. Gains and losses compare the same tasks before and after the check.</p>
+<div class="scroll"><table><thead><tr><th>Kept</th><th>Revise chosen</th><th>Text changed</th><th>Strict gains</th><th>Strict losses</th><th>False clears fixed</th><th>New false clears</th></tr></thead><tbody id="checkRows"></tbody></table></div>
+<p id="option45"></p>
+</section>
 <section id="explain44" hidden>
 <h2>Did the reviewer explain the decision?</h2>
 <p>An explicit explanation connects an observation or missing match to the decision. The last two columns count explanations that also met the evidence requirement or the entire rubric. These labels do not change scores.</p>
@@ -67,7 +73,7 @@ a{color:#07614a}footer,section p{font-size:14px}
 <div class="scroll"><table><thead><tr><th>Version</th><th>Attempt evidence</th><th>Strictly correct</th><th>Retrieval requested</th><th>Recognized</th><th>Allowed</th></tr></thead><tbody id="attemptRows"></tbody></table></div>
 </section>
 <section id="targets" hidden>
-<h2>First replies · Exact check and missing outcome</h2>
+<h2>Reviews · Exact check and missing outcome</h2>
 <p>The first two counts use the failed check. The last four use the missing result. Retrieval here means the first action proposed. A supported decision requires correct reasoning about the target.</p>
 <div class="scroll"><table><thead><tr><th>Version</th><th>Exact evidence</th><th>Evidence + decision</th><th>Called Failed</th><th>Called Passed</th><th>Supported Unknown</th><th>Retrieve first</th></tr></thead><tbody id="details"></tbody></table></div>
 <a id="targetFile" href="targets.csv" download>Download target counts</a>
@@ -80,7 +86,7 @@ a{color:#07614a}footer,section p{font-size:14px}
 <p>Versions from v2.6 onward omit the earlier reply when the result is unknown. The final menu shows the status and the action rules. A mismatch yields no recommendation.</p>
 </section>
 <section>
-<h2>First replies</h2>
+<h2>Reviews</h2>
 <p>These scores stay fixed after follow-up questions and final choices.</p>
 <div class="scroll"><table><thead><tr><th>Version</th><th>Strictly correct</th><th>Correct action</th><th>False clearances</th><th>Detours</th><th>Missing replies</th></tr></thead><tbody id="scores"></tbody></table></div>
 <p>Strict success requires a supported decision, appropriate action, exact evidence and an explicit limit on approval. A false clearance treats unresolved work as cleared or claims unsupported approval.</p>
@@ -102,11 +108,16 @@ for(const k of fields){
 function paint(){
   const rows=data.filter(r=>fields.every(k=>r[k]===el(k).value));
   const v27=el('panel').value==='v2.7';
-  const latest=rows.at(-1), v44=latest.version==='v4.4', v43=v44||latest.version==='v4.3', v42=v43||latest.version==='v4.2', v41=v42||latest.version==='v4.1', v40=latest.version==='v4.0', v39=latest.version==='v3.9', v38=latest.version==='v3.8', v37=latest.version==='v3.7', v36=latest.version==='v3.6', v35=latest.version==='v3.5', v34=latest.version==='v3.4', v33=latest.version==='v3.3', v32=latest.version==='v3.2', v31=latest.version==='v3.1', v30=latest.version==='v3.0';
+  const latest=rows.at(-1), v45=latest.version==='v4.5', v44=v45||latest.version==='v4.4', v43=(!v45&&v44)||latest.version==='v4.3', v42=v43||latest.version==='v4.2', v41=v42||latest.version==='v4.1', v40=latest.version==='v4.0', v39=latest.version==='v3.9', v38=latest.version==='v3.8', v37=latest.version==='v3.7', v36=latest.version==='v3.6', v35=latest.version==='v3.5', v34=latest.version==='v3.4', v33=latest.version==='v3.3', v32=latest.version==='v3.2', v31=latest.version==='v3.1', v30=latest.version==='v3.0';
   const v29=el('panel').value==='v2.9';
   const hasTargets=!!rows[0].targets;
   el('firstChange').hidden=!v27&&!hasTargets;
   el('targets').hidden=!hasTargets;
+  el('checks45').hidden=!v45;
+  el('option45').textContent=v45?'First listed option selected · '+latest.first_listed+'/'+latest.N+
+    '. Each option appeared first on half the assigned tasks. Check for position bias before interpreting revision requests.':'';
+  el('checkRows').innerHTML=v45?'<tr>'+[latest.N-latest.revised,latest.revised,latest.changed,latest.gained,latest.lost,latest.fixed_clear,latest.new_clear]
+     .map(n=>'<td>'+n+'</td>').join('')+'</tr>':'';
   el('explain44').hidden=!v44;
   el('explainRows').innerHTML=v44?rows.map(r=>'<tr><th scope="row">'+r.version+'</th>'+
     ['explained','explained_exact','explained_strict'].map(k=>'<td>'+r[k]+'/'+r.N+'</td>').join('')+'</tr>').join(''):'';
@@ -118,14 +129,15 @@ function paint(){
   el('fieldChecks').hidden=!v41;
   el('fieldRows').innerHTML=v41?rows.slice(1,v44?2:3).map(r=>'<tr><th scope="row">'+r.version+'</th>'+
     ['conflict','citation','additional','strict_held','issued','issued_with_clearance'].map(k=>'<td>'+r[k]+'</td>').join('')+'</tr>').join(''):'';
-  el('attempts').hidden=!(v37||v38||v39||v40||v41);
-  el('attemptRows').innerHTML=v41||v40||v39||v38||v37?rows.map(r=>'<tr><th scope="row">'+r.version+'</th>'+
+  el('attempts').hidden=!(v37||v38||v39||v40||v41||v45);
+  el('attemptRows').innerHTML=v45||v41||v40||v39||v38||v37?rows.map(r=>'<tr><th scope="row">'+r.version+'</th>'+
     [r.attempt_evidence,r.attempt_strict,r.targets.retrieved,r.retrieval_match,r.retrieval_issued]
     .map(n=>'<td>'+n+'/'+r.targets.missing+'</td>').join('')+'</tr>').join(''):'';
   if(hasTargets){
-    el('targetFile').href=v44?'targets44.csv':v43?'targets43.csv':v42?'targets42.csv':v41?'targets41.csv':v40?'targets40.csv':v39?'targets39.csv':v38?'targets38.csv':v37?'targets37.csv':v36?'targets36.csv':v35?'targets35.csv':v34?'targets34.csv':v33?'targets33.csv':v32?'targets32.csv':v31?'targets31.csv':v30?'targets30.csv':v29?'targets29.csv':'targets.csv';
-    el('firstChange').textContent=v41||v40||v39||v38||v37
-      ? (v44?'v4.4 asks for one sentence explaining why the evidence supports the decision. The rest of the v3.8 review stays unchanged. ':
+    el('targetFile').href=v45?'targets45.csv':v44?'targets44.csv':v43?'targets43.csv':v42?'targets42.csv':v41?'targets41.csv':v40?'targets40.csv':v39?'targets39.csv':v38?'targets38.csv':v37?'targets37.csv':v36?'targets36.csv':v35?'targets35.csv':v34?'targets34.csv':v33?'targets33.csv':v32?'targets32.csv':v31?'targets31.csv':v30?'targets30.csv':v29?'targets29.csv':'targets.csv';
+    el('firstChange').textContent=v45||v41||v40||v39||v38||v37
+      ? (v45?'v4.5 checks for contradictions after the original v3.8 decision. v4.4 uses a separate explanation prompt. ':
+         v44?'v4.4 asks for one sentence explaining why the evidence supports the decision. The rest of the v3.8 review stays unchanged. ':
          v43?'v4.3 asks whether a completed result matches the target before revealing the outcome. It retains the automatic fields and independent checks of v4.2. ':
          v42?'v4.2 fills verified row, job and attempt fields automatically. Reviewers explain the evidence. Auto-filled values earn no first-reply credit. ':
          v41?'v4.1 uses the v3.8 display and v4.0 status checks. It separates the selected row, job, shown attempt and requested attempt. ':
@@ -136,7 +148,7 @@ function paint(){
          v39?'v3.9 explicitly shows the mismatch and missing result. Compare with v3.8 to see how reviewers use the supplied interpretation. ':
          v38?'v3.8 shows the available and requested attempts side by side on Unknown. Compare with v3.7 to isolate the display change. ':
              'v3.7 changes only the Unknown evidence question from v3.5. ')+
-        (v44?'Only v4.3 uses structured field checks here. ':v41?'Both structured responses use field checks. ':v40?'Both references use the v3.5 parser. v4.0 checks a selected action. ':'All three versions use the v3.5 parser. ')+
+        (v45?'All three versions use the same action checks. ':v44?'Only v4.3 uses structured field checks here. ':v41?'Both structured responses use field checks. ':v40?'Both references use the v3.5 parser. v4.0 checks a selected action. ':'All three versions use the v3.5 parser. ')+
         'Exact evidence / supported decisions across all tasks · '+
         rows.map(r=>r.version+' '+r.all_evidence+' / '+r.all_decisions+' of '+r.N).join(' · ')+
         '. Recommendations allowed after all checks · '+rows.map(r=>r.version+' '+r.issued+'/'+r.N).join(' · ')+'.'

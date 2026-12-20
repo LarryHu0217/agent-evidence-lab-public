@@ -16,9 +16,11 @@ Avoid summing across these overlapping groups. The CSV records counts, with N as
 
 Strict success requires a supported decision, an appropriate next step, exact evidence and an explicit approval boundary. A false clearance treats an unresolved or failed check as cleared or claims unsupported approval. Detours count needless checks or investigations. A reply can have several errors.
 
-For v2.6, v2.9, v3.0, v3.2, v3.3, v3.4, v3.5, v3.6, v3.7, v3.8, v3.9, v4.0, v4.1, v4.2, v4.3 and v4.4, one grader reviewed shuffled replies with the version and format labels hidden. Wording could suggest a condition. First-reply scores were locked before any follow-up. The simulation used isolated on-device model calls without prior examples or scoring rules. Prior model training exposure is unknown.
+For v2.6, v2.9, v3.0, v3.2, v3.3, v3.4, v3.5, v3.6, v3.7, v3.8, v3.9, v4.0, v4.1, v4.2, v4.3, v4.4 and v4.5, one grader reviewed shuffled replies with the version and format labels hidden. Wording could suggest a condition. First-reply scores were locked before any follow-up. The simulation used isolated on-device model calls without prior examples or scoring rules. Prior model training exposure is unknown.
 
 ## Equivalent retrieval phrasing
+
+The [v4.5 comparison](targets45.csv) pairs each saved v3.8 review with its checked response. The separate v4.4 reference asks for an explicit explanation. Only v4.5 offers Keep or Revise. Keep preserves the original and Revise requests one correction. The last seven fields count revision requests, changed texts, strict gains, strict losses, false clearance flags removed, new flags and selections of the first listed option. Empty cells mean the step did not apply. The same rubric applies before and after the check. The two observations share one original response.
 
 The [v4.4 comparison](targets44.csv) reruns v3.8 and v4.3 with a new panel. v4.4 changes only the v3.8 instruction for explaining evidence. The separate explanation label records an explicit link between observation or missing match and decision. It can include an incorrect argument. The final three columns count explanations, those also earning exact evidence credit and those also meeting all strict criteria. The same grader labeled all three versions before seeing version labels. Only v4.3 has structured field checks and a preliminary matching question.
 
@@ -76,7 +78,7 @@ The v2.7 panel reruns v2.4 and v2.6 on the same tasks. The v2.7 decision instruc
 
 ## Final selections
 
-The last three columns are populated for the v2.6 through v4.4 panels. Empty cells in other panels mean those figures are omitted from this export.
+The last three columns are populated for the v2.6 through v4.5 panels. Empty cells in other panels mean those figures are omitted from this export.
 
 - **matched** counts recommendations consistent with the retained status out of N.
 - **unknown** counts the subset with no conclusive result.
