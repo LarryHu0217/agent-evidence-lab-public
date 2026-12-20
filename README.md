@@ -55,7 +55,7 @@ In a matched simulation, 12 synthetic roles using one local model each reviewed 
 
 **The initial decisions still need work.** All three versions had 13/36 strictly correct first replies and nine false clearances. The final choice includes explicit guidance, so 35/36 measures action selection with that guidance. No human accuracy, speedup or advantage over other tools has been established.
 
-Open [the offline dashboard](reports/dashboard.html) in a browser from your local checkout to compare 30 panels, including the v3.6 evidence comparison. [Method notes](reports/README.md) explain the counts and limitations.
+Open [the offline dashboard](reports/dashboard.html) in a browser from your local checkout to compare 31 panels, including the v3.7 attempt question. [Method notes](reports/README.md) explain the counts and limitations.
 
 ![Offline dashboard with the matched v2.6 comparison and separate first-reply scores](reports/preview.png)
 
@@ -169,3 +169,18 @@ In the [v3.6 panel](reports/targets36.csv), 12 new simulated profiles reviewed t
 | False clearances | 0/36 | 0/36 | 3/36 |
 
 Keep v3.5 as the comparison baseline. All three new false clearances concerned a failed check. The subsequent proof step retained the failure each time. All twelve v3.6 reviews of a missing result requested retrieval, yet none explained the attempt mismatch sufficiently for evidence credit. One local model and one grader produced these simulation results. Human performance remains unmeasured.
+
+## v3.7 attempt question
+
+In the [v3.7 comparison](reports/targets37.csv), the only change from v3.5 asks which attempt the evidence shows and which attempt was requested. The 24 other first prompts and replies were identical between those versions. All three versions were rerun with the same twelve fresh simulated profiles.
+
+| First replies | v3.5 | v3.6 | v3.7 |
+|---|---:|---:|---:|
+| Exact attempt evidence | 6/12 | 0/12 | 6/12 |
+| Strict success on missing attempts | 5/12 | 0/12 | 6/12 |
+| Supported Unknown | 10/12 | 11/12 | 9/12 |
+| Retrieval requested | 11/12 | 12/12 | 12/12 |
+| Strict success overall | 19/36 | 8/36 | 20/36 |
+| False clearances | 1/36 | 3/36 | 0/36 |
+
+The new question produced mixed results. Against v3.5, two responses gained evidence credit and two lost it. Strict success increased by one while supported decisions fell by one. One local model and one grader were used. The experiment gives no human accuracy or speed estimate.

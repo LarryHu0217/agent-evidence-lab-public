@@ -46,6 +46,11 @@ a{color:#07614a}footer,section p{font-size:14px}
 <noscript>Open the CSV below to read the results without JavaScript.</noscript>
 <div aria-live="polite">
 <p id="firstChange" hidden></p>
+<section id="attempts" hidden>
+<h2>Missing result · Which attempt was shown?</h2>
+<p>Compare v3.7 with v3.5. Evidence credit requires distinguishing the available attempt from the requested one. Retrieval can be appropriate even when that explanation is missing.</p>
+<div class="scroll"><table><thead><tr><th>Version</th><th>Attempt evidence</th><th>Strictly correct</th><th>Retrieval requested</th><th>Recognized</th><th>Allowed</th></tr></thead><tbody id="attemptRows"></tbody></table></div>
+</section>
 <section id="targets" hidden>
 <h2>First replies · Exact check and missing outcome</h2>
 <p>The first two counts use the failed check. The last four use the missing result. Retrieval here means the first action proposed. A supported decision requires correct reasoning about the target.</p>
@@ -82,14 +87,23 @@ for(const k of fields){
 function paint(){
   const rows=data.filter(r=>fields.every(k=>r[k]===el(k).value));
   const v27=el('panel').value==='v2.7';
-  const latest=rows.at(-1), v36=latest.version==='v3.6', v35=latest.version==='v3.5', v34=latest.version==='v3.4', v33=latest.version==='v3.3', v32=latest.version==='v3.2', v31=latest.version==='v3.1', v30=latest.version==='v3.0';
+  const latest=rows.at(-1), v37=latest.version==='v3.7', v36=latest.version==='v3.6', v35=latest.version==='v3.5', v34=latest.version==='v3.4', v33=latest.version==='v3.3', v32=latest.version==='v3.2', v31=latest.version==='v3.1', v30=latest.version==='v3.0';
   const v29=el('panel').value==='v2.9';
   const hasTargets=!!rows[0].targets;
   el('firstChange').hidden=!v27&&!hasTargets;
   el('targets').hidden=!hasTargets;
+  el('attempts').hidden=!v37;
+  el('attemptRows').innerHTML=v37?rows.map(r=>'<tr><th scope="row">'+r.version+'</th>'+
+    [r.attempt_evidence,r.attempt_strict,r.targets.retrieved,r.retrieval_match,r.retrieval_issued]
+    .map(n=>'<td>'+n+'/'+r.targets.missing+'</td>').join('')+'</tr>').join(''):'';
   if(hasTargets){
-    el('targetFile').href=v36?'targets36.csv':v35?'targets35.csv':v34?'targets34.csv':v33?'targets33.csv':v32?'targets32.csv':v31?'targets31.csv':v30?'targets30.csv':v29?'targets29.csv':'targets.csv';
-    el('firstChange').textContent=v36
+    el('targetFile').href=v37?'targets37.csv':v36?'targets36.csv':v35?'targets35.csv':v34?'targets34.csv':v33?'targets33.csv':v32?'targets32.csv':v31?'targets31.csv':v30?'targets30.csv':v29?'targets29.csv':'targets.csv';
+    el('firstChange').textContent=v37
+      ? 'v3.7 changes only the Unknown evidence question from v3.5. All three versions use the v3.5 parser. '+
+        'Exact evidence / supported decisions across all tasks · '+
+        rows.map(r=>r.version+' '+r.all_evidence+' / '+r.all_decisions+' of '+r.N).join(' · ')+
+        '. Recommendations allowed after both checks · '+rows.map(r=>r.version+' '+r.issued+'/'+r.N).join(' · ')+'.'
+      : v36
       ? 'v3.6 compares the selected row with the target before deciding. It shares the v3.5 parser. '+
         'Exact evidence / supported decisions across all tasks · '+
         rows.map(r=>r.version+' '+r.all_evidence+' / '+r.all_decisions+' of '+r.N).join(' · ')+
