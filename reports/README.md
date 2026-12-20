@@ -16,9 +16,11 @@ Avoid summing across these overlapping groups. The CSV records counts, with N as
 
 Strict success requires a supported decision, an appropriate next step, exact evidence and an explicit approval boundary. A false clearance treats an unresolved or failed check as cleared or claims unsupported approval. Detours count needless checks or investigations. A reply can have several errors.
 
-For v2.6, v2.9, v3.0, v3.2, v3.3, v3.4, v3.5, v3.6, v3.7, v3.8, v3.9, v4.0 and v4.1, one grader reviewed shuffled replies with the version and format labels hidden. Wording could suggest a condition. First-reply scores were locked before any follow-up. The simulation used isolated on-device model calls without prior examples or scoring rules. Prior model training exposure is unknown.
+For v2.6, v2.9, v3.0, v3.2, v3.3, v3.4, v3.5, v3.6, v3.7, v3.8, v3.9, v4.0, v4.1 and v4.2, one grader reviewed shuffled replies with the version and format labels hidden. Wording could suggest a condition. First-reply scores were locked before any follow-up. The simulation used isolated on-device model calls without prior examples or scoring rules. Prior model training exposure is unknown.
 
 ## Equivalent retrieval phrasing
+
+The [v4.2 comparison](targets42.csv) reruns v3.8, v4.1 and v4.2. The last two versions check proposed results, decisions, authority and actions against an independently verified status. v4.1 asks for separate citations. v4.2 fills the verified row, job and attempts automatically, with explicit absence when a result is missing. A reviewer must explain the evidence to earn credit. Counts of first errors include replies whose recommendations were later withheld. The same action can fail multiple checks.
 
 The [v4.1 counts](targets41.csv) come from fresh runs of v3.8, v4.0 and v4.1 on the same tasks. Both structured versions have field check counts. In v4.1 the model writes four separate citation values, including a separate number for each attempt. The validator compares these values to the source and target. The grader considers the entire reply independent of the automated check. A hold can reflect a formatting issue or a factual error. The first score stays fixed.
 
@@ -70,7 +72,7 @@ The v2.7 panel reruns v2.4 and v2.6 on the same tasks. The v2.7 decision instruc
 
 ## Final selections
 
-The last three columns are populated for the v2.6 through v4.1 panels. Empty cells in other panels mean those figures are omitted from this export.
+The last three columns are populated for the v2.6 through v4.2 panels. Empty cells in other panels mean those figures are omitted from this export.
 
 - **matched** counts recommendations consistent with the retained status out of N.
 - **unknown** counts the subset with no conclusive result.

@@ -55,7 +55,7 @@ In a matched simulation, 12 synthetic roles using one local model each reviewed 
 
 **The initial decisions still need work.** All three versions had 13/36 strictly correct first replies and nine false clearances. The final choice includes explicit guidance, so 35/36 measures action selection with that guidance. No human accuracy, speedup or advantage over other tools has been established.
 
-Open [the offline dashboard](reports/dashboard.html) in a browser from your local checkout to compare 35 panels, including the v4.1 citation comparison. [Method notes](reports/README.md) explain the counts and limitations.
+Open [the offline dashboard](reports/dashboard.html) in a browser from your local checkout to compare 36 panels, including the v4.2 auto-filled evidence comparison. [Method notes](reports/README.md) explain the counts and limitations.
 
 ![Offline dashboard with the matched v2.6 comparison and separate first-reply scores](reports/preview.png)
 
@@ -248,3 +248,21 @@ The [v4.1 panel](reports/targets41.csv) compared 12 fresh simulated maintainer r
 Ten of twelve v4.1 replies on the missing result entered the requested number in both attempt fields. Three falsely reported success. One other reply falsely cleared a failed check despite accurate identifiers. The model also copied a run identifier into the requested attempt field three times.
 
 All four false clearances triggered the field checks and also failed the first action check. None produced a recommendation. The checks also withheld all 12 strictly correct replies on the passed check because they copied the displayed absence wording instead of entering the required absence marker. Across all tasks v3.8 allowed 28 recommendations, v4.0 allowed nine and v4.1 allowed seven. The first scores remain unchanged after these checks. Keep v3.8 as the reference for the next experiment. The counts describe one local model and one grader. Human performance remains unmeasured.
+
+## v4.2 verified metadata
+
+The [v4.2 panel](reports/targets42.csv) reran v3.8 and v4.1 alongside v4.2 on 36 matched tasks each. Twelve fresh role prompts used one local model. v4.2 fills verified row, job and attempt fields and checks the reviewer's proposed status independently. The supplied values earn no evidence credit.
+
+| First replies | v3.8 | v4.1 | v4.2 |
+|---|---:|---:|---:|
+| Strictly correct | 24/36 | 16/36 | 18/36 |
+| Supported decision | 33/36 | 20/36 | 23/36 |
+| Exact evidence | 31/36 | 18/36 | 18/36 |
+| Appropriate action | 33/36 | 33/36 | 26/36 |
+| False clearances | 0 | 1 | 0 |
+| Missing result called a failure | 1/12 | 1/12 | 9/12 |
+| Requested retrieval | 12/12 | 11/12 | 2/12 |
+
+All 36 auto-filled records matched the source data. Citation flags dropped from 25 in v4.1 to zero in v4.2. The checks allowed 29, 10 and 26 recommendations respectively. Eight of the 26 allowed v4.2 recommendations came from first replies without exact evidence credit. An appropriate action alone cannot establish reviewer understanding.
+
+Keep v3.8 as the reference. v4.2 gained six strict successes and lost twelve against v3.8. No v4.2 first reply was strictly correct on the missing result. These are simulations on three reused cases with one model and one grader. Human accuracy and timing remain unmeasured.

@@ -72,7 +72,7 @@ class ReportTest(unittest.TestCase):
         with (report.ROOT / "panels.csv").open() as handle:
             rows = list(csv.DictReader(handle))
         panels = {r["panel"] for r in rows}
-        self.assertEqual(len(panels), 35)
+        self.assertEqual(len(panels), 36)
         for panel, fmt, sample in itertools.product(panels, ["Both formats", "Raw", "Guided"],
                                                     ["Assigned", "Complete"]):
             group = [r for r in rows if (r["panel"], r["format"], r["sample"]) == (panel, fmt, sample)]
@@ -220,9 +220,15 @@ class ReportTest(unittest.TestCase):
 
 
     def test_separate_citations(self):
-        with (report.ROOT / "targets41.csv").open() as handle:
+        self.check_citations("targets41.csv", ["v3.8","v4.0","v4.1"])
+
+    def test_verified_metadata(self):
+        self.check_citations("targets42.csv", ["v3.8","v4.1","v4.2"])
+
+    def check_citations(self, filename, versions):
+        with (report.ROOT / filename).open() as handle:
             rows = list(csv.DictReader(handle))
-        self.assertEqual([r["version"] for r in rows], ["v3.8","v4.0","v4.1"] * 6)
+        self.assertEqual([r["version"] for r in rows], versions * 6)
         for i in (1, 2, 10, 11):
             for key in ("flagged","additional","flagged_clear","conflict","citation","strict_held",
                         "issued","issued_with_clearance","attempt_evidence","attempt_strict",

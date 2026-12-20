@@ -92,7 +92,7 @@ for(const k of fields){
 function paint(){
   const rows=data.filter(r=>fields.every(k=>r[k]===el(k).value));
   const v27=el('panel').value==='v2.7';
-  const latest=rows.at(-1), v41=latest.version==='v4.1', v40=latest.version==='v4.0', v39=latest.version==='v3.9', v38=latest.version==='v3.8', v37=latest.version==='v3.7', v36=latest.version==='v3.6', v35=latest.version==='v3.5', v34=latest.version==='v3.4', v33=latest.version==='v3.3', v32=latest.version==='v3.2', v31=latest.version==='v3.1', v30=latest.version==='v3.0';
+  const latest=rows.at(-1), v42=latest.version==='v4.2', v41=v42||latest.version==='v4.1', v40=latest.version==='v4.0', v39=latest.version==='v3.9', v38=latest.version==='v3.8', v37=latest.version==='v3.7', v36=latest.version==='v3.6', v35=latest.version==='v3.5', v34=latest.version==='v3.4', v33=latest.version==='v3.3', v32=latest.version==='v3.2', v31=latest.version==='v3.1', v30=latest.version==='v3.0';
   const v29=el('panel').value==='v2.9';
   const hasTargets=!!rows[0].targets;
   el('firstChange').hidden=!v27&&!hasTargets;
@@ -105,9 +105,10 @@ function paint(){
     [r.attempt_evidence,r.attempt_strict,r.targets.retrieved,r.retrieval_match,r.retrieval_issued]
     .map(n=>'<td>'+n+'/'+r.targets.missing+'</td>').join('')+'</tr>').join(''):'';
   if(hasTargets){
-    el('targetFile').href=v41?'targets41.csv':v40?'targets40.csv':v39?'targets39.csv':v38?'targets38.csv':v37?'targets37.csv':v36?'targets36.csv':v35?'targets35.csv':v34?'targets34.csv':v33?'targets33.csv':v32?'targets32.csv':v31?'targets31.csv':v30?'targets30.csv':v29?'targets29.csv':'targets.csv';
+    el('targetFile').href=v42?'targets42.csv':v41?'targets41.csv':v40?'targets40.csv':v39?'targets39.csv':v38?'targets38.csv':v37?'targets37.csv':v36?'targets36.csv':v35?'targets35.csv':v34?'targets34.csv':v33?'targets33.csv':v32?'targets32.csv':v31?'targets31.csv':v30?'targets30.csv':v29?'targets29.csv':'targets.csv';
     el('firstChange').textContent=v41||v40||v39||v38||v37
-      ? (v41?'v4.1 uses the v3.8 display and v4.0 status checks. It separates the selected row, job, shown attempt and requested attempt. ':
+      ? (v42?'v4.2 fills verified row, job and attempt fields automatically. Reviewers explain the evidence. Auto-filled values earn no first-reply credit. ':
+         v41?'v4.1 uses the v3.8 display and v4.0 status checks. It separates the selected row, job, shown attempt and requested attempt. ':
          v40?'v4.0 uses the v3.8 display and six required fields. Its field checks flagged '+latest.flagged+'/'+latest.N+
          ' first replies, including '+latest.flagged_clear+' false clearances. Conflicts · '+latest.conflict+
          ' · Citation issues · '+latest.citation+' (can overlap). Extra holds after both action checks · '+latest.additional+
