@@ -55,7 +55,7 @@ In a matched simulation, 12 synthetic roles using one local model each reviewed 
 
 **The initial decisions still need work.** All three versions had 13/36 strictly correct first replies and nine false clearances. The final choice includes explicit guidance, so 35/36 measures action selection with that guidance. No human accuracy, speedup or advantage over other tools has been established.
 
-Open [the offline dashboard](reports/dashboard.html) in a browser from your local checkout to compare 28 panels, including the v3.4 retrieval experiment. [Method notes](reports/README.md) explain the counts and limitations.
+Open [the offline dashboard](reports/dashboard.html) in a browser from your local checkout to compare 29 panels, including the v3.5 parser experiment. [Method notes](reports/README.md) explain the counts and limitations.
 
 ![Offline dashboard with the matched v2.6 comparison and separate first-reply scores](reports/preview.png)
 
@@ -122,6 +122,20 @@ The [v3.4 panel](reports/targets34.csv) reran all three versions with 12 fresh r
 | Retrieval recommendation allowed | 5/12 | 9/12 | 0/12 |
 
 The extra instruction improved retrieval requests on raw cards from 0/6 to 6/6. The unchanged action parser rejected the wording used in every v3.4 retrieval request. Correct choices on the later menu could not bypass that check. The experiment preserved this behavior. Keep v3.2 as the reference for testing any future parser change.
+
+## v3.5 parser experiment
+
+The [v3.5 panel](reports/targets35.csv) reran three versions on 36 matched assignments per version. All v3.4 and v3.5 prompts and first replies were identical. The new parser recognizes one equivalent retrieval phrase on Unknown while retaining the existing action checks.
+
+| Measure | v3.3 | v3.4 | v3.5 |
+|---|---:|---:|---:|
+| Strict first reply | 19/36 | 19/36 | 19/36 |
+| Initial false clearance | 4/36 | 0/36 | 0/36 |
+| Retrieval requested | 9/12 | 11/12 | 11/12 |
+| Retrieval recognized | 9/12 | 0/12 | 11/12 |
+| Retrieval allowed after both checks | 9/12 | 0/12 | 10/12 |
+
+The gain is in parser recognition. First judgments remained unchanged. All roles used one local model. The dashboard presents aggregate data, and the demo continues to illustrate the common final menu.
 
 ## How the replay works
 

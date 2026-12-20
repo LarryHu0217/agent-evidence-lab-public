@@ -82,14 +82,19 @@ for(const k of fields){
 function paint(){
   const rows=data.filter(r=>fields.every(k=>r[k]===el(k).value));
   const v27=el('panel').value==='v2.7';
-  const latest=rows.at(-1), v34=latest.version==='v3.4', v33=latest.version==='v3.3', v32=latest.version==='v3.2', v31=latest.version==='v3.1', v30=latest.version==='v3.0';
+  const latest=rows.at(-1), v35=latest.version==='v3.5', v34=latest.version==='v3.4', v33=latest.version==='v3.3', v32=latest.version==='v3.2', v31=latest.version==='v3.1', v30=latest.version==='v3.0';
   const v29=el('panel').value==='v2.9';
   const hasTargets=!!rows[0].targets;
   el('firstChange').hidden=!v27&&!hasTargets;
   el('targets').hidden=!hasTargets;
   if(hasTargets){
-    el('targetFile').href=v34?'targets34.csv':v33?'targets33.csv':v32?'targets32.csv':v31?'targets31.csv':v30?'targets30.csv':v29?'targets29.csv':'targets.csv';
-    el('firstChange').textContent=v34
+    el('targetFile').href=v35?'targets35.csv':v34?'targets34.csv':v33?'targets33.csv':v32?'targets32.csv':v31?'targets31.csv':v30?'targets30.csv':v29?'targets29.csv':'targets.csv';
+    el('firstChange').textContent=v35
+      ? 'v3.5 uses the v3.4 prompt. Only the parser changes. Retrieval requested / recognized / allowed · '+
+        rows.map(r=>r.version+' '+r.targets.retrieved+' / '+r.retrieval_match+' / '+r.retrieval_issued).join(' · ')+
+        '. All actions allowed after both checks · '+rows.map(r=>r.version+' '+r.issued+'/'+r.N).join(' · ')+
+        '. Allowed actions paired with false clearances · '+rows.map(r=>r.version+' '+r.issued_with_clearance).join(' · ')+'.'
+      : v34
       ? 'v3.4 adds a retrieval instruction to v3.2 only on Unknown. Retrieval requested / recognized / allowed · '+
         rows.map(r=>r.version+' '+r.targets.retrieved+' / '+r.retrieval_match+' / '+r.retrieval_issued).join(' · ')+
         '. The unchanged parser rejected the wording used in all v3.4 retrievals'+
