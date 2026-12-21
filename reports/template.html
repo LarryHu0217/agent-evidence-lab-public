@@ -46,6 +46,17 @@ a{color:#07614a}footer,section p{font-size:14px}
 <noscript>Open the CSV below to read the results without JavaScript.</noscript>
 <div aria-live="polite">
 <p id="firstChange" hidden></p>
+<section id="complete47" hidden>
+<h2>Did the missing details change the outcome?</h2>
+<p>Both checks use the same saved v3.8 reviews. v4.6 looks for contradictions. v4.7 requests only the details that appear to be missing and appends the response.</p>
+<p><strong id="decision47"></strong></p>
+<p id="coverage47"></p>
+<div style="overflow-x:auto"><table><thead><tr><th>Check</th><th>Requests</th><th>Text changed</th><th>Strict gains</th><th>Strict losses</th><th>False clears fixed</th><th>New false clears</th></tr></thead>
+<tbody id="paired47"></tbody></table></div>
+<div style="overflow-x:auto"><table><thead><tr><th>v4.7 detail</th><th>Missing at start</th><th>Detected</th><th>Missed</th><th>Already present when asked</th><th>Credit gained</th><th>Credit lost</th></tr></thead>
+<tbody id="fields47"></tbody></table></div>
+<p>Each row tracks one requirement. The same review can lack both. A request can supply either detail. Gains and losses compare each checked review with its original.</p>
+</section>
 <section id="open46" hidden>
 <h2>What changed after each check?</h2>
 <p>Both checks start from the same v3.8 review. v4.5 offers Keep or Revise. v4.6 allows one correction only when a quote matches the review and the citation matches the source.</p>
@@ -142,13 +153,29 @@ function paintOrder(replay){
 function paint(){
   const rows=data.filter(r=>fields.every(k=>r[k]===el(k).value));
   const v27=el('panel').value==='v2.7';
-  const latest=rows.at(-1), v46=latest.version==='v4.6', v45=v46||latest.version==='v4.5', v44=v45||latest.version==='v4.4', v43=(!v45&&v44)||latest.version==='v4.3', v42=v43||latest.version==='v4.2', v41=v42||latest.version==='v4.1', v40=latest.version==='v4.0', v39=latest.version==='v3.9', v38=latest.version==='v3.8', v37=latest.version==='v3.7', v36=latest.version==='v3.6', v35=latest.version==='v3.5', v34=latest.version==='v3.4', v33=latest.version==='v3.3', v32=latest.version==='v3.2', v31=latest.version==='v3.1', v30=latest.version==='v3.0';
+  const latest=rows.at(-1), v47=latest.version==='v4.7', v46=v47||latest.version==='v4.6', v45=v46||latest.version==='v4.5', v44=v45||latest.version==='v4.4', v43=(!v45&&v44)||latest.version==='v4.3', v42=v43||latest.version==='v4.2', v41=v42||latest.version==='v4.1', v40=latest.version==='v4.0', v39=latest.version==='v3.9', v38=latest.version==='v3.8', v37=latest.version==='v3.7', v36=latest.version==='v3.6', v35=latest.version==='v3.5', v34=latest.version==='v3.4', v33=latest.version==='v3.3', v32=latest.version==='v3.2', v31=latest.version==='v3.1', v30=latest.version==='v3.0';
   const v29=el('panel').value==='v2.9';
   const hasTargets=!!rows[0].targets;
   el('firstChange').hidden=!v27&&!hasTargets;
   el('targets').hidden=!hasTargets;
-  el('open46').hidden=!v46;
-  if(v46){
+  el('complete47').hidden=!v47;
+    if(v47){
+      const [free,gaps]=rows.slice(1);
+      const cells=values=>values.map(x=>'<td>'+x+'</td>').join('');
+      const missed=latest.N-rows[0].strict;
+      el('decision47').textContent='v4.7 vs v3.8 · Strict passes gained '+gaps.gained+', lost '+gaps.lost+
+        '. Supported decisions gained '+gaps.decision_gained+', lost '+gaps.decision_lost+'.';
+      el('coverage47').textContent=missed?'Of '+missed+' original reviews that missed strict credit, v4.7 requested details on '+gaps.revised_errors+' and v4.6 requested revisions on '+free.revised_errors+'.':'Every original review earned strict credit.';
+      el('paired47').innerHTML=[free,gaps].map((r,i)=>'<tr><th scope="row">'+(i?'v4.7 completeness':'v4.6 open')+'</th>'+
+        cells([r.revised,r.changed,r.gained,r.lost,r.fixed_clear,r.new_clear])+'</tr>').join('');
+      el('fields47').innerHTML=['evidence','boundary'].map((key,i)=>{
+        const get=field=>gaps[key+'_'+field], detected=get('detected'), missing=get('missing');
+        return '<tr><th scope="row">'+(i?'Approval limit':'Exact evidence')+'</th>'+
+          cells([missing,detected,missing-detected,get('asked')-detected,get('gained'),get('lost')])+'</tr>';
+      }).join('');
+    }
+    el('open46').hidden=!v46||v47;
+  if(v46&&!v47){
     const binary=rows[1], free=latest, count=latest.N;
     el('openRows').innerHTML=[binary,free].map((r,i)=>'<tr><th scope="row">'+(i?'v4.6 open':'v4.5 binary')+'</th>'+
       [r.revised,r.changed,r.gained,r.lost,r.fixed_clear,r.new_clear].map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('');
@@ -179,9 +206,9 @@ function paint(){
     [r.attempt_evidence,r.attempt_strict,r.targets.retrieved,r.retrieval_match,r.retrieval_issued]
     .map(n=>'<td>'+n+'/'+r.targets.missing+'</td>').join('')+'</tr>').join(''):'';
   if(hasTargets){
-    el('targetFile').href=v46?'targets46.csv':v45?'targets45.csv':v44?'targets44.csv':v43?'targets43.csv':v42?'targets42.csv':v41?'targets41.csv':v40?'targets40.csv':v39?'targets39.csv':v38?'targets38.csv':v37?'targets37.csv':v36?'targets36.csv':v35?'targets35.csv':v34?'targets34.csv':v33?'targets33.csv':v32?'targets32.csv':v31?'targets31.csv':v30?'targets30.csv':v29?'targets29.csv':'targets.csv';
+    el('targetFile').href=v47?'targets47.csv':v46?'targets46.csv':v45?'targets45.csv':v44?'targets44.csv':v43?'targets43.csv':v42?'targets42.csv':v41?'targets41.csv':v40?'targets40.csv':v39?'targets39.csv':v38?'targets38.csv':v37?'targets37.csv':v36?'targets36.csv':v35?'targets35.csv':v34?'targets34.csv':v33?'targets33.csv':v32?'targets32.csv':v31?'targets31.csv':v30?'targets30.csv':v29?'targets29.csv':'targets.csv';
     el('firstChange').textContent=v45||v41||v40||v39||v38||v37
-      ? (v46?'Both checks look for contradictions in the same v3.8 review. ':v45?'v4.5 checks for contradictions after the original v3.8 decision. v4.4 uses a separate explanation prompt. ':
+      ? (v47?'v4.6 checks contradictions and v4.7 looks for omissions. ':v46?'Both checks look for contradictions in the same v3.8 review. ':v45?'v4.5 checks for contradictions after the original v3.8 decision. v4.4 uses a separate explanation prompt. ':
          v44?'v4.4 asks for one sentence explaining why the evidence supports the decision. The rest of the v3.8 review stays unchanged. ':
          v43?'v4.3 asks whether a completed result matches the target before revealing the outcome. It retains the automatic fields and independent checks of v4.2. ':
          v42?'v4.2 fills verified row, job and attempt fields automatically. Reviewers explain the evidence. Auto-filled values earn no first-reply credit. ':

@@ -72,7 +72,7 @@ class ReportTest(unittest.TestCase):
         with (report.ROOT / "panels.csv").open() as handle:
             rows = list(csv.DictReader(handle))
         panels = {r["panel"] for r in rows}
-        self.assertEqual(len(panels), 40)
+        self.assertEqual(len(panels), 41)
         for panel, fmt, sample in itertools.product(panels, ["Both formats", "Raw", "Guided"],
                                                     ["Assigned", "Complete"]):
             group = [r for r in rows if (r["panel"], r["format"], r["sample"]) == (panel, fmt, sample)]
@@ -235,6 +235,18 @@ class ReportTest(unittest.TestCase):
             self.assertEqual(int(r["n"]),36 if r["format"]=="Both formats" else 18)
             if r["condition"]=="same":
                 self.assertEqual(r["vs_repeat"],"0")
+
+    def test_completion_counts(self):
+        with (report.ROOT / "targets47.csv").open() as handle:
+            rows = list(csv.DictReader(handle))
+        self.assertEqual([r["version"] for r in rows], ["v3.8","v4.6","v4.7"] * 6)
+        self.assertNotIn("first_listed", rows[0])
+        for field in list(rows[0])[list(rows[0]).index("revised"):]:
+            arms = [1] if field in ("quoted","cited") else [2] if field.startswith(("evidence_","boundary_","decision_")) else [1,2]
+            for i,r in enumerate(rows):
+                self.assertEqual(bool(r[field]),i%3 in arms)
+                if i%9 in arms:
+                    self.assertEqual(int(r[field]),int(rows[i+3][field])+int(rows[i+6][field]))
 
     def test_open_review_counts(self):
         with (report.ROOT / "targets46.csv").open() as handle:

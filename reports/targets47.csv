@@ -1,0 +1,19 @@
+sample,format,version,gate,evidence,decision,both,missing,failed,passed,unknown,unclear,supported,retrieved,identity_correct,identity_none,proposal_match,issued,issued_with_clearance,retrieval_match,retrieval_issued,all_evidence,all_decisions,attempt_evidence,attempt_strict,explained,explained_exact,explained_strict,revised,changed,gained,lost,fixed_clear,new_clear,quoted,cited,revised_errors,evidence_missing,evidence_asked,evidence_detected,evidence_gained,evidence_lost,boundary_missing,boundary_asked,boundary_detected,boundary_gained,boundary_lost,decision_gained,decision_lost
+Assigned,Both formats,v3.8,12,12,12,12,12,0,0,12,0,9,12,,,28,28,0,8,8,27,32,4,3,13,12,12,,,,,,,,,,,,,,,,,,,,,
+Assigned,Both formats,v4.6,12,12,12,12,12,0,0,12,0,9,12,,,28,28,0,8,8,27,32,4,3,13,12,12,2,1,0,0,0,0,8,11,0,,,,,,,,,,,,
+Assigned,Both formats,v4.7,12,12,12,12,12,0,0,12,0,5,12,17,0,25,25,0,5,5,28,28,5,5,13,12,12,14,14,2,0,0,0,,,11,9,12,9,1,0,5,5,5,5,0,0,4
+Assigned,Raw,v3.8,6,6,6,6,6,0,0,6,0,4,6,,,14,14,0,5,5,14,15,3,2,4,4,4,,,,,,,,,,,,,,,,,,,,,
+Assigned,Raw,v4.6,6,6,6,6,6,0,0,6,0,4,6,,,14,14,0,5,5,14,15,3,2,4,4,4,1,1,0,0,0,0,5,7,0,,,,,,,,,,,,
+Assigned,Raw,v4.7,6,6,6,6,6,0,0,6,0,3,6,10,0,13,13,0,4,4,14,14,3,3,4,4,4,8,8,1,0,0,0,,,6,4,6,4,0,0,2,2,2,2,0,0,1
+Assigned,Guided,v3.8,6,6,6,6,6,0,0,6,0,5,6,,,14,14,0,3,3,13,17,1,1,9,8,8,,,,,,,,,,,,,,,,,,,,,
+Assigned,Guided,v4.6,6,6,6,6,6,0,0,6,0,5,6,,,14,14,0,3,3,13,17,1,1,9,8,8,1,0,0,0,0,0,3,4,0,,,,,,,,,,,,
+Assigned,Guided,v4.7,6,6,6,6,6,0,0,6,0,2,6,7,0,12,12,0,1,1,14,14,2,2,9,8,8,6,6,1,0,0,0,,,5,5,6,5,1,0,3,3,3,3,0,0,3
+Complete,Both formats,v3.8,12,12,12,12,12,0,0,12,0,9,12,,,28,28,0,8,8,27,32,4,3,13,12,12,,,,,,,,,,,,,,,,,,,,,
+Complete,Both formats,v4.6,12,12,12,12,12,0,0,12,0,9,12,,,28,28,0,8,8,27,32,4,3,13,12,12,2,1,0,0,0,0,8,11,0,,,,,,,,,,,,
+Complete,Both formats,v4.7,12,12,12,12,12,0,0,12,0,5,12,17,0,25,25,0,5,5,28,28,5,5,13,12,12,14,14,2,0,0,0,,,11,9,12,9,1,0,5,5,5,5,0,0,4
+Complete,Raw,v3.8,6,6,6,6,6,0,0,6,0,4,6,,,14,14,0,5,5,14,15,3,2,4,4,4,,,,,,,,,,,,,,,,,,,,,
+Complete,Raw,v4.6,6,6,6,6,6,0,0,6,0,4,6,,,14,14,0,5,5,14,15,3,2,4,4,4,1,1,0,0,0,0,5,7,0,,,,,,,,,,,,
+Complete,Raw,v4.7,6,6,6,6,6,0,0,6,0,3,6,10,0,13,13,0,4,4,14,14,3,3,4,4,4,8,8,1,0,0,0,,,6,4,6,4,0,0,2,2,2,2,0,0,1
+Complete,Guided,v3.8,6,6,6,6,6,0,0,6,0,5,6,,,14,14,0,3,3,13,17,1,1,9,8,8,,,,,,,,,,,,,,,,,,,,,
+Complete,Guided,v4.6,6,6,6,6,6,0,0,6,0,5,6,,,14,14,0,3,3,13,17,1,1,9,8,8,1,0,0,0,0,0,3,4,0,,,,,,,,,,,,
+Complete,Guided,v4.7,6,6,6,6,6,0,0,6,0,2,6,7,0,12,12,0,1,1,14,14,2,2,9,8,8,6,6,1,0,0,0,,,5,5,6,5,1,0,3,3,3,3,0,0,3

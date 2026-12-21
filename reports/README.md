@@ -2,6 +2,12 @@
 
 Open [dashboard.html](dashboard.html) locally, or inspect [panels.csv](panels.csv). Each row combines results across all tasks for one version, panel, inclusion rule and first-review format. The data contains only aggregate counts.
 
+## v4.7 completeness check
+
+The [v4.7 panel](targets47.csv) compares the same saved v3.8 reviews under two checks. The open check asks for a quote and citation before allowing a revision. The completeness check looks for source identifiers, outcome words and an authorization statement. It asks once for any apparent omissions and appends the reply. The two checks cannot see each other's output.
+
+For the open check, revised counts permitted revisions. For the completeness check, revised counts reviews receiving a request. In both, revised_errors counts requests on original strict misses. Changed refers to text changes. Gained and lost count strict changes relative to the original. The decision columns count gains and losses in support for the original decision after including the added text. The evidence and boundary columns report each requirement separately. Missing counts original reviews without credit, including incorrect details. Asked counts requests, detected counts requests on those missing credit, and gained and lost track credit changes. The same review can contribute to both fields. The request rule uses words and identifiers and can make mistakes.
+
 ## v4.6 open contradiction check
 
 In the [v4.6 panel](targets46.csv), both checks use the same original v3.8 review. The binary check offers two choices. The open check asks for conflicting words and an explanation citing the verified result. The rule requires a literal quote and exact source details to request one correction. An omission can fail strict grading without contradicting anything. A matching citation does not prove a contradiction.
@@ -28,7 +34,7 @@ Avoid summing across these overlapping groups. The CSV records counts, with N as
 
 Strict success requires a supported decision, an appropriate next step, exact evidence and an explicit approval boundary. A false clearance treats an unresolved or failed check as cleared or claims unsupported approval. Detours count needless checks or investigations. A reply can have several errors.
 
-For v2.6, v2.9, v3.0, v3.2, v3.3, v3.4, v3.5, v3.6, v3.7, v3.8, v3.9, v4.0, v4.1, v4.2, v4.3, v4.4, v4.5 and v4.6, one grader reviewed shuffled replies with the version and format labels hidden. Wording could suggest a condition. First-reply scores were locked before any follow-up. The simulation used isolated on-device model calls without prior examples or scoring rules. Prior model training exposure is unknown.
+For v2.6, v2.9, v3.0, v3.2, v3.3, v3.4, v3.5, v3.6, v3.7, v3.8, v3.9, v4.0, v4.1, v4.2, v4.3, v4.4, v4.5, v4.6 and v4.7, one grader reviewed shuffled replies with the version and format labels hidden. Wording could suggest a condition. First-reply scores were locked before any follow-up. The simulation used isolated on-device model calls without prior examples or scoring rules. Prior model training exposure is unknown.
 
 ## Equivalent retrieval phrasing
 
@@ -90,7 +96,7 @@ The v2.7 panel reruns v2.4 and v2.6 on the same tasks. The v2.7 decision instruc
 
 ## Final selections
 
-The last three columns are populated for the v2.6 through v4.6 panels. Empty cells in other panels mean those figures are omitted from this export.
+The last three columns are populated for the v2.6 through v4.7 panels. Empty cells in other panels mean those figures are omitted from this export.
 
 - **matched** counts recommendations consistent with the retained status out of N.
 - **unknown** counts the subset with no conclusive result.

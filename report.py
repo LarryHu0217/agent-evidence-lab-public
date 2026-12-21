@@ -63,7 +63,7 @@ def render():
                 or row["format"] not in ("Both formats", "Raw", "Guided")):
             raise ValueError("invalid selection")
         for k in FIELDS[4:]:
-            if k in FIELDS[-3:] and row["panel"] not in ("v2.6", "v2.7", "v2.8", "v2.9", "v3.0", "v3.1", "v3.2", "v3.3", "v3.4", "v3.5", "v3.6", "v3.7", "v3.8", "v3.9", "v4.0", "v4.1", "v4.2", "v4.3", "v4.4", "v4.5", "v4.6"):
+            if k in FIELDS[-3:] and row["panel"] not in ("v2.6", "v2.7", "v2.8", "v2.9", "v3.0", "v3.1", "v3.2", "v3.3", "v3.4", "v3.5", "v3.6", "v3.7", "v3.8", "v3.9", "v4.0", "v4.1", "v4.2", "v4.3", "v4.4", "v4.5", "v4.6", "v4.7"):
                 if row[k] != "":
                     raise ValueError("unexpected final selection")
                 row[k] = None
@@ -71,7 +71,7 @@ def render():
             row[k] = int(row[k])
             if not 0 <= row[k] <= row["N"] <= 36:
                 raise ValueError("count out of range")
-        if row["panel"] in ("v2.6", "v2.7", "v2.8", "v2.9", "v3.0", "v3.1", "v3.2", "v3.3", "v3.4", "v3.5", "v3.6", "v3.7", "v3.8", "v3.9", "v4.0", "v4.1", "v4.2", "v4.3", "v4.4", "v4.5", "v4.6") and row["retrieved"] > min(row["unknown"], row["matched"]):
+        if row["panel"] in ("v2.6", "v2.7", "v2.8", "v2.9", "v3.0", "v3.1", "v3.2", "v3.3", "v3.4", "v3.5", "v3.6", "v3.7", "v3.8", "v3.9", "v4.0", "v4.1", "v4.2", "v4.3", "v4.4", "v4.5", "v4.6", "v4.7") and row["retrieved"] > min(row["unknown"], row["matched"]):
             raise ValueError("inconsistent retrieval count")
     # Match each rerun against the counts collected on that same panel.
     for panel, filename in (("v2.8", "targets.csv"), ("v2.9", "targets29.csv"),
@@ -79,24 +79,30 @@ def render():
                             ("v3.2", "targets32.csv"), ("v3.3", "targets33.csv"),
                             ("v3.4", "targets34.csv"), ("v3.5", "targets35.csv"), ("v3.6", "targets36.csv"),
                             ("v3.7", "targets37.csv"), ("v3.8", "targets38.csv"),
-                            ("v3.9", "targets39.csv"), ("v4.0", "targets40.csv"), ("v4.1", "targets41.csv"), ("v4.2", "targets42.csv"), ("v4.3", "targets43.csv"), ("v4.4", "targets44.csv"), ("v4.5", "targets45.csv"), ("v4.6", "targets46.csv")):
+                            ("v3.9", "targets39.csv"), ("v4.0", "targets40.csv"), ("v4.1", "targets41.csv"), ("v4.2", "targets42.csv"), ("v4.3", "targets43.csv"), ("v4.4", "targets44.csv"), ("v4.5", "targets45.csv"), ("v4.6", "targets46.csv"), ("v4.7", "targets47.csv")):
         expected = {(r["sample"], r["format"], r["version"]): r for r in rows if r["panel"] == panel}
         metrics = "gate evidence decision both missing failed passed unknown unclear supported retrieved".split()
         with (ROOT / filename).open(encoding="utf-8", newline="") as handle:
             reader = csv.DictReader(handle)
-            identity = ["identity_correct", "identity_none"] if panel in ("v3.0", "v3.1", "v3.2", "v3.3", "v3.4", "v3.5", "v3.6", "v3.7", "v3.8", "v3.9", "v4.0", "v4.1", "v4.2", "v4.3", "v4.4", "v4.5", "v4.6") else []
-            guard = ["proposal_match", "issued"] if panel in ("v3.1", "v3.2", "v3.3", "v3.4", "v3.5", "v3.6", "v3.7", "v3.8", "v3.9", "v4.0", "v4.1", "v4.2", "v4.3", "v4.4", "v4.5", "v4.6") else []
-            overlap = ["issued_with_clearance"] if panel in ("v3.3", "v3.4", "v3.5", "v3.6", "v3.7", "v3.8", "v3.9", "v4.0", "v4.1", "v4.2", "v4.3", "v4.4", "v4.5", "v4.6") else []
-            if panel in ("v3.4","v3.5", "v3.6", "v3.7", "v3.8", "v3.9", "v4.0", "v4.1", "v4.2", "v4.3", "v4.4", "v4.5", "v4.6"):
+            identity = ["identity_correct", "identity_none"] if panel in ("v3.0", "v3.1", "v3.2", "v3.3", "v3.4", "v3.5", "v3.6", "v3.7", "v3.8", "v3.9", "v4.0", "v4.1", "v4.2", "v4.3", "v4.4", "v4.5", "v4.6", "v4.7") else []
+            guard = ["proposal_match", "issued"] if panel in ("v3.1", "v3.2", "v3.3", "v3.4", "v3.5", "v3.6", "v3.7", "v3.8", "v3.9", "v4.0", "v4.1", "v4.2", "v4.3", "v4.4", "v4.5", "v4.6", "v4.7") else []
+            overlap = ["issued_with_clearance"] if panel in ("v3.3", "v3.4", "v3.5", "v3.6", "v3.7", "v3.8", "v3.9", "v4.0", "v4.1", "v4.2", "v4.3", "v4.4", "v4.5", "v4.6", "v4.7") else []
+            if panel in ("v3.4","v3.5", "v3.6", "v3.7", "v3.8", "v3.9", "v4.0", "v4.1", "v4.2", "v4.3", "v4.4", "v4.5", "v4.6", "v4.7"):
                 overlap += ["retrieval_match", "retrieval_issued"]
-            totals = ["all_evidence", "all_decisions"] if panel in ("v3.6", "v3.7", "v3.8", "v3.9", "v4.0", "v4.1", "v4.2", "v4.3", "v4.4", "v4.5", "v4.6") else []
-            attempts = ["attempt_evidence", "attempt_strict"] if panel in ("v3.7", "v3.8", "v3.9", "v4.0", "v4.1", "v4.2", "v4.3", "v4.4", "v4.5", "v4.6") else []
+            totals = ["all_evidence", "all_decisions"] if panel in ("v3.6", "v3.7", "v3.8", "v3.9", "v4.0", "v4.1", "v4.2", "v4.3", "v4.4", "v4.5", "v4.6", "v4.7") else []
+            attempts = ["attempt_evidence", "attempt_strict"] if panel in ("v3.7", "v3.8", "v3.9", "v4.0", "v4.1", "v4.2", "v4.3", "v4.4", "v4.5", "v4.6", "v4.7") else []
             checks = ["flagged", "additional", "flagged_clear", "conflict", "citation", "strict_held"] if panel in ("v4.0", "v4.1", "v4.2", "v4.3", "v4.4") else []
             presence = ["presence_yes", "presence_correct", "presence_consistent"] if panel in ("v4.3", "v4.4") else []
-            explanations = ["explained","explained_exact","explained_strict"] if panel in ("v4.4","v4.5","v4.6") else []
-            revisions = ["revised","changed","gained","lost","fixed_clear","new_clear","first_listed"] if panel in ("v4.5","v4.6") else []
-            if panel == "v4.6":
+            explanations = ["explained","explained_exact","explained_strict"] if panel in ("v4.4","v4.5","v4.6","v4.7") else []
+            revisions = ["revised","changed","gained","lost","fixed_clear","new_clear","first_listed"] if panel in ("v4.5","v4.6","v4.7") else []
+            if panel in ("v4.6","v4.7"):
                 revisions += ["quoted", "cited", "revised_errors"]
+            gap_fields = [field+"_"+metric for field in ("evidence","boundary")
+                          for metric in ("missing","asked","detected","gained","lost")]
+            if panel == "v4.7":
+                gap_fields += ["decision_gained", "decision_lost"]
+                revisions.remove("first_listed")
+                revisions += gap_fields
             if reader.fieldnames != ["sample", "format", "version"] + metrics + identity + guard + overlap + totals + attempts + checks + presence + explanations + revisions:
                 raise ValueError("unexpected target columns")
             for r in reader:
@@ -129,7 +135,7 @@ def render():
                     row.update(identity_correct=correct, identity_none=none)
                 elif any(r[k] for k in identity):
                     raise ValueError("unexpected match counts")
-                if guard and r["version"] in ("v3.1", "v3.2", "v3.3", "v3.4", "v3.5", "v3.6", "v3.7", "v3.8", "v3.9", "v4.0", "v4.1", "v4.2", "v4.3", "v4.4", "v4.5", "v4.6"):
+                if guard and r["version"] in ("v3.1", "v3.2", "v3.3", "v3.4", "v3.5", "v3.6", "v3.7", "v3.8", "v3.9", "v4.0", "v4.1", "v4.2", "v4.3", "v4.4", "v4.5", "v4.6", "v4.7"):
                     count, issued = (int(r[k]) for k in guard)
                     if not 0 <= issued <= min(row["matched"], count) <= row["N"] or count > row["N"]:
                         raise ValueError("invalid recommendation counts")
@@ -139,7 +145,7 @@ def render():
                         if not max(0, issued+row["false_clear"]-row["N"]) <= paired <= min(issued, row["false_clear"]):
                             raise ValueError("invalid overlap")
                         row.update(issued_with_clearance=paired)
-                        if panel in ("v3.4","v3.5", "v3.6", "v3.7", "v3.8", "v3.9", "v4.0", "v4.1", "v4.2", "v4.3", "v4.4", "v4.5", "v4.6"):
+                        if panel in ("v3.4","v3.5", "v3.6", "v3.7", "v3.8", "v3.9", "v4.0", "v4.1", "v4.2", "v4.3", "v4.4", "v4.5", "v4.6", "v4.7"):
                             recognized, allowed = int(r["retrieval_match"]), int(r["retrieval_issued"])
                             if not (0 <= allowed <= min(issued, recognized, row["retrieved"]) and
                                     recognized <= min(t["missing"],count)):
@@ -177,19 +183,41 @@ def render():
                             and exact - strict <= row["all_evidence"] - row["strict"]):
                         raise ValueError("inconsistent explanation counts")
                     row.update({k:int(r[k]) for k in explanations})
-                if revisions and r["version"] in ("v4.5","v4.6"):
+                if revisions and r["version"] in ("v4.5","v4.6","v4.7"):
                     revise, changed, gain, loss, fixed, added = (int(r[k]) for k in revisions[:6])
                     if r["version"] == "v4.5":
                         if not 0 <= int(r["first_listed"]) <= row["N"] or any(r[k] for k in revisions[7:]):
                             raise ValueError("invalid binary check counts")
-                    else:
+                    elif r["version"] == "v4.6":
+                        if panel=="v4.7" and any(r[k] for k in gap_fields):
+                            raise ValueError("unexpected gap fields on reference")
                         quote, cite = int(r["quoted"]), int(r["cited"])
-                        if (r["first_listed"] or revise > min(quote, cite)
+                        if (r.get("first_listed") or revise > min(quote, cite)
                                 or quote + cite - revise > row["N"]):
                             raise ValueError("invalid quote and citation overlap")
                     original = next(x for x in rows if x["panel"]==panel and x["version"]=="v3.8"
                                     and x["sample"]==row["sample"] and x["format"]==row["format"])
-                    if r["version"] == "v4.6":
+                    if r["version"] == "v4.7":
+                        if r["quoted"] or r["cited"]:
+                            raise ValueError("unexpected quote checks")
+                        up,down = int(r["decision_gained"]),int(r["decision_lost"])
+                        if not (0<=up<=row["N"]-original["all_decisions"] and 0<=down<=original["all_decisions"]
+                                and up+down<=changed and up-down==row["all_decisions"]-original["all_decisions"]):
+                            raise ValueError("inconsistent decision changes")
+                        asks = []
+                        for field in ("evidence","boundary"):
+                            absent,asked,hit,up,down = (int(r[k]) for k in gap_fields if k.startswith(field+"_"))
+                            asks.append(asked)
+                            if not (0 <= hit <= min(asked,absent) and asked+absent-hit <= row["N"]
+                                    and 0 <= up <= absent and 0 <= down <= row["N"]-absent
+                                    and up+down <= changed):
+                                raise ValueError("inconsistent detail counts")
+                            if field == "evidence" and (row["N"]-absent != original["all_evidence"]
+                                    or row["N"]-absent+up-down != row["all_evidence"]):
+                                raise ValueError("inconsistent evidence change")
+                        if not max(asks)<=revise<=sum(asks):
+                            raise ValueError("inconsistent request count")
+                    if r["version"] in ("v4.6","v4.7"):
                         errors = int(r["revised_errors"])
                         if not (gain <= errors <= original["N"]-original["strict"]
                                 and loss <= revise-errors <= original["strict"]):

@@ -55,7 +55,7 @@ In a matched simulation, 12 synthetic roles using one local model each reviewed 
 
 **The initial decisions still need work.** All three versions had 13/36 strictly correct first replies and nine false clearances. The final choice includes explicit guidance, so 35/36 measures action selection with that guidance. No human accuracy, speedup or advantage over other tools has been established.
 
-Open [the offline dashboard](reports/dashboard.html) in a browser from your local checkout to compare 40 panels, including the v4.6 open contradiction check. [Method notes](reports/README.md) explain the counts and limitations.
+Open [the offline dashboard](reports/dashboard.html) in a browser from your local checkout to compare 41 panels, including the v4.7 completeness check. [Method notes](reports/README.md) explain the counts and limitations.
 
 ![Offline dashboard with the matched v2.6 comparison and separate first-reply scores](reports/preview.png)
 
@@ -328,3 +328,18 @@ On the [new comparison](reports/targets46.csv), 12 fresh synthetic roles used a 
 | v4.6 open | 1 | 0 | 0 | 0 |
 
 The binary check chose the first option 36 times. The open check matched seven quotes and 11 citations. Only one review supplied both, and it was already correct. Treat v3.8 as the reference. No human performance or timing was measured.
+
+## v4.7 asks for missing evidence and approval limits
+
+In the [v4.7 comparison](reports/targets47.csv), 12 new synthetic roles on one local model produced 36 original reviews. Both checks started from the same saved originals.
+
+| Out of 36 | v3.8 original | v4.6 open check | v4.7 completeness |
+|---|---:|---:|---:|
+| Strict passes | 24 | 24 | 26 |
+| Supported decisions | 32 | 32 | 28 |
+| Exact evidence | 27 | 27 | 28 |
+| Explicit approval limits | 31 | 31 | 36 |
+| Appropriate next actions | 34 | 34 | 34 |
+| False clearances | 0 | 0 | 0 |
+
+v4.7 appended requested details to 14 reviews. It recovered five missing approval statements and one missing evidence credit. Two reviews became strict passes. Four other reviews lost support for their decisions when the new details contradicted the evidence. All four were already strict misses. Keep v3.8 as the reference and test the approval reminder separately. These mock results cannot establish human performance or the ability to repair a false clearance.
