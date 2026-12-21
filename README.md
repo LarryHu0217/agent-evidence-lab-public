@@ -55,7 +55,7 @@ In a matched simulation, 12 synthetic roles using one local model each reviewed 
 
 **The initial decisions still need work.** All three versions had 13/36 strictly correct first replies and nine false clearances. The final choice includes explicit guidance, so 35/36 measures action selection with that guidance. No human accuracy, speedup or advantage over other tools has been established.
 
-Open [the offline dashboard](reports/dashboard.html) in a browser from your local checkout to compare 39 panels, including the v4.5 contradiction check. [Method notes](reports/README.md) explain the counts and limitations.
+Open [the offline dashboard](reports/dashboard.html) in a browser from your local checkout to compare 40 panels, including the v4.6 open contradiction check. [Method notes](reports/README.md) explain the counts and limitations.
 
 ![Offline dashboard with the matched v2.6 comparison and separate first-reply scores](reports/preview.png)
 
@@ -317,3 +317,14 @@ The model selected the first listed option on all 36 checks. Keep and Revise eac
 The [order replay](reports/order45.csv) found that this model always chose the first option in the final answer instruction. An exact repeat matched all 36 saved choices. Reversing only that instruction flipped 36/36 choices. Reversing only the allowed list flipped 0/36. Reversing both flipped 36/36. The 18 Keep and 18 Revise totals stayed unchanged as individual choices switched in opposite directions.
 
 This makes the v4.5 choice unreliable as a signal of contradiction on this setup. The replay did not generate new corrections or measure human behavior.
+
+## v4.6 asks for a quote and a citation
+
+On the [new comparison](reports/targets46.csv), 12 fresh synthetic roles used a single local model. Each of the 36 saved v3.8 reviews went through two independent checks. Both preserved the same 25 strict passes and 11 misses. All three versions had zero false clearances, so this run cannot show whether a check would correct one.
+
+| Check | Revisions requested | Reviews changed | Strict gains | Strict losses |
+|---|---:|---:|---:|---:|
+| v4.5 binary | 18 | 11 | 0 | 0 |
+| v4.6 open | 1 | 0 | 0 | 0 |
+
+The binary check chose the first option 36 times. The open check matched seven quotes and 11 citations. Only one review supplied both, and it was already correct. Treat v3.8 as the reference. No human performance or timing was measured.

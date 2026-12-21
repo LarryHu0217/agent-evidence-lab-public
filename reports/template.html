@@ -46,6 +46,14 @@ a{color:#07614a}footer,section p{font-size:14px}
 <noscript>Open the CSV below to read the results without JavaScript.</noscript>
 <div aria-live="polite">
 <p id="firstChange" hidden></p>
+<section id="open46" hidden>
+<h2>What changed after each check?</h2>
+<p>Both checks start from the same v3.8 review. v4.5 offers Keep or Revise. v4.6 allows one correction only when a quote matches the review and the citation matches the source.</p>
+<div style="overflow-x:auto"><table><thead><tr><th>Check</th><th>Revisions requested</th><th>Text changed</th><th>Strict gains</th><th>Strict losses</th><th>False clears fixed</th><th>New false clears</th></tr></thead>
+<tbody id="openRows"></tbody></table></div>
+<p id="openEvidence"></p>
+<p>Gains and losses are relative to v3.8. A strict miss can be an omission. A quote and citation can match even when there is no contradiction.</p>
+</section>
 <section id="checks45" hidden>
 <h2>Did the contradiction check help?</h2>
 <p>v3.8 is the saved original for each v4.5 review. Keep carries that reply forward unchanged. Revise requests one correction. Gains and losses compare the same tasks before and after the check.</p>
@@ -134,16 +142,26 @@ function paintOrder(replay){
 function paint(){
   const rows=data.filter(r=>fields.every(k=>r[k]===el(k).value));
   const v27=el('panel').value==='v2.7';
-  const latest=rows.at(-1), v45=latest.version==='v4.5', v44=v45||latest.version==='v4.4', v43=(!v45&&v44)||latest.version==='v4.3', v42=v43||latest.version==='v4.2', v41=v42||latest.version==='v4.1', v40=latest.version==='v4.0', v39=latest.version==='v3.9', v38=latest.version==='v3.8', v37=latest.version==='v3.7', v36=latest.version==='v3.6', v35=latest.version==='v3.5', v34=latest.version==='v3.4', v33=latest.version==='v3.3', v32=latest.version==='v3.2', v31=latest.version==='v3.1', v30=latest.version==='v3.0';
+  const latest=rows.at(-1), v46=latest.version==='v4.6', v45=v46||latest.version==='v4.5', v44=v45||latest.version==='v4.4', v43=(!v45&&v44)||latest.version==='v4.3', v42=v43||latest.version==='v4.2', v41=v42||latest.version==='v4.1', v40=latest.version==='v4.0', v39=latest.version==='v3.9', v38=latest.version==='v3.8', v37=latest.version==='v3.7', v36=latest.version==='v3.6', v35=latest.version==='v3.5', v34=latest.version==='v3.4', v33=latest.version==='v3.3', v32=latest.version==='v3.2', v31=latest.version==='v3.1', v30=latest.version==='v3.0';
   const v29=el('panel').value==='v2.9';
   const hasTargets=!!rows[0].targets;
   el('firstChange').hidden=!v27&&!hasTargets;
   el('targets').hidden=!hasTargets;
-  el('checks45').hidden=!v45;
-  paintOrder(v45?latest.orderReplay:null);
-  el('option45').textContent=v45?'First listed option selected · '+latest.first_listed+'/'+latest.N+
+  el('open46').hidden=!v46;
+  if(v46){
+    const binary=rows[1], free=latest, count=latest.N;
+    el('openRows').innerHTML=[binary,free].map((r,i)=>'<tr><th scope="row">'+(i?'v4.6 open':'v4.5 binary')+'</th>'+
+      [r.revised,r.changed,r.gained,r.lost,r.fixed_clear,r.new_clear].map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('');
+    const misses=count-rows[0].strict;
+    const coverage=misses?'Of '+misses+' original reviews that missed strict credit, '+free.revised_errors+' qualified for revision. ':'Every original review earned strict credit. ';
+    el('openEvidence').textContent=coverage+'v4.6 matched quotes '+free.quoted+'/'+count+' · exact citations '+free.cited+'/'+count+
+      ' · both '+free.revised+'/'+count+'. v4.5 selected the first option '+binary.first_listed+'/'+count+' times.';
+  }
+  el('checks45').hidden=!v45||v46;
+  paintOrder(v45&&!v46?latest.orderReplay:null);
+  el('option45').textContent=v45&&!v46?'First listed option selected · '+latest.first_listed+'/'+latest.N+
     '. Each option appeared first on half the assigned tasks. The replay below tests position bias.':'';
-  el('checkRows').innerHTML=v45?'<tr>'+[latest.N-latest.revised,latest.revised,latest.changed,latest.gained,latest.lost,latest.fixed_clear,latest.new_clear]
+  el('checkRows').innerHTML=v45&&!v46?'<tr>'+[latest.N-latest.revised,latest.revised,latest.changed,latest.gained,latest.lost,latest.fixed_clear,latest.new_clear]
      .map(n=>'<td>'+n+'</td>').join('')+'</tr>':'';
   el('explain44').hidden=!v44;
   el('explainRows').innerHTML=v44?rows.map(r=>'<tr><th scope="row">'+r.version+'</th>'+
@@ -161,9 +179,9 @@ function paint(){
     [r.attempt_evidence,r.attempt_strict,r.targets.retrieved,r.retrieval_match,r.retrieval_issued]
     .map(n=>'<td>'+n+'/'+r.targets.missing+'</td>').join('')+'</tr>').join(''):'';
   if(hasTargets){
-    el('targetFile').href=v45?'targets45.csv':v44?'targets44.csv':v43?'targets43.csv':v42?'targets42.csv':v41?'targets41.csv':v40?'targets40.csv':v39?'targets39.csv':v38?'targets38.csv':v37?'targets37.csv':v36?'targets36.csv':v35?'targets35.csv':v34?'targets34.csv':v33?'targets33.csv':v32?'targets32.csv':v31?'targets31.csv':v30?'targets30.csv':v29?'targets29.csv':'targets.csv';
+    el('targetFile').href=v46?'targets46.csv':v45?'targets45.csv':v44?'targets44.csv':v43?'targets43.csv':v42?'targets42.csv':v41?'targets41.csv':v40?'targets40.csv':v39?'targets39.csv':v38?'targets38.csv':v37?'targets37.csv':v36?'targets36.csv':v35?'targets35.csv':v34?'targets34.csv':v33?'targets33.csv':v32?'targets32.csv':v31?'targets31.csv':v30?'targets30.csv':v29?'targets29.csv':'targets.csv';
     el('firstChange').textContent=v45||v41||v40||v39||v38||v37
-      ? (v45?'v4.5 checks for contradictions after the original v3.8 decision. v4.4 uses a separate explanation prompt. ':
+      ? (v46?'Both checks look for contradictions in the same v3.8 review. ':v45?'v4.5 checks for contradictions after the original v3.8 decision. v4.4 uses a separate explanation prompt. ':
          v44?'v4.4 asks for one sentence explaining why the evidence supports the decision. The rest of the v3.8 review stays unchanged. ':
          v43?'v4.3 asks whether a completed result matches the target before revealing the outcome. It retains the automatic fields and independent checks of v4.2. ':
          v42?'v4.2 fills verified row, job and attempt fields automatically. Reviewers explain the evidence. Auto-filled values earn no first-reply credit. ':
