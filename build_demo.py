@@ -6,6 +6,7 @@ from pathlib import Path
 
 import replay
 import report
+import team_demo
 
 ROOT = Path(__file__).resolve().parent
 OUTPUT = ROOT / "docs/index.html"
@@ -50,7 +51,7 @@ def order_results():
 
 
 def render():
-    data = dict(atlas=scenarios(), replay=order_results())
+    data = dict(atlas=scenarios(), replay=order_results(), team=team_demo.walkthrough())
     template = (ROOT / "demo/template.html").read_text(encoding="utf-8")
     if template.count("@@DEMO@@") != 1:
         raise ValueError("Expected one demo data slot")

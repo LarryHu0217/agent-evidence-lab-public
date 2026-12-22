@@ -1,0 +1,9 @@
+{
+  "project": "example/atlas-docs",
+  "base": "main",
+  "changes": [
+    {"owner": "Mei", "agent": "Codex", "branch": "mei/title"},
+    {"owner": "Jordan", "agent": "Claude Code", "branch": "jordan/copy"},
+    {"owner": "Sam", "agent": "Copilot", "branch": "sam/style"}
+  ]
+}
