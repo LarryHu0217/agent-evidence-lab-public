@@ -7,7 +7,9 @@ demo:
 
 report:
 	$(PYTHON) -B report.py
+	$(PYTHON) -B build_demo.py
 
 check:
 	$(PYTHON) -B -m unittest -v
 	$(PYTHON) -B report.py --check
+	$(PYTHON) -B build_demo.py --check

@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Try a fictional CI review and see how reversing two answer options flipped 36 model choices while the totals stayed the same.">
+<title>Agent Evidence Lab · CI review and option order</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142e31;--muted:#506868;--teal:#006c60;--line:#cbd8d3;--paper:#f6f7f2;--mono:ui-monospace,'SF Mono',Consolas,monospace}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+main,header,footer{width:min(1060px,90%);margin:auto}
+a{color:var(--teal);text-underline-offset:4px}
+a:hover{color:#994522}
+header,nav,.brand,footer,.actions,.labelbar,.line,.chooser{display:flex;align-items:center;gap:16px}
+header,footer,.labelbar,.line{justify-content:space-between}
+header{padding:23px 0;border-bottom:1px solid var(--line)}
+.brand{font-weight:740;letter-spacing:-.035em;font-size:19px;gap:10px;text-decoration:none;color:var(--ink)}
+nav{font-size:14px;font-weight:600;gap:24px}
+nav a{text-decoration:none}
+section{padding:clamp(36px,5vw,66px) 0;scroll-margin-top:8px}
+section+section,footer{border-top:1px solid var(--line)}
+h1,h2,h3,p{margin:0}
+h1,h2{font-size:clamp(34px,4.7vw,57px);line-height:1.06;letter-spacing:-.05em;text-wrap:balance}
+h2{font-size:clamp(32px,4.5vw,50px)}
+.kicker,small,.mono,.tag{font:600 12px/1.4 var(--mono);letter-spacing:.075em;text-transform:uppercase}
+.kicker{color:var(--teal);display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.kicker:before{content:"";height:2px;width:26px;background:currentColor}
+.lead{color:var(--muted);font-size:clamp(16px,1.9vw,19px);max-width:770px;margin-top:15px}
+.board{display:grid;grid-template-columns:1fr 1.08fr;background:white;border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-top:29px;box-shadow:0 10px 32px #173d3510}
+.board>div{padding:clamp(22px,3.4vw,38px);min-width:0}
+.dark{background:#122f33;color:white}
+.dark small{color:#a3d5c8}
+.labelbar{flex-wrap:wrap;gap:6px;font-size:15px}
+.labelbar b{font-weight:650}
+.hash{font:13px var(--mono);color:#b7d2cd;margin:8px 0 24px}
+button{font:inherit;font-weight:600;cursor:pointer;border:1px solid var(--line);background:white;color:var(--ink);border-radius:10px;transition:background .14s}
+button:hover{background:#eef6f2;border-color:var(--teal)}
+:focus-visible{outline:3px solid #df711f;outline-offset:4px}
+.run{width:100%;display:flex;align-items:center;gap:11px;text-align:left;background:#203f42;color:white;border-color:#3f5f60;margin-top:10px;padding:14px 15px;font-size:15px}
+.run:hover{background:#2b5354;border-color:#abead8}
+.run[aria-pressed=true]{background:#d7f7e8;color:#103835;border-color:#d7f7e8}
+.run .radio{border:1.5px solid currentColor;width:15px;height:15px;border-radius:50%;flex:none}
+.run[aria-pressed=true] .radio{box-shadow:inset 0 0 0 3px #d7f7e8;background:var(--teal)}
+.result{margin-left:auto;font-size:14px;font-weight:500}
+.run .num{font:650 15px var(--mono)}
+.run .symbol{font-size:18px}
+.hint{font-size:14px;color:var(--muted)}
+.dark .hint{color:#c0d7d5;margin-top:18px}
+h3{font-size:clamp(22px,2.5vw,29px);letter-spacing:-.035em;line-height:1.2}
+.actions{gap:8px;margin:20px 0 16px;flex-wrap:wrap}
+.actions button{flex:1;padding:12px 8px;min-width:78px}
+button[aria-pressed=true]:not(.run){background:var(--teal);border-color:var(--teal);color:white}
+.eyeline{color:var(--teal);margin-bottom:12px}
+#feedback{background:#f2f5f2;padding:17px 19px;border-radius:12px;min-height:118px;font-size:15px}
+#feedback b{display:block;margin-bottom:4px}
+#feedback[data-tone=held]{background:#fff0e2;color:#75330e}
+#feedback[data-tone=ok]{background:#e0f6ea;color:#104e40}
+.linkbtn{padding:2px 0;border:0;border-radius:0;font-size:14px;color:var(--teal);text-decoration:underline;text-underline-offset:4px}
+.line{font-size:14px;color:var(--muted);flex-wrap:wrap;margin-top:17px;gap:6px}
+.line a{font-weight:650}
+.chooser{flex-wrap:wrap;gap:8px;margin-top:25px}
+.chooser button{padding:10px 16px;font-size:14px}
+#order .board{margin-top:15px;grid-template-columns:1.25fr 1fr}
+.flow{align-self:center}
+.flow svg{display:block;width:100%;height:auto;max-height:225px}
+.flow text{font:600 15px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;fill:var(--ink)}
+.flow .cap{font:600 12px var(--mono);letter-spacing:.09em;fill:#58716e}
+.flow path{fill:none;stroke-width:18}
+.big{font-size:clamp(52px,6vw,72px);font-weight:700;line-height:1.08;letter-spacing:-.06em;color:#adf0d6}
+.big span{color:#adc7c8;letter-spacing:-.035em;font-size:.5em}
+#readout p{margin-top:14px;color:#d2e3de}
+#readout b{font-size:18px}
+details{margin-top:23px;color:var(--muted);font-size:15px;max-width:800px}
+summary{cursor:pointer;color:var(--teal);font-weight:650}
+details p{margin:10px 0}
+footer{font-size:14px;color:var(--muted);padding:25px 0 38px;flex-wrap:wrap}
+@media(max-width:760px){
+.board,#order .board{grid-template-columns:1fr}
+header{flex-wrap:wrap;gap:13px;padding:16px 0}nav{gap:19px}
+.chooser{display:grid;grid-template-columns:1fr 1fr}
+.chooser button{padding:10px 5px}
+.actions button{font-size:14px;min-width:0}
+.run{padding:11px 10px;gap:7px}.run .num,.result{font-size:13px}
+.board>div{padding:20px}.hash{margin-bottom:15px}
+.line{gap:12px}section{padding:34px 0}
+}
+@media(max-width:375px){.board>div{padding:14px}.run .symbol{display:none}.actions button{padding:11px 3px}}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="#review"><svg width="33" height="33" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#006c60"/><path d="M10 9v16m0-8h7q7 0 7-8" stroke="#d8ffec" stroke-width="2" fill="none"/><g fill="#d8ffec"><circle cx="10" cy="9" r="3"/><circle cx="10" cy="25" r="3"/><circle cx="24" cy="9" r="3"/></g></svg>Agent Evidence Lab</a>
+<nav aria-label="Explore"><a href="#review">CI demo</a><a href="#order">Option order</a><a href="https://github.com/LarryHu0217/agent-evidence-lab-public">GitHub ↗</a></nav>
+</header>
+<main>
+<noscript>Enable JavaScript for this interactive demo or use the Python example on GitHub.</noscript>
+<section id="review" aria-labelledby="title">
+<div class="kicker">01 / Fictional CI review</div>
+<h1>One commit. Three runs.<br>Which result counts?</h1>
+<p class="lead">A teammate suggests inspecting the failure in run 728. You’re reviewing run 730. Choose a next step, then switch runs to see when that advice applies.</p>
+<div class="board">
+<div class="dark">
+<div class="labelbar"><b id="repo">Atlas Docs</b><small>Workflow runs</small></div>
+<p class="hash" id="commit"></p>
+<div id="runs" role="group" aria-label="Choose a target run"></div>
+<p class="hint">All three runs share a commit. Only the selected run and attempt can settle the check.</p>
+</div>
+<div>
+<div class="eyeline mono" id="target"></div>
+<h3>What would you do next?</h3>
+<div class="actions" role="group" aria-label="Recommend a next step">
+<button data-action="Inspect">Inspect</button><button data-action="Retrieve">Retrieve</button><button data-action="Leave">Leave</button>
+</div>
+<div id="feedback" role="status" aria-atomic="true"></div>
+<div class="line"><span id="progress"></span><button class="linkbtn" id="reset">Start over</button></div>
+</div>
+</div>
+<div class="line"><span>Practice only. Nothing runs, merges or gets submitted.</span><a href="#order">Explore option-order bias ↓</a></div>
+</section>
+<section id="order" aria-labelledby="finding">
+<div class="kicker">02 / Model experiment · v4.5</div>
+<h2 id="finding">Same totals. All 36 choices flipped.</h2>
+<p class="lead">One local model chose whether to keep or revise 36 saved synthetic reviews. Reverse the options in the written instruction and every choice switches. The totals still read 18 Keep and 18 Revise.</p>
+<div class="chooser" role="group" aria-label="Choose what was reversed">
+<button data-mode="same">No change</button><button data-mode="text">Instruction only</button>
+<button data-mode="schema">Allowed list only</button><button data-mode="both">Both orders</button>
+</div>
+<div class="board">
+<div class="flow">
+<svg viewBox="0 0 420 205" aria-hidden="true">
+<text x="0" y="19" class="cap">ORIGINAL</text><text x="420" y="19" class="cap" text-anchor="end">REPLAY</text>
+<path id="keepPath" stroke="#079982"/><path id="revisePath" stroke="#d27932"/>
+<g><rect x="0" y="42" rx="8" width="112" height="44" fill="#d8f3e9"/><rect x="0" y="141" rx="8" width="112" height="44" fill="#fee6cf"/>
+<rect x="308" y="42" rx="8" width="112" height="44" fill="#d8f3e9"/><rect x="308" y="141" rx="8" width="112" height="44" fill="#fee6cf"/></g>
+<text x="56" y="70" text-anchor="middle">18 Keep</text><text x="56" y="169" text-anchor="middle">18 Revise</text>
+<text x="364" y="70" text-anchor="middle">18 Keep</text><text x="364" y="169" text-anchor="middle">18 Revise</text>
+</svg>
+<p class="hint" id="directions"></p>
+</div>
+<div class="dark" id="readout" role="status" aria-atomic="true">
+<div class="big" id="number"></div><b>choices changed</b><p id="explain"></p>
+</div>
+</div>
+<details><summary>How was the comparison run?</summary>
+<p>We replayed the same 36 original reviews four ways, holding the review, seed and option definitions fixed. The instruction told the model the order of “Keep” and “Revise”. The allowed list constrained which answers it could return. Each option came first on half the original tasks.</p>
+<p>The model followed the first option in the final instruction every time. This is a result for one model and prompt. It does not establish how people or other models would respond. The controls show saved counts. They make no model calls.</p>
+</details>
+<div class="line"><a href="https://github.com/LarryHu0217/agent-evidence-lab-public/blob/main/reports/order45.csv">Inspect the counts ↗</a>
+<a href="https://github.com/LarryHu0217/agent-evidence-lab-public/tree/main/reports">All experiments ↗</a></div>
+</section>
+</main>
+<footer><span>Agent Evidence Lab · Liang Hu</span><a href="https://github.com/LarryHu0217/agent-evidence-lab-public/blob/main/CONTRIBUTING.md">Give feedback on the demo ↗</a></footer>
+<script>
+'use strict';
+const data=@@DEMO@@;
+const {atlas}=data, byId=id=>document.getElementById(id);
+const steps=[...document.querySelectorAll('[data-action]')], modes=[...document.querySelectorAll('[data-mode]')];
+const solved=new Set();
+let current;
+const feedback=byId('feedback');
+const messages={
+  Unknown:'The packet has no result for this run. Retrieve its existing result. Neither neighboring run settles it.',
+  Failed:'This run failed. Inspect its failed job to learn what happened before recommending another step.',
+  Passed:'This run passed. Leave the completed check alone. A single pass cannot authorize a merge.'
+};
+const observed={Unknown:'No result',Failed:'Failed',Passed:'Passed'};
+const symbol={Unknown:'?',Failed:'×',Passed:'✓'};
+byId('repo').textContent=atlas.repo;
+byId('commit').textContent='Commit '+atlas.commit+'  ·  Attempt '+atlas.attempt;
+const buttons=atlas.cases.map(item=>{
+  const b=document.createElement('button');
+  b.className='run';
+  b.innerHTML='<span class="radio"></span><span class="num"></span><span class="result"></span><span class="symbol" aria-hidden="true"></span>';
+  b.querySelector('.num').textContent='Run '+item.run;
+  b.querySelector('.result').textContent=observed[item.status];
+  b.querySelector('.symbol').textContent=symbol[item.status];
+  b.onclick=()=>select(item);
+  byId('runs').append(b);
+  return b;
+});
+function select(item){
+  current=item;
+  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(atlas.cases[i]===item)));
+  steps.forEach(b=>b.setAttribute('aria-pressed','false'));
+  byId('target').textContent='Reviewing run '+item.run+' · Attempt '+atlas.attempt;
+  feedback.dataset.tone='';
+  feedback.textContent='For run '+item.run+', inspect the failed job, retrieve the existing result, or leave the completed check alone.';
+  progress();
+}
+function progress(){
+  byId('progress').textContent=solved.size===atlas.cases.length?'All three runs solved':solved.size+' of '+atlas.cases.length+' runs solved';
+}
+function reset(){
+  solved.clear();
+  select(atlas.cases.find(item=>item.run===atlas.target));
+}
+steps.forEach(b=>b.onclick=()=>{
+  const ok=b.dataset.action===current.allowed;
+  if(ok) solved.add(current.run);
+  steps.forEach(other=>other.setAttribute('aria-pressed',String(b===other)));
+  feedback.dataset.tone=ok?'ok':'held';
+  const title=document.createElement('b');
+  title.textContent=(ok?'Allowed':'Held')+' · Run '+current.run+' is '+current.status;
+  feedback.replaceChildren(title,messages[current.status]);
+  progress();
+});
+byId('reset').onclick=reset;
+reset();
+function replay(mode){
+  const r=data.replay[mode];
+  modes.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+  const denominator=document.createElement('span');
+  denominator.textContent=' / '+r.n;
+  byId('number').replaceChildren(String(r.flips),denominator);
+  byId('keepPath').setAttribute('d','M112 64 C200 64 220 '+(r.to_revise?'163 308 163':'64 308 64'));
+  byId('revisePath').setAttribute('d','M112 163 C200 163 220 '+(r.to_keep?'64 308 64':'163 308 163'));
+  byId('directions').textContent=r.to_revise+' Keep → Revise  ·  '+r.to_keep+' Revise → Keep';
+  byId('explain').textContent={
+    same:'The same instruction and allowed list reproduced every original choice.',
+    text:'Reversing only the written answer order switched every choice. The allowed list stayed fixed.',
+    schema:'Reversing only the allowed list left every choice unchanged. The written instruction stayed fixed.',
+    both:'Reversing both orders switched every choice, just like reversing the written instruction alone.'
+  }[mode]+' The first written option was selected '+r.text_first+' times.';
+}
+modes.forEach(b=>b.onclick=()=>replay(b.dataset.mode));
+replay('text');
+</script>
+</body>
+</html>
