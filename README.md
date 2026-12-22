@@ -10,6 +10,8 @@ The demo runs in your browser with no sign-in, model calls or live CI access. It
 
 One developer uses Codex, another Claude Code, and a third Copilot. Can their branches merge cleanly even when all three CI checks pass? [Try the team walkthrough](docs/index.html#team) locally or run `python3 team_demo.py conflict` with Git 2.38+. The [team guide](TEAM.md) explains how to preview changes, prepare a separate integration branch and check its combined commit before human review.
 
+For a GitHub project, [collect live CI](TEAM.md#collect-live-github-ci) with `python3 live_review.py /path/to/team.json --repo /path/to/clone`. The command checks each branch against GitHub, finds its exact push workflow and job, and requires a separate result for the combined commit before recommending human review. It uses read-only GitHub requests.
+
 ## Same totals, 36 different choices
 
 We asked one local model to **Keep** or **Revise** each of 36 saved synthetic reviews. We replayed each review with its seed and option definitions fixed. The written instruction and the list of answers allowed by the software could each be reversed independently.

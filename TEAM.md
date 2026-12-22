@@ -22,7 +22,36 @@ The example builds a temporary Git repository. The branches are real Git commits
 | Pending | The individual branches passed. The integration commit has no matching result. | Check the exact combined commit. |
 | Checked | The example has matching results for all branches and the candidate. | Request human review and check the repository’s merge requirements. |
 
-## Use a team repository
+## Collect live GitHub CI
+
+Use a full clone, Python 3.9+, Git 2.38+ and an authenticated GitHub CLI (`gh auth status`). The CLI needs read access to repository contents and Actions metadata on github.com. The [test workflow](.github/workflows/team-ci.yml) runs `make check` for pushes to `codex/**` and `integration/**` and for pull requests targeting `main`. The live planner checks the push runs. PR runs and Pages deployments cannot replace them.
+
+1. Copy [the manifest](demo/team.json) outside the repository. Use the exact GitHub owner/repository, base and at least two named branches in merge order. For example, set the branches to `codex/live-collector` and `codex/live-planner`. Fill in each human owner and agent label. Each branch must exist in the same GitHub repository and in your clone. Use a local name or `refs/remotes/origin/NAME`. Fetch updates through your usual Git workflow. Live mode ignores manually supplied packets.
+2. Run a preview from a trusted checkout of the complete tool. The optional `--refs-only` mode just verifies branch tips. For another workflow, pass `--workflow .github/workflows/tests.yml --job 'Exact job name'` consistently on every command.
+
+```sh
+python3 live_review.py /path/to/team.json --repo /path/to/clone
+```
+
+3. Inspect the changes, exact commits and GitHub run links. Only after all branch checks pass and the preview is clean, use its `plan_id` to create a **local** candidate.
+
+```sh
+python3 live_review.py /path/to/team.json --repo /path/to/clone \
+  --prepare integration/live-review --expect PLAN_ID
+```
+
+4. Review the combined diff and test it. Once authorized, publish that exact integration branch through your normal Git workflow. After CI runs, collect the combined result.
+
+```sh
+python3 live_review.py /path/to/team.json --repo /path/to/clone \
+  --candidate integration/live-review
+```
+
+Each check requires one matching push run for the exact repository, source repository, branch, SHA and workflow path, then one named job from that run and attempt. The workflow and job must both succeed. A definitive failure alongside another definitive result counts as Failed. Missing, pending, skipped, ambiguous or incomplete evidence stays Unknown. The collector checks for reruns and rereads the branch tips. It stops on changed refs or a partial response and never downloads CI logs. The current limit is 100 runs per head and 100 jobs per attempt.
+
+Exit 0 indicates that the requested step completed. Inspect `next_step` to distinguish a preview, branch preparation and a review recommendation. Exit 1 means the plan is held or has nothing to integrate. Exit 2 means the command could not validate the request or complete preparation. A snapshot can become stale. Recheck before merging and review the workflow definition, required checks, and branch protections separately. The command never pushes, approves or merges to main.
+
+## Use a team repository offline
 
 Start from a trusted full clone with current local refs. Each contributor should commit their changes on their own branch or fork. The integrator needs all chosen commits in one clone. The planner never fetches or pushes. Fetch the intended branches through your usual workflow before previewing. Uncommitted files are excluded.
 
