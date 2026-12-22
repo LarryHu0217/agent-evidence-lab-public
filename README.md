@@ -6,6 +6,10 @@
 
 The demo runs in your browser with no sign-in, model calls or live CI access. It never submits a review or approves a merge.
 
+## Different developers, different agents, one main branch
+
+One developer uses Codex, another Claude Code, and a third Copilot. Can their branches merge cleanly even when all three CI checks pass? [Try the team walkthrough](docs/index.html#team) locally or run `python3 team_demo.py conflict` with Git 2.38+. The [team guide](TEAM.md) explains how to preview changes, prepare a separate integration branch and check its combined commit before human review.
+
 ## Same totals, 36 different choices
 
 We asked one local model to **Keep** or **Revise** each of 36 saved synthetic reviews. We replayed each review with its seed and option definitions fixed. The written instruction and the list of answers allowed by the software could each be reversed independently.
@@ -36,6 +40,6 @@ The [example packet](demo/atlas.json) has no result for run 730. Inspect is held
 
 ## Reproduce the reports
 
-Run `make report` to rebuild the browser demo and [offline dashboard](reports/dashboard.html), then `make check` to test both. The [aggregate data](reports/panels.csv) covers 41 synthetic panels. Original sessions and the model runner are excluded.
+With Git 2.38+ installed, run `make report` to rebuild the browser demo and [offline dashboard](reports/dashboard.html), then `make check` to test both. The [aggregate data](reports/panels.csv) covers 41 synthetic panels. Original sessions and the model runner are excluded.
 
 [Give feedback or contribute a test](CONTRIBUTING.md) · [MIT License](LICENSE)
