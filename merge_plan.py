@@ -146,15 +146,16 @@ def rehearse(repo, spec, prepare=None, expect=None):
                 change["conflicts"] = [os.fsdecode(f) for f in fields[:fields.index(b"")]]
                 continue
             change["result"] = "clean"
+            change["tree"] = tree.decode()
             message = "Integrate " + change["branch"] + " for review"
-            tip = local("commit-tree", tree.decode(), "-p", tip, "-p", head,
+            tip = local("commit-tree", change["tree"], "-p", tip, "-p", head,
                         "-m", message).stdout.decode().strip()
         if plan["outcome"] == "clean":
             plan["tree"] = local("rev-parse", tip+"^{tree}").stdout.decode().strip()
             if tip == refs[base]:
                 plan["outcome"] = "already_included"
         if prepare:
-            if plan["outcome"] != "clean" or plan["tree"] != preview["tree"]:
+            if plan["outcome"] != "clean" or plan["changes"] != preview["changes"]:
                 raise ValueError("integration differs from preview")
             commands = [f"verify {ref} {sha}" for ref,sha in refs.items()]
             commands.append(f"create {destination} {tip}")
@@ -183,9 +184,11 @@ def check_candidate(repo, spec, branch, packet):
     for change in reversed(plan["changes"]):
         if change["result"] != "clean":
             continue
-        parents = read(repo, "show", "-s", "--format=%P", tip).split()
+        tree, *parents = read(repo, "show", "-s", "--format=%T %P", tip).split()
         if len(parents) != 2 or parents[1] != change["head"]:
             raise ValueError("candidate does not contain the planned source heads in order")
+        if tree != change["tree"]:
+            raise ValueError(f"candidate intermediate tree differs after {change['branch']}")
         tip = parents[0]
     if tip != plan["base_sha"]:
         raise ValueError("base moved since preparation")

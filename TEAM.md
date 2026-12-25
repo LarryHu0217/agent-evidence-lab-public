@@ -47,7 +47,7 @@ python3 live_review.py /path/to/team.json --repo /path/to/clone \
   --candidate integration/live-review
 ```
 
-Each check requires one matching push run for the exact repository, source repository, branch, SHA and workflow path, then one named job from that run and attempt. The workflow and job must both succeed. A definitive failure alongside another definitive result counts as Failed. Missing, pending, skipped, ambiguous or incomplete evidence stays Unknown. The collector checks for reruns and rereads the branch tips. It stops on changed refs or a partial response and never downloads CI logs. The current limit is 100 runs per head and 100 jobs per attempt.
+Each check requires one matching push run for the exact repository, source repository, branch, SHA and workflow path, then one named job from that run and attempt. The workflow and job must both succeed. A definitive failure alongside another definitive result counts as Failed. Missing, pending, skipped, ambiguous or incomplete evidence stays Unknown. Before proceeding on passing results, the planner collects the exact workflow and job again for every source and the candidate, then rereads the branch tips. A changed attempt, even a passing one, or lost evidence stops the review. Retry with a fresh preview. These sequential reads are a snapshot. CI may change again after a check. It stops on changed refs or a partial response and never downloads CI logs. The current limit is 100 runs per head and 100 jobs per attempt.
 
 Exit 0 indicates that the requested step completed. Inspect `next_step` to distinguish a preview, branch preparation and a review recommendation. Exit 1 means the plan is held or has nothing to integrate. Exit 2 means the command could not validate the request or complete preparation. A snapshot can become stale. Recheck before merging and review the workflow definition, required checks, and branch protections separately. The command never pushes, approves or merges to main.
 
@@ -81,7 +81,7 @@ python3 merge_plan.py /path/to/team.json --repo /path/to/clone \
   --candidate integration/guide --combined-ci /path/to/combined.json
 ```
 
-The checker verifies the candidate’s tree, ordered source parents and base. A result for an individual branch or a platform-generated test merge with a different SHA cannot settle the candidate. Rerun after changes to the base or any source branch. The final recommendation can request human review. It never approves a PR or updates main.
+The checker verifies the base, ordered source parents and the tree produced by every merge, including intermediate commits. A result for an individual branch or a platform-generated test merge with a different SHA cannot settle the candidate. Rerun after changes to the base or any source branch. The final recommendation can request human review. It never approves a PR or updates main.
 
 ## Limits
 
