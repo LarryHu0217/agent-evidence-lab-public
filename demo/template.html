@@ -89,12 +89,37 @@ header{flex-wrap:wrap;gap:13px;padding:16px 0}nav{gap:19px}
 .line{gap:12px}section{padding:34px 0}
 }
 @media(max-width:375px){.board>div{padding:14px}.run .symbol{display:none}.actions button{padding:11px 3px}}
+#team .board{display:block}
+#team .teamgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:25px}
+.teamgrid article{padding:0 0 0 18px;border-left:3px solid var(--line)}
+.teamgrid article.clean{border-color:#00987d}
+.teamgrid article.conflict{border-color:#be5923}
+.teamgrid h3{font-size:21px}
+.teamgrid code{display:block;font:14px var(--mono);margin:6px 0 13px;color:var(--muted)}
+.teamgrid p{font-size:15px}
+.teamgrid strong{display:block;color:var(--teal);margin-top:4px}
+.teamgrid .conflict strong{color:#994522}
+.teamgrid .not_checked strong{color:var(--muted)}
+#team .dark{padding:22px 26px;display:grid;grid-template-columns:1fr 2fr;align-items:center;gap:20px}
+#team .dark b{font-size:21px;letter-spacing:-.02em;color:#adf0d6}
+#team .dark p{font-size:15px}
+#team .actions{margin:0;flex-wrap:nowrap}
+#team .actions button{flex:none;font-size:14px;padding:9px 13px}
+#team button:disabled{background:#ebeeea;color:#526363;cursor:default}
+@media(max-width:760px){
+  #team .teamgrid,#team .dark{grid-template-columns:1fr;gap:12px;padding:18px}
+  .teamgrid code{margin:3px 0 6px}
+  .teamgrid h3{font-size:18px}
+  .teamgrid strong{display:inline;margin-left:9px}
+  .teamgrid p{display:inline}
+  nav{gap:12px;font-size:13px;flex-wrap:wrap}
+}
 </style>
 </head>
 <body>
 <header>
 <a class="brand" href="#review"><svg width="33" height="33" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#006c60"/><path d="M10 9v16m0-8h7q7 0 7-8" stroke="#d8ffec" stroke-width="2" fill="none"/><g fill="#d8ffec"><circle cx="10" cy="9" r="3"/><circle cx="10" cy="25" r="3"/><circle cx="24" cy="9" r="3"/></g></svg>Agent Evidence Lab</a>
-<nav aria-label="Explore"><a href="#review">CI demo</a><a href="#order">Option order</a><a href="https://github.com/LarryHu0217/agent-evidence-lab-public">GitHub ↗</a></nav>
+<nav aria-label="Explore"><a href="#review">CI demo</a><a href="#team">Team merge</a><a href="#order">Option order</a><a href="https://github.com/LarryHu0217/agent-evidence-lab-public">GitHub ↗</a></nav>
 </header>
 <main>
 <noscript>Enable JavaScript for this interactive demo or use the Python example on GitHub.</noscript>
@@ -119,10 +144,33 @@ header{flex-wrap:wrap;gap:13px;padding:16px 0}nav{gap:19px}
 <div class="line"><span id="progress"></span><button class="linkbtn" id="reset">Start over</button></div>
 </div>
 </div>
-<div class="line"><span>Practice only. Nothing runs, merges or gets submitted.</span><a href="#order">Explore option-order bias ↓</a></div>
+<div class="line"><span>Practice only. Nothing runs, merges or gets submitted.</span><a href="#team">Review a team merge ↓</a></div>
+</section>
+<section id="team" aria-labelledby="team-title">
+<div class="kicker">02 / Team merge · Fictional Git history</div>
+<h2 id="team-title">Three developers. Three agents.<br>One branch to protect.</h2>
+<p class="lead">Mei, Jordan and Sam used different tools on separate branches. Every branch passed its own checks. Follow the changes into a shared integration branch before opening a pull request to <code>main</code>.</p>
+<div id="stages" class="chooser" role="group" aria-label="Integration stage">
+<button data-stage="conflict">1. Combine</button>
+<button data-stage="stale">2. Resolve conflict</button>
+<button data-stage="pending">3. Refresh branch CI</button>
+<button data-stage="checked">4. Check integration</button>
+</div>
+<div class="board" aria-live="polite" aria-atomic="true">
+<div id="changes" class="teamgrid"></div>
+<div class="dark"><b id="mergeTitle"></b><p id="mergeReason"></p></div>
+</div>
+<div class="line">
+<span>Simulated CI on a disposable Git history. No live branches change.</span>
+<div class="actions"><button id="teamBack">Back</button><button id="teamNext">Next step →</button></div>
+</div>
+<details><summary>How does this work with different agents?</summary>
+<p>Every developer supplies a branch, an owner and an agent label. Git compares the actual commits in the listed order. The agent names are illustrative. No model runs or votes on a merge.</p>
+<p>Two edits can overlap cleanly or conflict. Even a conflict-free merge can break behavior. Check the combined commit, review the diff and follow the repository’s protection rules.</p>
+</details>
 </section>
 <section id="order" aria-labelledby="finding">
-<div class="kicker">02 / Model experiment · v4.5</div>
+<div class="kicker">03 / Model experiment · v4.5</div>
 <h2 id="finding">Same totals. All 36 choices flipped.</h2>
 <p class="lead">One local model chose whether to keep or revise 36 saved synthetic reviews. Reverse the options in the written instruction and every choice switches. The totals still read 18 Keep and 18 Revise.</p>
 <div class="chooser" role="group" aria-label="Choose what was reversed">
@@ -210,6 +258,40 @@ steps.forEach(b=>b.onclick=()=>{
 });
 byId('reset').onclick=reset;
 reset();
+const stageButtons=[...document.querySelectorAll('[data-stage]')];
+const stageCopy={
+  conflict:['Conflict in guide.md','Mei and Jordan edited the same title. Stop here. Jordan keeps Mei’s title and moves the copy change to the last paragraph.'],
+  stale:['New commit, old CI','Jordan’s fix combines cleanly, but the passing check belongs to the previous commit. Get the result for the new head.'],
+  pending:['Combined CI missing','All branch checks now pass. The new integration/guide commit has no result of its own yet. Check that exact commit.'],
+  checked:['Ready for human review','The combined commit passed the example check. Review integration/guide against main and verify all required checks. No merge has been approved.']
+};
+function stage(index){
+  const key=stageButtons[index].dataset.stage;
+  const report=data.team[key];
+  stageButtons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
+  const changes=report.changes.map(c=>{
+    const row=document.createElement('article');
+    row.className=c.result;
+    const name=document.createElement('h3'),branch=document.createElement('code');
+    const ci=document.createElement('p'),result=document.createElement('strong');
+    name.textContent=c.owner+' · '+c.agent;
+    branch.textContent=c.branch;
+    ci.textContent='CI '+c.ci;
+    result.textContent=c.result==='conflict'?'Conflict · '+c.files.join(', '):c.result==='clean'?'Clean merge':'Waiting';
+    row.append(name,branch,ci,result);
+    return row;
+  });
+  byId('changes').replaceChildren(...changes);
+  byId('mergeTitle').textContent=stageCopy[key][0];
+  byId('mergeReason').textContent=stageCopy[key][1];
+  byId('teamBack').disabled=index===0;
+  byId('teamBack').onclick=()=>stage(index-1);
+  const last=index===stageButtons.length-1;
+  byId('teamNext').textContent=last?'Replay':'Next step →';
+  byId('teamNext').onclick=()=>stage(last?0:index+1);
+}
+stageButtons.forEach((button,i)=>button.onclick=()=>stage(i));
+stage(0);
 function replay(mode){
   const r=data.replay[mode];
   modes.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
