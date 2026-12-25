@@ -219,7 +219,7 @@ def main():
     args = parser.parse_args()
     try:
         spec = json.loads(args.manifest.read_text(encoding="utf-8"))
-        if args.candidate:
+        if args.candidate is not None:
             if args.expect:
                 parser.error("--expect applies only to --prepare")
             packet = json.loads(args.combined_ci.read_text(encoding="utf-8")) if args.combined_ci else None
@@ -231,7 +231,9 @@ def main():
     except (OSError, ValueError, KeyError, TypeError) as exc:
         parser.error(str(exc))
     print(json.dumps(result, indent=2))
-    if result["outcome"] == "conflict":
+    candidate_held = (args.candidate is not None
+                      and result["next_step"] != "request_human_review")
+    if result["outcome"] == "conflict" or candidate_held:
         raise SystemExit(1)
 
 
