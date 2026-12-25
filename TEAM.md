@@ -81,7 +81,7 @@ python3 merge_plan.py /path/to/team.json --repo /path/to/clone \
   --candidate integration/guide --combined-ci /path/to/combined.json
 ```
 
-The checker verifies the base, ordered source parents and the tree produced by every merge, including intermediate commits. A result for an individual branch or a platform-generated test merge with a different SHA cannot settle the candidate. Rerun after changes to the base or any source branch. The final recommendation can request human review. It never approves a PR or updates main.
+The checker verifies the base, ordered source parents and the tree produced by every merge, including intermediate commits. A result for an individual branch or a platform-generated test merge with a different SHA cannot settle the candidate. Rerun after changes to the base or any source branch. In candidate mode, exit code 0 means the command recommends human review. Exit code 1 means required CI evidence is missing or failed. The JSON still reports the reason. Exit code 2 means the input or Git operation failed. The command stops at the recommendation for human review.
 
 ## Limits
 

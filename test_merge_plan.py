@@ -139,6 +139,38 @@ class IntegrationTest(unittest.TestCase):
             self.assertEqual(mp.read(self.repo, "rev-parse", "main"), self.base)
             self.assertEqual(mp.read(self.repo, "status", "-sb"), "## main")
 
+    def test_cli_candidate_holds_when_ci_is_missing_or_failed(self):
+        head = self.prepare()
+        planner = Path(__file__).with_name("merge_plan.py")
+        with tempfile.TemporaryDirectory() as folder:
+            manifest = Path(folder) / "team.json"
+            proof = Path(folder) / "combined.json"
+            manifest.write_text(json.dumps(self.spec))
+            command = [sys.executable, "-B", planner, manifest, "--repo", self.repo,
+                       "--candidate", self.branch]
+            passed = demo.combined_packet(head)
+            failed = demo.combined_packet(head)
+            failed["observations"][0]["conclusion"] = "failure"
+
+            cases = [
+                ("missing combined CI", None, 1, "retrieve_combined_result"),
+                ("failed combined CI", failed, 1, "inspect_combined_failure"),
+                ("passed CI", passed, 0, "request_human_review"),
+                ("missing source CI", passed, 1, "check_branch_evidence"),
+            ]
+            for label, packet, exit_code, next_step in cases:
+                with self.subTest(label=label):
+                    if label == "missing source CI":
+                        self.spec["changes"][0].pop("packet")
+                        manifest.write_text(json.dumps(self.spec))
+                    args = command.copy()
+                    if packet is not None:
+                        proof.write_text(json.dumps(packet))
+                        args.extend(["--combined-ci", proof])
+                    result = subprocess.run(args, capture_output=True, text=True)
+                    self.assertEqual(json.loads(result.stdout)["next_step"], next_step)
+                    self.assertEqual(result.returncode, exit_code, result.stderr)
+
     def test_browser_example(self):
         html = (Path(__file__).parent/"docs/index.html").read_text()
         team = json.loads(html.split("const data=",1)[1].split(";\n",1)[0])["team"]
