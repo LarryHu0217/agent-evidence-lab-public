@@ -2,6 +2,7 @@ name: Team CI
 on:
   push:
     branches:
+      - main
       - 'codex/**'
       - 'integration/**'
   pull_request:
