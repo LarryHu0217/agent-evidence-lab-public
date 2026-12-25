@@ -70,11 +70,11 @@ def review(repo, spec, fetch, collect, *, workflow=WORKFLOW, job=JOB,
     if collect is None:
         return dict(project=project, heads=heads, merge_readiness="not_evaluated",
                     next_step="collect_ci")
-    checks = []
+    evidence_by_ref = {}
 
     def evidence(name):
         packet, row = read_check(fetch, collect, project, name, heads[name], workflow, job)
-        checks.append(row)
+        evidence_by_ref[name] = row
         return packet
 
     for change, source in zip(spec["changes"], changes):
@@ -83,8 +83,17 @@ def review(repo, spec, fetch, collect, *, workflow=WORKFLOW, job=JOB,
         result = merge_plan.check_candidate(repo, spec, candidate, evidence(ref))
     else:
         result = merge_plan.rehearse(repo, spec)
-    verify()
+    checks = list(evidence_by_ref.values())
     passed = all(c["status"] == "Passed" for c in checks)
+    if passed:
+        # A rerun can start after the collector's per-branch check without moving
+        # any ref. Revisit the oldest result last, including the candidate.
+        for name in reversed(evidence_by_ref):
+            previous = evidence_by_ref[name]
+            _, current = read_check(fetch, collect, project, name, heads[name], workflow, job)
+            if current != previous:
+                raise ValueError(f"CI changed or became unavailable for {name}, retry the review")
+    verify()
     # Bind the preview to the selected policy as well as the run IDs and heads.
     selection = [result["plan_id"], workflow, job, checks]
     live_id = hashlib.sha256(json.dumps(selection, sort_keys=True).encode()).hexdigest()
