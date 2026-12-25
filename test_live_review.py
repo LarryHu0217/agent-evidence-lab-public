@@ -86,3 +86,59 @@ class LiveReviewTest(unittest.TestCase):
             self.assertNotIn("sensitive", str(error.exception))
             self.assertEqual(run.call_args.args[0], ["gh", "api", "--hostname", "github.com",
                                                       "--method", "GET", "repos/example/atlas"])
+
+    def test_earlier_source_fails_while_collecting_later_branch(self):
+        plan = self.run_plan()
+        self.run_plan(prepare=self.branch, expect=plan["plan_id"])
+        first, second = [c["branch"] for c in self.spec["changes"][:2]]
+        rerun = False
+
+        def collect(get, project, branch, sha, workflow, job):
+            nonlocal rerun
+            if branch == second:
+                rerun = True
+            packet = team_demo.combined_packet(sha)
+            if branch == first and rerun:
+                packet["target"]["attempt"] = 2
+                packet["observations"][0].update(attempt=2, conclusion="failure")
+            return packet, "collected"
+
+        self.collect = collect
+        with self.assertRaisesRegex(ValueError, "CI changed"):
+            self.run_plan(candidate=self.branch)
+
+    def test_new_passing_attempt_invalidates_preparation(self):
+        plan = self.run_plan()
+        first = self.spec["changes"][0]["branch"]
+        calls = 0
+
+        def collect(get, project, branch, sha, workflow, job):
+            nonlocal calls
+            packet = team_demo.combined_packet(sha)
+            if branch == first:
+                calls += 1
+                packet["target"]["attempt"] = calls
+                packet["observations"][0]["attempt"] = calls
+            return packet, "success"
+
+        self.collect = collect
+        with self.assertRaisesRegex(ValueError, "CI changed"):
+            self.run_plan(prepare=self.branch, expect=plan["plan_id"])
+        self.assertNotIn(self.branch, merge_plan.read(self.repo, "show-ref"))
+
+    def test_candidate_result_disappears_on_recheck(self):
+        plan = self.run_plan()
+        self.run_plan(prepare=self.branch, expect=plan["plan_id"])
+        seen = False
+
+        def collect(get, project, branch, sha, workflow, job):
+            nonlocal seen
+            if branch == self.branch:
+                if seen:
+                    return None, "no matching job"
+                seen = True
+            return team_demo.combined_packet(sha), "success"
+
+        self.collect = collect
+        with self.assertRaisesRegex(ValueError, "CI changed"):
+            self.run_plan(candidate=self.branch)
