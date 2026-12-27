@@ -2,6 +2,8 @@
 
 **One commit, three CI runs, and a failure on the wrong run.** Can you tell which result belongs to the review? Try the fictional Atlas Docs case, then see how the order of two words changed a model’s choices.
 
+Checking a real pull request? [Start with oss-triage](https://larryhu0217.github.io/LarryHu0217/oss-triage/). If you still can’t tell which CI run or attempt applies, [practice matching the evidence in Lab](https://larryhu0217.github.io/agent-evidence-lab-public/#review), then return to your PR. The exercise uses fictional data.
+
 [**Try the browser demo**](https://larryhu0217.github.io/agent-evidence-lab-public/) · [Explore option-order bias](https://larryhu0217.github.io/agent-evidence-lab-public/#order) · [Read the experiments](EXPERIMENTS.md)
 
 The demo runs in your browser with no sign-in, model calls or live CI access. It never submits a review or approves a merge.
