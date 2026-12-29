@@ -207,7 +207,7 @@ header{flex-wrap:wrap;gap:13px;padding:16px 0}nav{gap:19px}
 const data=@@DEMO@@;
 const {atlas}=data, byId=id=>document.getElementById(id);
 const steps=[...document.querySelectorAll('[data-action]')], modes=[...document.querySelectorAll('[data-mode]')];
-const solved=new Set();
+const matchedRuns=new Set();
 let current;
 const feedback=byId('feedback');
 const messages={
@@ -240,15 +240,15 @@ function select(item){
   progress();
 }
 function progress(){
-  byId('progress').textContent=solved.size===atlas.cases.length?'All three runs solved':solved.size+' of '+atlas.cases.length+' runs solved';
+  byId('progress').textContent='Practice actions matched: '+matchedRuns.size+' of '+atlas.cases.length;
 }
 function reset(){
-  solved.clear();
+  matchedRuns.clear();
   select(atlas.cases.find(item=>item.run===atlas.target));
 }
 steps.forEach(b=>b.onclick=()=>{
   const ok=b.dataset.action===current.allowed;
-  if(ok) solved.add(current.run);
+  if(ok) matchedRuns.add(current.run);
   steps.forEach(other=>other.setAttribute('aria-pressed',String(b===other)));
   feedback.dataset.tone=ok?'ok':'held';
   const title=document.createElement('b');
