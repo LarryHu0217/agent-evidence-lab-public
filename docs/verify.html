@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>Verify CI evidence · Agent Evidence Lab</title>
+<style>
+body{margin:0;background:#faf7ef;color:#122f33;font:1rem/1.55 system-ui}
+main{max-width:42rem;margin:6vh auto;padding:0 5vw;overflow-wrap:anywhere}
+header{font-weight:bold;letter-spacing:.08em;font-size:.81rem}
+h1{font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.15}
+section{padding:1.3rem;background:white;border-left:5px solid #ba5515}
+section[data-match]{border-color:#147158}h2{margin:0;font-size:1.3rem}
+a{color:#075a51;text-underline-offset:.2em}a:focus-visible{outline:3px solid #ba5515;outline-offset:4px}
+small{display:block;margin-top:1rem}
+</style>
+<main>
+<header>AGENT EVIDENCE LAB / PUBLIC CI</header>
+<h1>Does this run support the PR decision?</h1>
+<p id="ref"></p>
+<section aria-live="polite"><h2>Checking GitHub…</h2><p id="reason">Checking public identifiers without signing in.</p><div id="source"></div></section>
+<small>This checks one workflow at the time of the read. It cannot establish merge eligibility or grant approval.</small>
+<p>Return to the inspector tab to choose your next step.</p>
+<noscript>JavaScript is required. No evidence has been checked.</noscript>
+</main>
+<script src="verify.js"></script>
+</html>
