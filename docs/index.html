@@ -40,6 +40,7 @@ h2{font-size:clamp(32px,4.5vw,50px)}
 button{font:inherit;font-weight:600;cursor:pointer;border:1px solid var(--line);background:white;color:var(--ink);border-radius:10px;transition:background .14s}
 button:hover{background:#eef6f2;border-color:var(--teal)}
 :focus-visible{outline:3px solid #c65b11;outline-offset:4px}
+.dark .run:focus-visible{outline-color:#ffb66d}
 .run{width:100%;display:flex;align-items:center;gap:11px;text-align:left;background:#203f42;color:white;border-color:#3f5f60;margin-top:10px;padding:14px 15px;font-size:15px}
 .run:hover{background:#2b5354;border-color:#abead8}
 .run[aria-pressed=true]{background:#d7f7e8;color:#103835;border-color:#d7f7e8}
@@ -51,7 +52,7 @@ button:hover{background:#eef6f2;border-color:var(--teal)}
 .hint{font-size:14px;color:var(--muted)}
 .dark .hint{color:#c0d7d5;margin-top:18px}
 h3{font-size:clamp(22px,2.5vw,29px);letter-spacing:-.035em;line-height:1.2}
-.actions{gap:8px;margin:20px 0 16px;flex-wrap:wrap}
+.actions{gap:12px;margin:20px 0 16px;flex-wrap:wrap}
 .actions button{flex:1;padding:12px 8px;min-width:78px}
 button[aria-pressed=true]:not(.run){background:var(--teal);border-color:var(--teal);color:white;text-decoration:underline;text-underline-offset:3px}
 .eyeline{color:var(--teal);margin-bottom:12px}
@@ -62,7 +63,7 @@ button[aria-pressed=true]:not(.run){background:var(--teal);border-color:var(--te
 .linkbtn{padding:2px 0;border:0;border-radius:0;font-size:14px;color:var(--teal);text-decoration:underline;text-underline-offset:4px}
 .line{font-size:14px;color:var(--muted);flex-wrap:wrap;margin-top:17px;gap:6px}
 .line a{font-weight:650}
-.chooser{flex-wrap:wrap;gap:8px;margin-top:25px}
+.chooser{flex-wrap:wrap;gap:12px;margin-top:25px}
 .chooser button{padding:10px 16px;font-size:14px}
 #order .board{margin-top:15px;grid-template-columns:1.25fr 1fr}
 .flow{align-self:center}
